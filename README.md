@@ -291,11 +291,14 @@ Every page loads the Google Ads tag `AW-339021647` next to GA4 and reports:
 
 - **Booking request** (`AW-339021647/nu_0CI6insEdEM-e1KEB`), value 499 INR, fired
   once when the booking form is accepted by the API.
-- **Calls from website** (`AW-339021647/ZMmZCOCDnsEdEM-e1KEB`): the page
-  passes its own clinic number as `phone_conversion_number`, so for visitors
-  who arrived from an ad Google swaps the displayed number for a forwarding
-  number and counts calls of 60 seconds or more. Everyone else sees the real
-  number. The central page passes the central number.
+- **Calls from website**, one Google Ads action per phone number because each
+  action forwards to a single destination line. Each page passes its own
+  label (`ads_call_label` in `clinics.json`, `central_ads_call_label` for the
+  Delhi page) and its own display number as `phone_conversion_number`. For
+  visitors who arrived from an ad Google swaps the displayed number for a
+  forwarding number that rings that clinic and counts calls of 60 seconds or
+  more. Everyone else sees the real number. A page with an empty label emits
+  nothing, so a clinic's calls can never route to another clinic.
 
 Both are Primary actions in Google Ads; the dashboard does not depend on them.
 
