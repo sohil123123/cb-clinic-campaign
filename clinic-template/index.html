@@ -100,6 +100,12 @@ h1.serif-line em{font-family:"Fraunces","Instrument Serif",Georgia,serif;font-st
 .cta{display:grid;grid-template-columns:1fr;margin-top:18px}
 .cta .btn{min-height:52px;font-size:16px;border-radius:14px;box-shadow:0 6px 18px rgba(31,111,224,.25)}
 .cta .btn svg{width:20px;height:20px}
+.cta .btn.book-night{background:var(--green);border-color:var(--green);box-shadow:0 6px 18px rgba(20,62,55,.25)}
+.night-note{margin:10px 0 0;font-size:13.5px;line-height:1.45;color:var(--ink-2)}
+.night-note a{color:var(--call);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.after-hours .bar{grid-template-columns:1.4fr 1fr 1fr}
+.after-hours .bar [data-book]{order:-1;background:var(--green);border-color:var(--green)}
+.after-hours .bar .call{background:#fff;color:var(--call);border-color:#bfd3f5}
 
 /* care chooser */
 .choose{padding-top:28px}
@@ -623,7 +629,9 @@ dialog#book-dialog .form,dialog#book-dialog .done{margin:0;padding:20px var(--gu
  const bar=$('#bar'),cover=$('.cover'),segWrap=$('#seg-wrap'),heroCta=$('#hero-cta');
  const upd=()=>{bar.classList.toggle('show',scrollY>40);segWrap.classList.toggle('stuck',segWrap.getBoundingClientRect().top<=59&&scrollY>0);};
  upd();addEventListener('scroll',upd,{passive:true});
- try{const h=+new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',hour12:false}).format(new Date());if(h<D.open_hour||h>=D.close_hour){const el=$('#open-state');el.classList.add('closed');el.innerHTML='<i aria-hidden="true"></i>Opens '+D.open_label;}}catch(_){}
+ try{const h=+new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',hour12:false}).format(new Date());if(h<D.open_hour||h>=D.close_hour){const el=$('#open-state');el.classList.add('closed');el.innerHTML='<i aria-hidden="true"></i>Opens '+D.open_label;
+  document.body.classList.add('after-hours');const cta=$('#hero-cta');if(cta){cta.innerHTML='<button class="btn book-night" type="button" data-book data-place="hero_closed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v3M16 2v3M3 9h18M5 5h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>Book Now, we call you at '+D.open_label+'</button><p class="night-note">The clinic is closed right now (open '+D.open_label+' to '+D.close_label+', every day). Book in 20 seconds and the team calls you first thing to confirm your slot. <a href="tel:'+D.tel+'" data-call="'+D.id+'">Call anyway</a></p>';}
+  const ds=$('#dlg-sub');if(ds)ds.textContent='We are closed right now. We call you back soon after '+D.open_label+' to confirm a time.';}}catch(_){}
 })();
 </script>
 <script src="/physiotherapy-near-me-delhi/analytics.js?v={{ANALYTICS_V}}" defer></script>

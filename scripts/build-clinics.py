@@ -42,6 +42,11 @@ def open_label(d):
     return f'{h}am' if h < 12 else f'{h - 12}pm'
 
 
+def close_label(d):
+    h = d.get('close_hour', 20)
+    return f'{h}am' if h < 12 else (f'{h - 12}pm' if h > 12 else '12pm')
+
+
 def maps_url(c):
     return 'https://www.google.com/maps/search/?api=1&query=' + html.escape((c['full'].replace(', ', ' ') + ' ' + c['where'])).replace(' ', '+')
 
@@ -182,7 +187,7 @@ def build_clinic(d, c):
     others = ''.join(f'<a href="/physiotherapy-near-me-{o["slug"]}/">{e(o["short"])}</a>' for o in d['clinics'] if o['id'] != c['id']) + '<a href="/physiotherapy-near-me-delhi/?r=all">All five clinics</a>'
     data = {'mode': 'clinic', 'id': c['id'], 'short': c['short'], 'full': c['full'], 'wa_name': c['full'], 'at': 'at ' + c['short'], 'rv_at': c['short'],
             'tel': c['tel'], 'phone_display': c['phone_display'], 'whatsapp': d['whatsapp'], 'rating': c['rating'], 'count_fmt': fmt_count(c['count']),
-            'open_hour': d.get('open_hour', 9), 'close_hour': d.get('close_hour', 20), 'open_label': open_label(d), 'reviews': c['reviews'], 'clinic_names': {}, 'decomp': bool(c.get('decompression'))}
+            'open_hour': d.get('open_hour', 9), 'close_hour': d.get('close_hour', 20), 'open_label': open_label(d), 'close_label': close_label(d), 'reviews': c['reviews'], 'clinic_names': {}, 'decomp': bool(c.get('decompression'))}
     ld = {'@context': 'https://schema.org', '@graph': [clinic_ld(d, c), faq_ld(d, c['short'], c['phone_display'], bool(c.get('decompression'))),
           {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'CB Physiotherapy Delhi', 'item': SITE + '/physiotherapy-near-me-delhi/'},
                                                            {'@type': 'ListItem', 'position': 2, 'name': c['full'], 'item': page}]}]}
@@ -284,7 +289,7 @@ def build_central(d):
                     '<button type="button" data-clinic="help" aria-pressed="false">Nearest to me</button></div></div>\n  ')
     data = {'mode': 'central', 'id': 'delhi', 'short': 'Delhi', 'full': 'CB Physiotherapy, Delhi', 'wa_name': 'CB Physiotherapy in Delhi', 'at': 'across our five Delhi clinics', 'rv_at': 'our Delhi clinics',
             'tel': CENTRAL_TEL, 'phone_display': CENTRAL_DISPLAY, 'whatsapp': d['whatsapp'], 'rating': rating, 'count_fmt': fmt_count(total),
-            'open_hour': d.get('open_hour', 9), 'close_hour': d.get('close_hour', 20), 'open_label': open_label(d), 'reviews': reviews,
+            'open_hour': d.get('open_hour', 9), 'close_hour': d.get('close_hour', 20), 'open_label': open_label(d), 'close_label': close_label(d), 'reviews': reviews,
             'clinic_names': {c['id']: c['short'] for c in cs},
             'slug_ids': {c['slug']: c['id'] for c in cs},
             'clinics': [{'id': c['id'], 'short': c['short'], 'full': c['full'], 'where': c['where'], 'latlng': c['latlng'], 'maps': maps_url(c)} for c in cs]}

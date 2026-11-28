@@ -320,6 +320,14 @@ Configuration, Purge Everything), or wait for the edge TTL.
 
 ## Opening hours
 
+Outside opening hours (Delhi time, from `open_hour` to `close_hour`) every page
+switches to an after-hours mode: the hero button becomes "Book Now, we call you
+at 9am" with a one-line explanation and a "Call anyway" link, the floating bar
+puts Book Now first, and the booking dialog says the call back comes after
+opening. During hours the hero is "Call to Book Now" as before. The dashboard
+sees these bookings with placement `hero_closed`.
+
+
 The hours shown on the clinic cards, the clinic landing screens and
 "Getting here" come from one line near the top of
 `clinics.json` (`hours`, `open_hour`, `close_hour`). Change them there and push; every page and the schema pick it up.
