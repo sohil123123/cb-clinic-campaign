@@ -388,7 +388,7 @@ dialog#book-dialog .form,dialog#book-dialog .done{margin:0;padding:20px var(--gu
 
  <section class="block wrap" id="central">
   <h2>Your progress is watched, not assumed</h2>
-  <p>Your Recovery Plan Report sets the diagnosis, the plan and the milestones. Every session is recorded against them. A central clinical team, with more than 20 years of combined experience, keeps watch on how each case is moving and steps in before you have to ask.</p>
+  <p>Your Recovery Plan Report sets your goal, the plan and the milestones on the way to it. A central clinical team, with more than 20 years of combined experience, monitors every milestone to make sure you are on track to reach your goal, and steps in before you have to ask.</p>
   <ol class="flow" aria-label="How progress is tracked">
    <li><b>Recovery Plan Report</b><span>Diagnosis, plan, timeline and milestones</span></li>
    <li><b>Every session</b><span>Recorded against those milestones</span></li>
@@ -569,11 +569,11 @@ dialog#book-dialog .form,dialog#book-dialog .done{margin:0;padding:20px var(--gu
  };
  const SPINE_M=DEC==='no'?'Spasm settled on day one, then spinal mobilisation, nerve care and spine exercise.':DEC==='some'?'Spasm settled on day one, then robotic spinal decompression* and spine exercise.':'Spasm settled on day one, then robotic spinal decompression and spine exercise.';
  const POINTS={
-  all:{a:'History, movement and strength tests, guided by AI, not guesswork.',m:'Hands-on care with Class 4 laser or TECAR, relief from the first visit.',t:'Goals and milestones set with you, checked at every session.'},
-  spine:{a:'Muscle, joint, disc or nerve: pinpointed with nerve and strength tests.',m:SPINE_M,t:'Sit through a meeting, sleep through the night, bend without bracing.'},
-  joint:{a:'Joint, tendon or muscle: range and strength measured, not estimated.',m:'Laser or TECAR to calm the joint, strength rebuilt and re-measured.',t:'Stairs, squatting, reaching overhead: each one a milestone.'},
-  rehab:{a:'Range, swelling, strength and gait, checked against your surgeon’s protocol.',m:'Swelling and pain controlled, then staged strengthening timed to your follow-ups.',t:'Full bend, walking unaided, first jog: week-by-week milestones.'},
-  ortho:{a:'Which nerve, joint or muscle: nerve, posture and balance tests.',m:'Nerve-gliding and hands-on care, laser or TECAR for the painful area.',t:'Typing without tingling, walking further, standing steadier.'}
+  all:{a:'History, movement and strength tests, guided by AI, not guesswork.',m:'Hands-on care with Class 4 laser or TECAR, relief from the first visit.',t:'Your goal set on day one, broken into milestones, each one checked so you stay on track.'},
+  spine:{a:'Muscle, joint, disc or nerve: pinpointed with nerve and strength tests.',m:SPINE_M,t:'Milestones towards your goal: sit through a meeting, sleep through the night, bend without bracing. Each one checked so you stay on track.'},
+  joint:{a:'Joint, tendon or muscle: range and strength measured, not estimated.',m:'Laser or TECAR to calm the joint, strength rebuilt and re-measured.',t:'Milestones towards your goal: stairs, squatting, reaching overhead. Strength re-tested at each one so you stay on track.'},
+  rehab:{a:'Range, swelling, strength and gait, checked against your surgeon’s protocol.',m:'Swelling and pain controlled, then staged strengthening timed to your follow-ups.',t:'Week-by-week milestones towards your goal: full bend, walking unaided, first jog. Checked against your surgeon’s timeline so you stay on track.'},
+  ortho:{a:'Which nerve, joint or muscle: nerve, posture and balance tests.',m:'Nerve-gliding and hands-on care, laser or TECAR for the painful area.',t:'Milestones towards your goal: typing without tingling, walking further, standing steadier. Each one checked so you stay on track.'}
  };
  const ICO={a:'<svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',m:'<svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>',t:'<svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg>'};
  let current='all',chosen=false;
@@ -583,7 +583,7 @@ dialog#book-dialog .form,dialog#book-dialog .done{margin:0;padding:20px var(--gu
    <ul class="pts">
     <li><i>${ICO.a}</i><div><b>Accurate Assessment<small>15 to 30 min</small></b><span>${P.a}</span><span class="tag">Recovery Plan Report in hand</span></div></li>
     <li><i>${ICO.m}</i><div><b>Advanced Modalities<small>same day</small></b><span>${P.m}</span><div class="usp">${d.usp.map(u=>`<span>${u}</span>`).join('')}</div>${DEC==='some'&&/\*/.test(P.m+d.usp.join()+d.cap)?`<p class="fn">${DEC_NOTE}</p>`:''}</div></li>
-    <li><i>${ICO.t}</i><div><b>Recovery Tracking</b><span>${P.t}</span><span class="tag">Central team reviews every session</span></div></li>
+    <li><i>${ICO.t}</i><div><b>Recovery Tracking</b><span>${P.t}</span><span class="tag">Central team monitors every milestone</span></div></li>
    </ul>
    <figure><img src="${A}${d.img}" alt="" loading="lazy" decoding="async" width="800" height="450"><figcaption>${d.cap}</figcaption></figure>`;
   if(fromClick){panel.removeAttribute('data-swap');void panel.offsetWidth;panel.setAttribute('data-swap','');}
