@@ -186,7 +186,11 @@ are ignored.
 The dashboard lives at `https://book.cbphysiotherapy.in/dashboard/`. It asks
 for a password, then reads events from the API for a date range and draws
 everything in the browser. The password is checked by the API, not the page,
-so the page itself holds no secret. `?demo=1` shows sample data. It opens on
+so the page itself holds no secret. `?demo=1` shows sample data.
+Our own test visits are hidden through `dashboard/exclude.json`: add the
+session id from the visit trail with a note, commit, push. Events stay in the
+database; only the dashboard leaves them out, and the count line says how
+many test visits are hidden. It opens on
 today's Google traffic (range Today, source google); Yesterday, 7 days and
 28 days are one click away.
 

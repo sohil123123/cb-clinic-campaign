@@ -1,0 +1,7 @@
+{
+ "_comment": "Sessions the dashboard leaves out of every table and count: our own tests. Add the session id (from the visit trail) and a note. Events stay in the database; only the dashboard hides them.",
+ "sessions": {
+  "bdd23281-01a8-44fb-88b4-632822dea537": "test booking 2026-11-29 00:24 IST, after-hours mode check",
+  "9d084f3b-e91d-4f97-9749-39952741edc7": "test booking 2026-11-29 00:56 IST, after-hours mode check"
+ }
+}

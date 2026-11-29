@@ -386,9 +386,10 @@ function updatePageSummary(){const n=state.filters.pages.size,all=document.query
 function fillSelect(id,values,current){const s=$(id);const first=s.firstElementChild.outerHTML;s.innerHTML=first+values.map(v=>`<option value="${esc(v)}"${v===current?' selected':''}>${esc(v)}</option>`).join('');}
 function passes(e,f){return (!f.pages.size||f.pages.has(e.page))&&(!f.device||e.device===f.device)&&(!f.source||(e.utm_source||'direct')===f.source);}
 function inRange(e){const k=dayKey(e.ts);return k>=state.from&&k<=state.to;}
-let botSessions=new Set();
+let botSessions=new Set(),testSessions=new Set();
+fetch('exclude.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.sessions){testSessions=new Set(Object.keys(j.sessions));if(state.events.length)render();}}).catch(()=>{});
 function indexBots(){botSessions=new Set();state.events.forEach(e=>{if(e.event!=='page_view')return;const p=e.props||{},ad=p.ad||{};const suspect=p.suspect===true||((e.utm_source==='google')&&!e.gclid&&!ad.kw)||ad.creative==='0';if(suspect)botSessions.add(e.session);});}
-function filtered(){const bots=$('#f-bots').checked;const rows=state.events.filter(e=>inRange(e)&&passes(e,state.filters)&&(bots||!botSessions.has(e.session)));return rows;}
+function filtered(){const bots=$('#f-bots').checked;const rows=state.events.filter(e=>!testSessions.has(e.session)&&inRange(e)&&passes(e,state.filters)&&(bots||!botSessions.has(e.session)));return rows;}
 $('#export').addEventListener('click',()=>{const rows=filtered();const head=['time','event','page','device','visitor','session','utm_source','utm_medium','utm_campaign','referrer','props'];const csv=[head.join(',')].concat(rows.map(e=>[e.ts.toISOString(),e.event,e.page,e.device,e.visitor,e.session,e.utm_source,e.utm_medium,e.utm_campaign,e.referrer,JSON.stringify(e.props)].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(','))).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=`landing-events-${state.from}-to-${state.to}.csv`;a.click();});
 
 // ---------- tabs ----------
@@ -423,7 +424,7 @@ function daysBetween(from,to){const out=[];const d=new Date(from+'T00:00:00Z');c
 function previousPeriodEvents(){const span=daysBetween(state.from,state.to).length;const prevFrom=dayKey(new Date(new Date(state.from+'T00:00:00Z').getTime()-span*864e5));return {span,events:state.events.filter(e=>{const k=dayKey(e.ts);return k<state.from&&k>=prevFrom;}).filter(e=>passes(e,state.filters))};}
 
 // ---------- render ----------
-function render(){const ev=filtered();const hidden=$('#f-bots').checked?0:state.events.filter(e=>inRange(e)&&botSessions.has(e.session)&&e.event==='page_view').length;$('#count').textContent=fmt(ev.length)+' events'+(hidden?' · '+fmt(hidden)+' bot visits hidden':'');if(state.tab==='overview')renderOverview(ev);else if(state.tab==='compare')renderCompare(ev);else if(state.tab==='layout')renderLayout(ev);else if(state.tab==='decisions')renderDecisions(ev);else renderRouting(ev);}
+function render(){const ev=filtered();const hidden=$('#f-bots').checked?0:state.events.filter(e=>inRange(e)&&botSessions.has(e.session)&&e.event==='page_view').length;const tests=new Set(state.events.filter(e=>inRange(e)&&testSessions.has(e.session)).map(e=>e.session)).size;$('#count').textContent=fmt(ev.length)+' events'+(hidden?' · '+fmt(hidden)+' bot visits hidden':'')+(tests?' · '+fmt(tests)+' test visit'+(tests===1?'':'s')+' hidden':'');if(state.tab==='overview')renderOverview(ev);else if(state.tab==='compare')renderCompare(ev);else if(state.tab==='layout')renderLayout(ev);else if(state.tab==='decisions')renderDecisions(ev);else renderRouting(ev);}
 
 function renderOverview(ev){
  const a=metrics(ev),{span,events:prevEv}=previousPeriodEvents(),p=metrics(prevEv);
