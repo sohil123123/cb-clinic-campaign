@@ -283,7 +283,7 @@ def build_central(d):
     here_section = (f'<h2>Five clinics across Delhi</h2><p>All open {hours_label(d)}, every day, with the same fees, the same assessment and the same central monitoring. Not sure which is closest? Call <a href="tel:{CENTRAL_TEL}">{CENTRAL_DISPLAY}</a> and we will tell you.</p>'
                     f'<div class="cmap" id="clinic-map"><div class="ph">Map loads as you scroll</div></div><div class="legend" aria-label="Clinics on the map">{legend}</div>'
                     f'<div class="ccar" aria-label="Our clinics">{ccards}</div>')
-    pills = '<ul class="clinic-pills" aria-label="Our clinics">' + ''.join(f'<li><a href="/physiotherapy-near-me-{c["slug"]}/">{e(c["short"])}</a></li>' for c in cs) + '</ul>'
+    pills = '<ul class="clinic-pills" aria-label="Our clinics">' + ''.join(f'<li><a href="/physiotherapy-near-me-{c["slug"]}/">{PIN}{e(c["short"])}</a></li>' for c in cs) + '</ul>'
     clinic_field = ('<div class="field"><label>Which clinic?</label><div class="pick clinics" role="group" aria-label="Clinic">' +
                     ''.join(f'<button type="button" data-clinic="{c["id"]}" aria-pressed="false">{e(c["short"])}</button>' for c in cs) +
                     '<button type="button" data-clinic="help" aria-pressed="false">Nearest to me</button></div></div>\n  ')
