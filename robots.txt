@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /dashboard/
 Disallow: /demo/
-Sitemap: https://book.cbphysiotherapy.in/sitemap.xml
 Disallow: /seed-fund-investor-brief-dec2026/
+
+Sitemap: https://book.cbphysiotherapy.in/sitemap.xml
