@@ -79,14 +79,15 @@ p{margin:0}
 .cover .fees-line a b{font-weight:700;color:var(--green);font-size:15px}
 .cover .fees-line a svg{width:16px;height:16px;fill:none;stroke:var(--green);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .cover figcaption{position:absolute;left:0;right:0;bottom:0;padding:70px var(--gutter) 14px;color:#fff;background:linear-gradient(to bottom,rgba(8,30,25,0) 0%,rgba(8,30,25,.55) 40%,rgba(8,30,25,.92) 100%);text-shadow:0 1px 2px rgba(0,0,0,.45)}
-.cover .title{display:block;font-size:25px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+h1.title{margin:0}.cover .title{display:block;font-size:25px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
 .cover .tagline{display:block;margin-top:2px;font-family:"Fraunces","Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-variation-settings:"opsz" 60;font-size:22px;line-height:1.15;letter-spacing:-.01em;color:#fff}
 .cover .tagline em{font-style:italic;color:var(--lime)}
 .intro h1.serif-line{max-width:none;font-size:20px;white-space:nowrap;letter-spacing:-.015em}
 @media(max-width:374px){.intro h1.serif-line{font-size:18px}}
 h1.serif-line em{font-family:"Fraunces","Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-variation-settings:"opsz" 60;font-size:1.14em;color:var(--brand-green,#6aa52a);letter-spacing:-.01em}
 .intro{padding-top:20px}
-.intro h1{max-width:24ch;font-weight:600;letter-spacing:-.015em}
+.intro h1,.intro .h1{max-width:24ch;font-weight:600;letter-spacing:-.015em}
+.intro .h1{font-size:22px;line-height:1.25;margin:0;color:var(--ink)}
 .where{margin-top:10px;line-height:1.4}
 .where a{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
 .where svg{width:18px;height:18px;fill:none;stroke:var(--call);stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;flex:none}
@@ -341,7 +342,7 @@ dialog#book-dialog .form,dialog#book-dialog .done{margin:0;padding:20px var(--gu
   <img src="{{HERO_SRC}}"{{HERO_SRCSET_ATTR}} width="{{HERO_W}}" height="{{HERO_H}}" alt="Inside {{FULL}}" fetchpriority="high" decoding="async">
   <div class="fees-line"><a href="#pricing" data-price-chip>Sessions <b>₹999 to ₹1,499</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div>
   <figcaption>
-   <span class="title">{{COVER_TITLE}}</span>
+   <h1 class="title">{{COVER_TITLE}}</h1>
 {{COVER_TAG}}  </figcaption>
  </figure>
 

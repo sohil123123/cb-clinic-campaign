@@ -107,6 +107,18 @@ OFFERS = [{'@type': 'Offer', 'name': 'AI assessment and consultation', 'price': 
           {'@type': 'Offer', 'name': 'Advanced physiotherapy session', 'price': '1499', 'priceCurrency': 'INR'}]
 
 
+ORG_ID = 'https://cbphysiotherapy.in/#organization'
+ORG_LD = {'@type': 'MedicalOrganization', '@id': ORG_ID, 'name': 'CB Physiotherapy', 'legalName': 'Curebooth Healthcare Services Pvt. Ltd.',
+          'url': 'https://cbphysiotherapy.in/', 'logo': SITE + '/physiotherapy-near-me-delhi/assets/cb-logo-480.webp',
+          'medicalSpecialty': 'Physiotherapy', 'sameAs': ['https://cbphysiotherapy.in/']}
+
+
+def webpage_ld(url, title, description, about_id, image):
+    return {'@type': 'WebPage', '@id': url + '#webpage', 'url': url, 'name': title, 'description': description, 'inLanguage': 'en-IN',
+            'about': {'@id': about_id}, 'primaryImageOfPage': {'@type': 'ImageObject', 'url': image},
+            'breadcrumb': {'@id': url + '#breadcrumb'}, 'isPartOf': {'@type': 'WebSite', 'url': SITE + '/', 'name': 'CB Physiotherapy'}}
+
+
 def clinic_ld(d, c, with_staff=True):
     lat, lng = c['latlng']
     page = page_url(c)
@@ -123,7 +135,7 @@ def clinic_ld(d, c, with_staff=True):
                                        'opens': f'{d.get("open_hour", 9):02d}:00', 'closes': f'{d.get("close_hour", 20):02d}:00'}],
         'areaServed': [{'@type': 'Place', 'name': n + ', New Delhi'} for n in [c['short']] + c['near']],
         'aggregateRating': {'@type': 'AggregateRating', 'ratingValue': c['rating'], 'reviewCount': c['count'], 'bestRating': 5},
-        'isPartOf': {'@type': 'MedicalOrganization', 'name': 'CB Physiotherapy', 'url': 'https://cbphysiotherapy.in/'},
+        'parentOrganization': {'@id': ORG_ID}, 'brand': {'@id': ORG_ID}, 'isAcceptingNewPatients': True,
     }
     if with_staff:
         node['review'] = review_ld(c['reviews'].get('all', []))
@@ -188,15 +200,15 @@ def build_clinic(d, c):
     data = {'mode': 'clinic', 'id': c['id'], 'short': c['short'], 'full': c['full'], 'wa_name': c['full'], 'at': 'at ' + c['short'], 'rv_at': c['short'],
             'tel': c['tel'], 'phone_display': c['phone_display'], 'whatsapp': d['whatsapp'], 'rating': c['rating'], 'count_fmt': fmt_count(c['count']),
             'open_hour': d.get('open_hour', 9), 'close_hour': d.get('close_hour', 20), 'open_label': open_label(d), 'close_label': close_label(d), 'reviews': c['reviews'], 'clinic_names': {}, 'decomp': bool(c.get('decompression'))}
-    ld = {'@context': 'https://schema.org', '@graph': [clinic_ld(d, c), faq_ld(d, c['short'], c['phone_display'], bool(c.get('decompression'))),
-          {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'CB Physiotherapy Delhi', 'item': SITE + '/physiotherapy-near-me-delhi/'},
+    ld = {'@context': 'https://schema.org', '@graph': [ORG_LD, webpage_ld(page_url(c), c['title'], c['description'], page_url(c) + '#clinic', SITE + c['hero']['src']), clinic_ld(d, c), faq_ld(d, c['short'], c['phone_display'], bool(c.get('decompression'))),
+          {'@type': 'BreadcrumbList', '@id': page_url(c) + '#breadcrumb', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'CB Physiotherapy Delhi', 'item': SITE + '/physiotherapy-near-me-delhi/'},
                                                            {'@type': 'ListItem', 'position': 2, 'name': c['full'], 'item': page}]}]}
     data['cond'] = {'rules': ROUTING['conditions'], 'priority': ROUTING.get('condition_priority', ['rehab', 'spine', 'joint', 'other'])}
     repl = common(d, c['hero'], data, lat, lng)
     repl.update({
         'HEAD_SCRIPT': '', 'TOP_STRIP': '', 'ROBOTS': 'index, follow, max-image-preview:large', 'PLACENAME': e(c['short'] + ', New Delhi'), 'AREA_META': c['id'],
         'TITLE': e(c['title']), 'DESCRIPTION': e(c['description']), 'CANONICAL': page, 'OG_IMAGE': SITE + c['hero']['src'],
-        'FULL': e(c['full']), 'CALL_CONFIG': call_config(c.get('ads_call_label'), c['phone_display']), 'COVER_TITLE': 'Trusted Physio Care in ' + e(c['short']) + ', Delhi', 'COVER_TAG': '', 'H1': '<h1>Best Pain Relief &amp; Movement Recovery Clinic Near You</h1>', 'SHORT': e(c['short']), 'ID': c['id'], 'TEL': c['tel'], 'PHONE_DISPLAY': c['phone_display'],
+        'FULL': e(c['full']), 'CALL_CONFIG': call_config(c.get('ads_call_label'), c['phone_display']), 'COVER_TITLE': 'Trusted Physio Care in ' + e(c['short']) + ', Delhi', 'COVER_TAG': '', 'H1': '<p class="h1">Best Pain Relief &amp; Movement Recovery Clinic Near You</p>', 'SHORT': e(c['short']), 'ID': c['id'], 'TEL': c['tel'], 'PHONE_DISPLAY': c['phone_display'],
         'PLACE_LINE': f'<p class="where"><a href="{maps_url(c)}" target="_blank" rel="noopener" data-map="{c["id"]}">{PIN}<b>{e(c["where"])}</b><span>Directions</span></a></p>',
         'RATING': str(c['rating']), 'COUNT_FMT': fmt_count(c['count']), 'RATING_SUFFIX': '', 'GOOGLE_URL': google_url(c),
         'TEAM_SECTION': team_section, 'REVIEWS_SUB': f'From the clinic\'s patient reviews. <a href="{google_url(c)}" target="_blank" rel="noopener" data-reviews>Read all {fmt_count(c["count"])} on Google</a>.',
@@ -296,14 +308,14 @@ def build_central(d):
     org = {'@type': 'MedicalOrganization', '@id': page + '#org', 'name': 'CB Physiotherapy Delhi', 'url': page, 'logo': SITE + '/physiotherapy-near-me-delhi/assets/cb-logo-480.webp',
            'telephone': CENTRAL_TEL, 'medicalSpecialty': 'Physiotherapy', 'areaServed': {'@type': 'City', 'name': 'New Delhi'},
            'aggregateRating': {'@type': 'AggregateRating', 'ratingValue': rating, 'reviewCount': total, 'bestRating': 5},
-           'department': [{'@id': page_url(c) + '#clinic'} for c in cs], 'sameAs': ['https://cbphysiotherapy.in/']}
-    ld = {'@context': 'https://schema.org', '@graph': [org] + [clinic_ld(d, c, with_staff=False) for c in cs] + [faq_ld(d, 'Delhi', CENTRAL_DISPLAY)]}
+           'department': [{'@id': page_url(c) + '#clinic'} for c in cs], 'parentOrganization': {'@id': ORG_ID}, 'sameAs': ['https://cbphysiotherapy.in/']}
+    ld = {'@context': 'https://schema.org', '@graph': [ORG_LD, org] + [clinic_ld(d, c, with_staff=False) for c in cs] + [faq_ld(d, 'Delhi', CENTRAL_DISPLAY)]}
     data['cond'] = {'rules': ROUTING['conditions'], 'priority': ROUTING.get('condition_priority', ['rehab', 'spine', 'joint', 'other'])}
     repl = common(d, hero, data, round(lat, 5), round(lng, 5))
     repl.update({
         'HEAD_SCRIPT': routing_script(d), 'TOP_STRIP': '', 'ROBOTS': 'noindex, follow', 'PLACENAME': 'New Delhi', 'AREA_META': 'delhi',
         'TITLE': 'Best Physiotherapy Near You in Delhi | CB Physiotherapy', 'DESCRIPTION': 'Physiotherapy in Delhi for back, neck, knee and shoulder pain, injuries and post-surgery rehab at five CB Physiotherapy clinics: Saket, Greater Kailash, Safdarjung Enclave, Vasant Kunj and Dwarka. Same-day appointments, ₹499 first assessment.',
-        'CANONICAL': page, 'OG_IMAGE': SITE + hero['src'], 'FULL': 'CB Physiotherapy Clinics, Delhi', 'CALL_CONFIG': call_config(d.get('central_ads_call_label'), CENTRAL_DISPLAY), 'COVER_TITLE': 'Trusted Physio Care Across Delhi', 'COVER_TAG': '', 'H1': '<h1>Best Pain Relief &amp; Movement Recovery Clinic Near You</h1>', 'SHORT': 'Delhi', 'ID': 'delhi', 'TEL': CENTRAL_TEL, 'PHONE_DISPLAY': CENTRAL_DISPLAY,
+        'CANONICAL': page, 'OG_IMAGE': SITE + hero['src'], 'FULL': 'CB Physiotherapy Clinics, Delhi', 'CALL_CONFIG': call_config(d.get('central_ads_call_label'), CENTRAL_DISPLAY), 'COVER_TITLE': 'Trusted Physio Care Across Delhi', 'COVER_TAG': '', 'H1': '<p class="h1">Best Pain Relief &amp; Movement Recovery Clinic Near You</p>', 'SHORT': 'Delhi', 'ID': 'delhi', 'TEL': CENTRAL_TEL, 'PHONE_DISPLAY': CENTRAL_DISPLAY,
         'PLACE_LINE': pills,
         'RATING': str(rating), 'COUNT_FMT': fmt_count(total), 'RATING_SUFFIX': ', 5 clinics', 'GOOGLE_URL': '#clinics',
         'TEAM_SECTION': team_section, 'REVIEWS_SUB': 'From patient reviews published for each clinic. Ratings and all reviews are on each clinic\'s Google profile below.',
