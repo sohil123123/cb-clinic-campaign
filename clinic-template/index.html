@@ -74,9 +74,10 @@ p{margin:0}
 @media(min-width:721px){.cover{max-width:var(--col);margin:22px auto 0;border-radius:18px;aspect-ratio:16/9}}
 .cover img{width:100%;height:100%;object-fit:cover;object-position:center}
 .cover.portrait img{object-position:center 30%}
-.cover .fees-line{position:absolute;top:12px;left:var(--gutter);right:var(--gutter);display:flex;gap:6px;flex-wrap:nowrap;overflow:hidden}
-.cover .fees-line span{display:inline-block;padding:8px 13px;border-radius:10px;background:rgba(255,255,255,.97);color:var(--ink);font-size:14px;line-height:1.25;font-weight:500;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.15)}
-.cover .fees-line span b{font-weight:700;color:var(--green);font-size:15px}
+.cover .fees-line{position:absolute;top:12px;left:var(--gutter);right:var(--gutter);display:flex;justify-content:flex-end;gap:6px;flex-wrap:nowrap;overflow:hidden}
+.cover .fees-line a{display:inline-flex;align-items:center;gap:4px;padding:8px 8px 8px 13px;border-radius:10px;background:rgba(255,255,255,.97);color:var(--ink);font-size:14px;line-height:1.25;font-weight:500;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.15);text-decoration:none}
+.cover .fees-line a b{font-weight:700;color:var(--green);font-size:15px}
+.cover .fees-line a svg{width:16px;height:16px;fill:none;stroke:var(--green);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .cover figcaption{position:absolute;left:0;right:0;bottom:0;padding:70px var(--gutter) 14px;color:#fff;background:linear-gradient(to bottom,rgba(8,30,25,0) 0%,rgba(8,30,25,.55) 40%,rgba(8,30,25,.92) 100%);text-shadow:0 1px 2px rgba(0,0,0,.45)}
 .cover .title{display:block;font-size:25px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
 .cover .tagline{display:block;margin-top:2px;font-family:"Fraunces","Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-variation-settings:"opsz" 60;font-size:22px;line-height:1.15;letter-spacing:-.01em;color:#fff}
@@ -337,7 +338,7 @@ dialog#book-dialog .form,dialog#book-dialog .done{margin:0;padding:20px var(--gu
 <main id="top">
  <figure class="cover {{HERO_CLASS}}">
   <img src="{{HERO_SRC}}"{{HERO_SRCSET_ATTR}} width="{{HERO_W}}" height="{{HERO_H}}" alt="Inside {{FULL}}" fetchpriority="high" decoding="async">
-  <div class="fees-line"><span>Sessions <b>₹999 to ₹1,499</b></span></div>
+  <div class="fees-line"><a href="#pricing" data-price-chip>Sessions <b>₹999 to ₹1,499</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div>
   <figcaption>
    <span class="title">{{COVER_TITLE}}</span>
 {{COVER_TAG}}  </figcaption>
@@ -575,6 +576,7 @@ dialog#book-dialog .form,dialog#book-dialog .done{margin:0;padding:20px var(--gu
   const wa=WA+encodeURIComponent(d.wa);document.querySelectorAll('[data-wa]').forEach(a=>a.href=wa);
   document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===c)));current=c;
   if(fromClick){requestAnimationFrame(()=>{const y=$('#care-heading').getBoundingClientRect().bottom+scrollY-58+2;scrollTo({top:Math.max(0,y),behavior:'smooth'});});}}
+ document.addEventListener('click',e=>{const a=e.target.closest('[data-price-chip]');if(!a)return;e.preventDefault();const t=$('#pricing h2')||$('#pricing');if(t){const go=b=>scrollTo({top:t.getBoundingClientRect().top+scrollY-76,behavior:b});go('smooth');setTimeout(()=>{const off=t.getBoundingClientRect().top-76;if(Math.abs(off)>6)go('smooth');},900);}push({event:'price_chip_click'});});
  document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{chosen=true;render(b.dataset.c,true);push({event:'concern_selected',concern:b.dataset.concern,placement:'care_tabs'});ga('concern_selected',{concern:b.dataset.concern});}));
  // Pre-select the care area when the ad keyword names a condition (rules from routing.json, embedded at build).
  const kwText=(Q.get('utm_term')||Q.get('kw')||'');const kwWords=' '+kwText.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()+' ';
