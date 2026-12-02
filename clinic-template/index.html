@@ -84,7 +84,8 @@ s.slash::after{content:"";position:absolute;left:-2px;right:-2px;top:50%;height:
 .cover .fees-line a b.free{color:#fff;background:#1f8a4c;border-radius:6px;padding:2px 8px;font-size:14px;margin-left:2px}
 .cover .fees-line a svg{width:16px;height:16px;fill:none;stroke:var(--green);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .cover figcaption{position:absolute;left:0;right:0;bottom:0;padding:70px var(--gutter) 14px;color:#fff;background:linear-gradient(to bottom,rgba(8,30,25,0) 0%,rgba(8,30,25,.55) 40%,rgba(8,30,25,.92) 100%);text-shadow:0 1px 2px rgba(0,0,0,.45)}
-h1.title{margin:0}.cover .title{display:block;font-size:25px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+h1.title{margin:0}
+.cover .title.eyebrow{font-size:12px;font-weight:700;letter-spacing:.05em;white-space:nowrap;text-transform:uppercase;line-height:1.35;margin:0;opacity:.95}.cover .title{display:block;font-size:25px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
 .cover .tagline{display:block;margin-top:2px;font-family:"Fraunces","Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-variation-settings:"opsz" 60;font-size:22px;line-height:1.15;letter-spacing:-.01em;color:#fff}
 .cover .tagline em{font-style:italic;color:var(--lime)}
 .intro h1.serif-line{max-width:none;font-size:20px;white-space:nowrap;letter-spacing:-.015em}
@@ -252,10 +253,11 @@ footer b{color:var(--ink-2);font-weight:600}
 footer a{color:var(--ink-2)}
 
 /* central page: clinic strip, map and carousel */
-.clinic-pills{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 0;padding:0;list-style:none}
-.clinic-pills li a{display:inline-flex;align-items:center;gap:3px;font-size:12.5px;font-weight:500;color:var(--green);background:var(--mint);border:1px solid var(--mint-2);border-radius:999px;padding:5px 9px 5px 6px;text-decoration:none;white-space:nowrap}
-.clinic-pills li a svg{width:14px;height:14px;flex:none;fill:var(--call);stroke:var(--call);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
-.clinic-pills li a svg circle{fill:#fff;stroke:none}
+.clinic-pills{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 0;padding:0;list-style:none;font-size:0;max-width:none}
+h1 .clinic-pills{letter-spacing:0}
+.clinic-pills a{display:inline-flex;align-items:center;gap:3px;font-size:12.5px;font-weight:500;color:var(--green);background:var(--mint);border:1px solid var(--mint-2);border-radius:999px;padding:5px 9px 5px 6px;text-decoration:none;white-space:nowrap}
+.clinic-pills a svg{width:14px;height:14px;flex:none;fill:var(--call);stroke:var(--call);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.clinic-pills a svg circle{fill:#fff;stroke:none}
 
 .strip{background:var(--mint);border-bottom:1px solid var(--line);overflow:hidden}
 .strip .wrap{display:flex;align-items:center;gap:12px;min-height:46px}
@@ -348,7 +350,7 @@ dialog#book-dialog .form,dialog#book-dialog .done{margin:0;padding:20px var(--gu
   <img src="{{HERO_SRC}}"{{HERO_SRCSET_ATTR}} width="{{HERO_W}}" height="{{HERO_H}}" alt="Inside {{FULL}}" fetchpriority="high" decoding="async">
   <div class="fees-line"><a href="#pricing" data-price-chip><span class="fa">First AI Assessment</span> <s class="slash">₹999</s><b class="free">Free</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div>
   <figcaption>
-   <h1 class="title">{{COVER_TITLE}}</h1>
+   {{COVER_BLOCK}}
 {{COVER_TAG}}  </figcaption>
  </figure>
 
