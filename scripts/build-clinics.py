@@ -93,7 +93,7 @@ def faq_ld(d, place, phone_display, decomp=True):
         {'@type': 'Question', 'name': 'How many physiotherapy sessions will I need?',
          'acceptedAnswer': {'@type': 'Answer', 'text': 'You get an estimate at the end of the first visit, in your Recovery Plan Report. Most back, neck and joint problems settle in six to ten sessions; post-surgery rehab follows the surgeon\'s timeline.'}},
         {'@type': 'Question', 'name': 'What does the first physiotherapy visit cost?',
-         'acceptedAnswer': {'@type': 'Answer', 'text': 'The first visit is an AI-guided assessment and consultation, currently ₹499 (usual price ₹999). Standard sessions are ₹999 and advanced sessions with ' + ('laser, TECAR or robotic spinal decompression' if decomp else 'laser or TECAR') + ' are ₹1,499.'}},
+         'acceptedAnswer': {'@type': 'Answer', 'text': 'The first visit is an AI-guided assessment and consultation, free under our current offer (usual price ₹999). Standard sessions are ₹999 and advanced sessions with ' + ('laser, TECAR or robotic spinal decompression' if decomp else 'laser or TECAR') + ' are ₹1,499.'}},
         {'@type': 'Question', 'name': f'Does CB Physiotherapy {place} offer home visits?',
          'acceptedAnswer': {'@type': 'Answer', 'text': 'Yes, for people who cannot travel after surgery or with severe pain. Home visits cost more and have fewer time slots, so mention it when you call.'}},
     ]}
@@ -101,7 +101,7 @@ def faq_ld(d, place, phone_display, decomp=True):
 
 SERVICES = ['Back and neck pain physiotherapy', 'Knee, shoulder and joint pain physiotherapy', 'Post-surgery and sports injury rehabilitation',
             'Robotic spinal decompression', 'Class 4 laser therapy', 'TECAR therapy', 'AI-guided physiotherapy assessment']
-OFFERS = [{'@type': 'Offer', 'name': 'AI assessment and consultation', 'price': '499', 'priceCurrency': 'INR',
+OFFERS = [{'@type': 'Offer', 'name': 'AI assessment and consultation', 'price': '0', 'priceCurrency': 'INR',
            'itemOffered': {'@type': 'MedicalProcedure', 'name': 'Physiotherapy assessment with Recovery Plan Report'}},
           {'@type': 'Offer', 'name': 'Standard physiotherapy session', 'price': '999', 'priceCurrency': 'INR'},
           {'@type': 'Offer', 'name': 'Advanced physiotherapy session', 'price': '1499', 'priceCurrency': 'INR'}]
@@ -125,7 +125,7 @@ def clinic_ld(d, c, with_staff=True):
     node = {
         '@type': ['MedicalClinic', 'LocalBusiness'], '@id': page + '#clinic', 'name': c['full'], 'url': page,
         'image': [SITE + c['hero']['src']], 'logo': SITE + '/physiotherapy-near-me-delhi/assets/cb-logo-480.webp',
-        'telephone': c['tel'], 'priceRange': '₹499 - ₹1,499', 'currenciesAccepted': 'INR', 'paymentAccepted': 'Cash, Card, UPI',
+        'telephone': c['tel'], 'priceRange': '₹999 - ₹1,499', 'currenciesAccepted': 'INR', 'paymentAccepted': 'Cash, Card, UPI',
         'medicalSpecialty': 'Physiotherapy',
         'address': {'@type': 'PostalAddress', 'streetAddress': c['address'].rsplit(', New Delhi', 1)[0], 'addressLocality': 'New Delhi',
                     'addressRegion': 'Delhi', 'postalCode': c['postcode'], 'addressCountry': 'IN'},
@@ -314,7 +314,7 @@ def build_central(d):
     repl = common(d, hero, data, round(lat, 5), round(lng, 5))
     repl.update({
         'HEAD_SCRIPT': routing_script(d), 'TOP_STRIP': '', 'ROBOTS': 'noindex, follow', 'PLACENAME': 'New Delhi', 'AREA_META': 'delhi',
-        'TITLE': 'Best Physiotherapy Near You in Delhi | CB Physiotherapy', 'DESCRIPTION': 'Physiotherapy in Delhi for back, neck, knee and shoulder pain, injuries and post-surgery rehab at five CB Physiotherapy clinics: Saket, Greater Kailash, Safdarjung Enclave, Vasant Kunj and Dwarka. Same-day appointments, ₹499 first assessment.',
+        'TITLE': 'Best Physiotherapy Near You in Delhi | CB Physiotherapy', 'DESCRIPTION': 'Physiotherapy in Delhi for back, neck, knee and shoulder pain, injuries and post-surgery rehab at five CB Physiotherapy clinics: Saket, Greater Kailash, Safdarjung Enclave, Vasant Kunj and Dwarka. Same-day appointments, free AI assessment.',
         'CANONICAL': page, 'OG_IMAGE': SITE + hero['src'], 'FULL': 'CB Physiotherapy Clinics, Delhi', 'CALL_CONFIG': call_config(d.get('central_ads_call_label'), CENTRAL_DISPLAY), 'COVER_TITLE': 'Trusted Physio Clinics in Delhi', 'COVER_TAG': '', 'H1': '<p class="h1">Pain Relief &amp; Movement Recovery Experts Near You in</p>', 'SHORT': 'Delhi', 'ID': 'delhi', 'TEL': CENTRAL_TEL, 'PHONE_DISPLAY': CENTRAL_DISPLAY,
         'PLACE_LINE': pills,
         'RATING': str(rating), 'COUNT_FMT': fmt_count(total), 'RATING_SUFFIX': ', 5 clinics', 'GOOGLE_URL': '#clinics',
