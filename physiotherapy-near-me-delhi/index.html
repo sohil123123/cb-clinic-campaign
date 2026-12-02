@@ -103,7 +103,10 @@ s.slash::after{content:"";position:absolute;left:-2px;right:-2px;top:50%;height:
 .cover .fees-line a svg{width:16px;height:16px;fill:none;stroke:var(--green);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .cover figcaption{position:absolute;left:0;right:0;bottom:0;padding:70px var(--gutter) 14px;color:#fff;background:linear-gradient(to bottom,rgba(8,30,25,0) 0%,rgba(8,30,25,.55) 40%,rgba(8,30,25,.92) 100%);text-shadow:0 1px 2px rgba(0,0,0,.45)}
 h1.title{margin:0}
-.cover .title.eyebrow{font-size:12px;font-weight:700;letter-spacing:.05em;white-space:nowrap;text-transform:uppercase;line-height:1.35;margin:0;opacity:.95}.cover .title{display:block;font-size:25px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.cover .title.eyebrow{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 8px;max-width:100%;font-family:"Instrument Sans",system-ui,sans-serif;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;line-height:1.15;margin:0;padding:7px 12px;border-radius:14px;color:var(--lime);background:rgba(8,30,25,.55);border:1px solid rgba(201,233,142,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-shadow:none}
+.cover .title.eyebrow i{width:5px;height:5px;border-radius:50%;background:var(--lime);flex:none}
+.cover .title.eyebrow b{color:#fff;font-weight:700;white-space:nowrap}
+.cover .title.eyebrow span{white-space:nowrap}.cover .title{display:block;font-size:25px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
 .cover .tagline{display:block;margin-top:2px;font-family:"Fraunces","Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-variation-settings:"opsz" 60;font-size:22px;line-height:1.15;letter-spacing:-.01em;color:#fff}
 .cover .tagline em{font-style:italic;color:var(--lime)}
 .intro h1.serif-line{max-width:none;font-size:20px;white-space:nowrap;letter-spacing:-.015em}
@@ -112,11 +115,12 @@ h1.serif-line em{font-family:"Fraunces","Instrument Serif",Georgia,serif;font-st
 .intro{padding-top:20px}
 .intro h1,.intro .h1{max-width:24ch;font-weight:600;letter-spacing:-.015em}
 .intro .h1{font-size:22px;line-height:1.25;margin:0;color:var(--ink)}
-.where{margin-top:10px;line-height:1.4}
+.where{display:block;margin-top:10px;line-height:1.4;letter-spacing:0}
+h1 .where b{color:var(--ink)}
 .where a{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
 .where svg{width:18px;height:18px;fill:none;stroke:var(--call);stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;flex:none}
 .where b{font-size:15.5px;font-weight:600}
-.where span{font-size:12.5px;color:var(--call);text-decoration:underline;text-underline-offset:3px;margin-left:2px}
+.where span.dir::after{content:"Directions";font-size:12.5px;font-weight:500;color:var(--call);text-decoration:underline;text-underline-offset:3px;margin-left:2px}
 .rating{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13.5px;color:var(--ink-2);flex-wrap:wrap}
 .rating .stars{color:#e8a600;letter-spacing:1px;font-size:13.5px}
 .rating b{color:var(--ink);font-weight:600}
@@ -368,7 +372,7 @@ dialog#book-dialog .form,dialog#book-dialog .done{margin:0;padding:20px var(--gu
   <img src="/physiotherapy-near-me-delhi/assets/reception-800.webp" srcset="/physiotherapy-near-me-delhi/assets/reception-560.webp 560w, /physiotherapy-near-me-delhi/assets/reception-800.webp 800w, /physiotherapy-near-me-delhi/assets/reception-1200.webp 1200w" sizes="(max-width:720px) 100vw, 680px" width="1200" height="675" alt="Inside CB Physiotherapy Clinics, Delhi" fetchpriority="high" decoding="async">
   <div class="fees-line"><a href="#pricing" data-price-chip><span class="fa">First AI Assessment</span> <s class="slash">₹999</s><b class="free">Free</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div>
   <figcaption>
-   <p class="title eyebrow">Delhi&#8217;s Trusted Physio Network &#8226; 5+ Clinics</p>
+   <p class="title eyebrow"><span>Delhi&#8217;s Trusted Physio Network</span><i aria-hidden="true"></i><b>5+ Clinics</b></p>
   </figcaption>
  </figure>
 
