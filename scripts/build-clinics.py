@@ -208,7 +208,7 @@ def build_clinic(d, c):
     repl.update({
         'HEAD_SCRIPT': '', 'TOP_STRIP': '', 'ROBOTS': 'index, follow, max-image-preview:large', 'PLACENAME': e(c['short'] + ', New Delhi'), 'AREA_META': c['id'],
         'TITLE': e(c['title']), 'DESCRIPTION': e(c['description']), 'CANONICAL': page, 'OG_IMAGE': SITE + c['hero']['src'],
-        'FULL': e(c['full']), 'CALL_CONFIG': call_config(c.get('ads_call_label'), c['phone_display']), 'COVER_BLOCK': '<p class="title eyebrow"><span>Delhi&#8217;s Trusted Physio Network</span><b><i aria-hidden="true"></i>' + e(c['short']) + '</b></p>', 'COVER_TAG': '', 'H1': '<h1 class="h1">Expert Pain Relief &amp; Movement Recovery Physios Near You in <span class="where"><a href="' + maps_url(c) + '" target="_blank" rel="noopener" data-map="' + c['id'] + '">' + PIN + '<b>' + e(c['where']) + '</b><span class="dir" aria-label="Directions"></span></a></span></h1>', 'SHORT': e(c['short']), 'ID': c['id'], 'TEL': c['tel'], 'PHONE_DISPLAY': c['phone_display'],
+        'FULL': e(c['full']), 'CALL_CONFIG': call_config(c.get('ads_call_label'), c['phone_display']), 'COVER_BLOCK': '<p class="title eyebrow"><span>Delhi&#8217;s Trusted Physio Network</span><b><i aria-hidden="true"></i>' + e(c['short']) + '</b></p>', 'COVER_TAG': '', 'H1': '<h1 class="h1">Pain Relief &amp; Movement Recovery Physiotherapy Clinic Near You in <span class="where"><a href="' + maps_url(c) + '" target="_blank" rel="noopener" data-map="' + c['id'] + '">' + PIN + '<b>' + e(c['where']) + '</b><span class="dir" aria-label="Directions"></span></a></span></h1>', 'SHORT': e(c['short']), 'ID': c['id'], 'TEL': c['tel'], 'PHONE_DISPLAY': c['phone_display'],
         'PLACE_LINE': '',
         'RATING': str(c['rating']), 'COUNT_FMT': fmt_count(c['count']), 'RATING_SUFFIX': '', 'GOOGLE_URL': google_url(c),
         'TEAM_SECTION': team_section, 'REVIEWS_SUB': f'From the clinic\'s patient reviews. <a href="{google_url(c)}" target="_blank" rel="noopener" data-reviews>Read all {fmt_count(c["count"])} on Google</a>.',
@@ -310,7 +310,7 @@ def build_central(d):
            'telephone': CENTRAL_TEL, 'medicalSpecialty': 'Physiotherapy', 'areaServed': {'@type': 'City', 'name': 'New Delhi'},
            'aggregateRating': {'@type': 'AggregateRating', 'ratingValue': rating, 'reviewCount': total, 'bestRating': 5},
            'department': [{'@id': page_url(c) + '#clinic'} for c in cs], 'parentOrganization': {'@id': ORG_ID}, 'sameAs': ['https://cbphysiotherapy.in/']}
-    headline = 'Expert Pain Relief & Movement Recovery Physios Near You in ' + ', '.join(c['short'] for c in cs[:-1]) + ' and ' + cs[-1]['short']
+    headline = 'Pain Relief & Movement Recovery Physiotherapy Clinics Near You in ' + ', '.join(c['short'] for c in cs[:-1]) + ' and ' + cs[-1]['short']
     wp = webpage_ld(page, 'Best Physiotherapy Near You in Delhi | CB Physiotherapy', headline, page + '#org', SITE + hero['src']); wp['headline'] = headline; wp.pop('breadcrumb', None)
     ld = {'@context': 'https://schema.org', '@graph': [ORG_LD, wp, org] + [clinic_ld(d, c, with_staff=False) for c in cs] + [faq_ld(d, 'Delhi', CENTRAL_DISPLAY)]}
     data['cond'] = {'rules': ROUTING['conditions'], 'priority': ROUTING.get('condition_priority', ['rehab', 'spine', 'joint', 'other'])}
@@ -318,7 +318,7 @@ def build_central(d):
     repl.update({
         'HEAD_SCRIPT': routing_script(d), 'TOP_STRIP': '', 'ROBOTS': 'noindex, follow', 'PLACENAME': 'New Delhi', 'AREA_META': 'delhi',
         'TITLE': 'Best Physiotherapy Near You in Delhi | CB Physiotherapy', 'DESCRIPTION': 'Physiotherapy in Delhi for back, neck, knee and shoulder pain, injuries and post-surgery rehab at five CB Physiotherapy clinics: Saket, Greater Kailash, Safdarjung Enclave, Vasant Kunj and Dwarka. Same-day appointments, complimentary first AI assessment.',
-        'CANONICAL': page, 'OG_IMAGE': SITE + hero['src'], 'FULL': 'CB Physiotherapy Clinics, Delhi', 'CALL_CONFIG': call_config(d.get('central_ads_call_label'), CENTRAL_DISPLAY), 'COVER_BLOCK': '<p class="title eyebrow"><span>Delhi&#8217;s Trusted Physio Network</span><b><i aria-hidden="true"></i>5+ Clinics</b></p>', 'COVER_TAG': '', 'H1': '<h1 class="h1">Expert Pain Relief &amp; Movement Recovery Physios Near You in ' + pills + '</h1>', 'SHORT': 'Delhi', 'ID': 'delhi', 'TEL': CENTRAL_TEL, 'PHONE_DISPLAY': CENTRAL_DISPLAY,
+        'CANONICAL': page, 'OG_IMAGE': SITE + hero['src'], 'FULL': 'CB Physiotherapy Clinics, Delhi', 'CALL_CONFIG': call_config(d.get('central_ads_call_label'), CENTRAL_DISPLAY), 'COVER_BLOCK': '<p class="title eyebrow"><span>Delhi&#8217;s Trusted Physio Network</span><b><i aria-hidden="true"></i>5+ Clinics</b></p>', 'COVER_TAG': '', 'H1': '<h1 class="h1">Pain Relief &amp; Movement Recovery Physiotherapy Clinics Near You in ' + pills + '</h1>', 'SHORT': 'Delhi', 'ID': 'delhi', 'TEL': CENTRAL_TEL, 'PHONE_DISPLAY': CENTRAL_DISPLAY,
         'PLACE_LINE': '',
         'RATING': str(rating), 'COUNT_FMT': fmt_count(total), 'RATING_SUFFIX': ', 5 clinics', 'GOOGLE_URL': '#clinics',
         'TEAM_SECTION': team_section, 'REVIEWS_SUB': 'From patient reviews published for each clinic. Ratings and all reviews are on each clinic\'s Google profile below.',
