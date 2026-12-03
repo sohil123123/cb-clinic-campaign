@@ -131,6 +131,7 @@ table.pages tr.pg-sub.strong td{color:var(--ink);font-weight:500}table.pages tr.
 .cmp-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .cmp-best{background:var(--brand-soft);border-radius:4px;padding:0 4px}
 .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+tr.pg-sub.good td:nth-child(2){color:#1f7a4d}tr.pg-sub.warn td:nth-child(2){color:#9b5c00}
 tr.pg-sub.note td{color:var(--muted,#6b7280);font-style:italic}
 </style>
 </head>
@@ -487,7 +488,17 @@ function renderPages(ev){
    const credited=pe.concat(picked);top=row(pageName(pg),credited,'',journey(credited));
    subs.push(row('Stayed on the central page',stayed,'sub',journey(stayed)));
    const wouldKeys=[...new Set(stayed.map(e=>{const w=sessionWould.get(e.session);return w?w.clinic+'|'+w.how:'';}).filter(Boolean))].sort();wouldKeys.forEach(k=>{const [cl,how]=k.split('|');const se=stayed.filter(e=>{const w=sessionWould.get(e.session);return w&&w.clinic+'|'+w.how===k;});subs.push(row('→ hand-over off: would have gone to '+(CLINIC[cl]||cl)+' ('+(HOW[how]||how).toLowerCase()+')',se,'sub2',journey(se)));});
-   if(central.length){subs.push(row('Chose a clinic by hand (journey: central + clinic page, leads included)',central,'sub strong',journey(central)));[...new Set(picked.map(e=>e.page))].forEach(cp=>{const ce=picked.filter(e=>e.page===cp);const ss=new Set(ce.map(e=>e.session));subs.push(row('→ '+pageName(cp),ce,'sub2',journey(pe.filter(e=>ss.has(e.session)).concat(ce))));});}
+   if(central.length){subs.push(row('Chose a clinic by hand (journey: central + clinic page, leads included)',central,'sub strong',journey(central)));[...new Set(picked.map(e=>e.page))].forEach(cp=>{const ce=picked.filter(e=>e.page===cp);const ss=new Set(ce.map(e=>e.session));subs.push(row('→ '+pageName(cp),ce,'sub2',journey(pe.filter(e=>ss.has(e.session)).concat(ce))));});
+    // Rule check: would the (switched-off) automatic hand-over have sent this person to the clinic they chose?
+    const ruleOf=sid=>sessionWould.get(sid)||null;const chosenOf=sid=>{const v=picked.find(e=>e.session===sid);return v?(arr(v).clinic||''):'';};
+    const pickSessions=[...pickSess];const grp={match:[],mismatch:[],none:[]};
+    pickSessions.forEach(sid=>{const r=ruleOf(sid),c=chosenOf(sid);if(!r||!r.clinic)grp.none.push(sid);else if(r.clinic===c)grp.match.push(sid);else grp.mismatch.push(sid);});
+    const evOf=ids=>{const set=new Set(ids);return central.filter(e=>set.has(e.session));};
+    const ruled=grp.match.length+grp.mismatch.length;
+    subs.push(row('Rule check: auto hand-over would have picked the same clinic'+(ruled?' ('+Math.round(grp.match.length/ruled*100)+'% of '+ruled+' with a rule)':''),evOf(grp.match),'sub2 good',journey(evOf(grp.match))));
+    const mm=grp.mismatch.map(sid=>{const r=ruleOf(sid);return (CLINIC[r.clinic]||r.clinic)+' → '+(CLINIC[chosenOf(sid)]||chosenOf(sid));});const mmTop=Object.entries(mm.reduce((a,k)=>(a[k]=(a[k]||0)+1,a),{})).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,n])=>k+(n>1?' ×'+n:'')).join(', ');
+    subs.push(row('Rule check: rule would have sent them elsewhere'+(mmTop?' (rule → chosen: '+mmTop+')':''),evOf(grp.mismatch),'sub2 warn',journey(evOf(grp.mismatch))));
+    subs.push(row('Rule check: no rule applied (location unknown or far)',evOf(grp.none),'sub2',journey(evOf(grp.none))));}
    const handed=ev.filter(e=>!isC(e.page)&&arr(e).kind==='via');if(handed.length){subs.push(row('Handed over automatically (counted under the clinic page)',handed,'sub note'));[...new Set(handed.map(e=>e.page))].forEach(cp=>subs.push(row('→ '+pageName(cp),handed.filter(e=>e.page===cp),'sub2')));}
   }else{
    const direct=pe.filter(e=>arr(e).kind==='direct'),via=pe.filter(e=>arr(e).kind==='via'),pick=pe.filter(e=>arr(e).kind==='pick');
