@@ -154,7 +154,7 @@ def clinic_ld(d, c, with_staff=True):
         'hasMap': google_url(c), 'sameAs': [c['page'], google_url(c)],
         'openingHoursSpecification': [{'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
                                        'opens': f'{d.get("open_hour", 9):02d}:00', 'closes': f'{d.get("close_hour", 20):02d}:00'}],
-        'areaServed': [{'@type': 'Place', 'name': n + ', New Delhi'} for n in [c['short']] + c['near']],
+        'areaServed': [{'@type': 'Place', 'name': n + ', Delhi'} for n in [c['short']] + c['near']],
         'aggregateRating': {'@type': 'AggregateRating', 'ratingValue': c['rating'], 'reviewCount': c['count'], 'bestRating': 5},
         'parentOrganization': {'@id': ORG_ID}, 'brand': {'@id': ORG_ID}, 'isAcceptingNewPatients': True,
     }
@@ -243,7 +243,7 @@ def build_clinic(d, c):
     data = {'mode': 'clinic', 'id': c['id'], 'short': c['short'], 'full': c['full'], 'wa_name': c['full'], 'at': 'at ' + c['short'], 'rv_at': c['short'],
             'tel': c['tel'], 'phone_display': c['phone_display'], 'whatsapp': d['whatsapp'], 'rating': c['rating'], 'count_fmt': fmt_count(c['count']),
             'open_hour': d.get('open_hour', 9), 'close_hour': d.get('close_hour', 20), 'open_label': open_label(d), 'close_label': close_label(d), 'reviews': c['reviews'], 'clinic_names': {}, 'decomp': bool(c.get('decompression'))}
-    ld = {'@context': 'https://schema.org', '@graph': [ORG_LD, webpage_ld(page_url(c), c['title'], meta_description(c['short'] + ', Delhi'), page_url(c) + '#clinic', SITE + c['hero']['src']), clinic_ld(d, c), clinic_where_faq(faq_ld(d, c['short'], c['phone_display'], bool(c.get('decompression'))), d, c),
+    ld = {'@context': 'https://schema.org', '@graph': [ORG_LD, dict(webpage_ld(page_url(c), c['title'], meta_description(c['short'] + ', Delhi'), page_url(c) + '#clinic', SITE + c['hero']['src']), headline='Physiotherapy Clinic in ' + c['short'] + ', Delhi: Advanced Ortho, Spine and Sports Rehab'), clinic_ld(d, c), clinic_where_faq(faq_ld(d, c['short'], c['phone_display'], bool(c.get('decompression'))), d, c),
           {'@type': 'BreadcrumbList', '@id': page_url(c) + '#breadcrumb', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'CB Physiotherapy Delhi', 'item': SITE + '/physiotherapy-near-me-delhi/'},
                                                            {'@type': 'ListItem', 'position': 2, 'name': c['full'], 'item': page}]}]}
     data['cond'] = {'rules': ROUTING['conditions'], 'priority': ROUTING.get('condition_priority', ['rehab', 'spine', 'joint', 'other'])}
