@@ -555,7 +555,7 @@ dialog#book-dialog .form,dialog#book-dialog .done{margin:0;padding:20px var(--gu
  const DEC=D.mode==='central'?'some':(D.decomp?'yes':'no');const decAt='*';const DEC_NOTE='* Robotic spinal decompression is available at our Dwarka and Greater Kailash clinics.';
  const CONCERNS={
   all:{name:'Accurate Assessments, Advanced Modalities, Recovery Tracking.',short:'a first assessment',title:'Your first visit',api:'',
-   intro:D.mode==='clinic'?'<b>Best Physiotherapists with Hi-Tech Clinic in '+D.short+', Delhi</b> for Accurate Diagnosis, Advanced Treatments &amp; Precision Recovery.':'<b>Best Physiotherapists with Hi-Tech Clinics in Delhi</b> for Accurate Diagnosis, Advanced Treatments &amp; Precision Recovery.',
+   intro:'<b>Best Physiotherapists with Hi-Tech '+(D.mode==='clinic'?'Clinic':'Clinics')+'</b> for Accurate Diagnosis, Advanced Treatments &amp; Precision Recovery.',
    assess:'Your physiotherapist works through an AI-guided assessment: history, movement, strength and the tests that fit your problem.',
    relief:'Hands-on treatment, with Class 4 laser or TECAR where it helps, so you leave the first visit already feeling the difference.',
    recover:DEC==='yes'?'A programme built around the cause, not the symptom: robotic spinal decompression for disc and nerve pain, measured strengthening or staged rehab, matched to you.':DEC==='some'?'A programme built around the cause, not the symptom: robotic spinal decompression* for disc and nerve pain, measured strengthening or staged rehab, matched to you.':'A programme built around the cause, not the symptom: targeted manual therapy, measured strengthening or staged rehab, matched to you.',
