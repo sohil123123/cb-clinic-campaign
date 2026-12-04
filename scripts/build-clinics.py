@@ -149,6 +149,8 @@ def clinic_ld(d, c, with_staff=True):
 
 def fill(repl, out_path, label):
     out = TEMPLATE
+    mode = 'central' if label.startswith('central') or 'clinic=' not in label else 'clinic'
+    out = re.sub(r'<!--C:(\w+)-->(.*?)<!--/C-->', lambda m: m.group(2) if m.group(1) == mode else '', out, flags=re.S)
     for k, v in repl.items():
         out = out.replace('{{' + k + '}}', v)
     out = out.replace('href="#clinics" target="_blank" rel="noopener"', 'href="#clinics"')
@@ -296,7 +298,7 @@ def build_central(d):
                     f'<div class="cmap" id="clinic-map"><div class="ph">Map loads as you scroll</div></div><div class="legend" aria-label="Clinics on the map">{legend}</div>'
                     f'<div class="ccar" aria-label="Our clinics">{ccards}</div>')
     # Clinic buttons live inside the H1 as visible links, so the heading reads "...Near You in Saket, Greater Kailash, ..." to search engines
-    pills = '<span class="clinic-pills">' + ', '.join(f'<a href="/physiotherapy-near-me-{c["slug"]}/" data-book data-clinic="{c["id"]}" data-place="h1_pill">{PIN}{e(c["short"])}</a>' for c in cs) + '</span>'
+    pills = '<ul class="clinic-pills" aria-label="Our clinics">' + ''.join(f'<li><a href="/physiotherapy-near-me-{c["slug"]}/" data-book data-clinic="{c["id"]}" data-place="h1_pill">{e(c["short"])}</a></li>' for c in cs) + '</ul>'
     clinic_field = ('<div class="field"><label>Which clinic?</label><div class="pick clinics" role="group" aria-label="Clinic">' +
                     ''.join(f'<button type="button" data-clinic="{c["id"]}" aria-pressed="false">{e(c["short"])}</button>' for c in cs) +
                     '<button type="button" data-clinic="help" aria-pressed="false">Nearest to me</button></div></div>\n  ')
@@ -318,9 +320,9 @@ def build_central(d):
     repl.update({
         'HEAD_SCRIPT': routing_script(d), 'TOP_STRIP': '', 'ROBOTS': 'noindex, follow', 'PLACENAME': 'New Delhi', 'AREA_META': 'delhi',
         'TITLE': 'Best Physiotherapy Near You in Delhi | CB Physiotherapy', 'DESCRIPTION': 'Best Physiotherapists with Hi-Tech Clinics in Delhi for Accurate Diagnosis, Advanced Treatments &amp; Precision Recovery.',
-        'CANONICAL': page, 'OG_IMAGE': SITE + hero['src'], 'FULL': 'CB Physiotherapy Clinics, Delhi', 'CALL_CONFIG': call_config(d.get('central_ads_call_label'), CENTRAL_DISPLAY), 'COVER_BLOCK': '<p class="title eyebrow"><span>Delhi&#8217;s Trusted Physio Network</span><b><i aria-hidden="true"></i>5+ Clinics</b></p>', 'COVER_TAG': '', 'H1': '<h1 class="h1"><span class="go">Start Your Recovery Journey Today&#8230;</span> <mark>Free</mark> Consultation at Trusted Physiotherapy Clinics in Delhi ' + pills + '</h1>', 'SHORT': 'Delhi', 'ID': 'delhi', 'TEL': CENTRAL_TEL, 'PHONE_DISPLAY': CENTRAL_DISPLAY,
-        'PLACE_LINE': '<p class="lead-desc">Best Physiotherapists with Hi-Tech Clinics in Delhi for Accurate Diagnosis, Advanced Treatments &amp; Precision Recovery.</p>',
-        'RATING': str(rating), 'COUNT_FMT': fmt_count(total), 'RATING_SUFFIX': '', 'COVER_BADGE': '<span class="cl5">' + PIN + '5 Delhi Clinics</span>', 'GOOGLE_URL': '#clinics',
+        'CANONICAL': page, 'OG_IMAGE': SITE + hero['src'], 'FULL': 'CB Physiotherapy Clinics, Delhi', 'CALL_CONFIG': call_config(d.get('central_ads_call_label'), CENTRAL_DISPLAY), 'COVER_BLOCK': '<p class="title eyebrow"><span>Delhi&#8217;s Trusted Physio Network</span><b><i aria-hidden="true"></i>5+ Clinics</b></p>', 'COVER_TAG': '', 'H1': '<h1 class="serif-line">5 Delhi Clinics, <em>One Standard of Care.</em></h1>', 'SHORT': 'Delhi', 'ID': 'delhi', 'TEL': CENTRAL_TEL, 'PHONE_DISPLAY': CENTRAL_DISPLAY,
+        'PLACE_LINE': pills,
+        'RATING': str(rating), 'COUNT_FMT': fmt_count(total), 'RATING_SUFFIX': ', 5 clinics', 'COVER_BADGE': '<span class="cl5">' + PIN + '5 Delhi Clinics</span>', 'GOOGLE_URL': '#clinics',
         'TEAM_SECTION': team_section, 'REVIEWS_SUB': 'From patient reviews published for each clinic. Ratings and all reviews are on each clinic\'s Google profile below.',
         'HERE_SECTION': here_section, 'OTHERS_BLOCK': '', 'CLINIC_FIELD': clinic_field, 'SOURCE': 'google-ads-delhi-landing',
         'FOOTER_LINE': f'<b>CB Physiotherapy, Delhi</b>. Five clinics: ' + ', '.join(f'<a href="/physiotherapy-near-me-{c["slug"]}/" data-book data-clinic="{c["id"]}" data-place="footer">{e(c["short"])}</a>' for c in cs) + f'. Open {hours_label(d)}, every day. Central line <a href="tel:{CENTRAL_TEL}">{CENTRAL_DISPLAY}</a>. <a href="https://cbphysiotherapy.in/" rel="noopener">cbphysiotherapy.in</a>.',

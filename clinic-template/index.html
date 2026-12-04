@@ -77,6 +77,9 @@ p{margin:0}
 .cover .fees-line{position:absolute;top:12px;left:var(--gutter);right:var(--gutter);display:flex;justify-content:flex-end;gap:6px;flex-wrap:nowrap;overflow:hidden}
 .cover .fees-line a{display:inline-flex;align-items:center;gap:4px;padding:8px 8px 8px 13px;border-radius:10px;background:rgba(255,255,255,.97);color:var(--ink);font-size:14px;line-height:1.25;font-weight:500;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.15);text-decoration:none}
 .cover .fees-line a b{font-weight:700;color:var(--green);font-size:15px}
+.cover .fees-line.old{justify-content:flex-start}
+.cover .fees-line span{display:inline-block;padding:8px 13px;border-radius:10px;background:rgba(255,255,255,.97);color:var(--ink);font-size:14px;line-height:1.25;font-weight:500;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.cover .fees-line span b{font-weight:700;color:var(--green);font-size:15px}
 .cover .fees-line a .fa{font-weight:700;color:var(--green-ink);font-size:15px;letter-spacing:-.01em}
 .cover .fees-line a s{color:var(--ink);font-size:15px;font-weight:700;margin-left:4px}
 s.slash{text-decoration:none;position:relative;display:inline-block;padding:0 2px}
@@ -375,16 +378,19 @@ dialog#book-dialog .form,dialog#book-dialog .done{margin:0;padding:20px var(--gu
 <main id="top">
  <figure class="cover {{HERO_CLASS}}">
   <img src="{{HERO_SRC}}"{{HERO_SRCSET_ATTR}} width="{{HERO_W}}" height="{{HERO_H}}" alt="Inside {{FULL}}" fetchpriority="high" decoding="async">
-  <div class="fees-line"><a href="#pricing" data-price-chip><span class="fa">AI Physio Assessment</span> <s class="slash">₹999</s><b class="free">Free</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div>
-  <figcaption>
-   {{COVER_BADGE}}<p class="rating on-photo"><svg class="gmark" viewBox="0 0 48 48" aria-label="Google"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6C44.4 38.02 46.98 31.86 46.98 24.55z"/><path fill="#FBBC05" d="M10.53 28.59A14.41 14.41 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.87 23.87 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.15 1.45-4.92 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span class="stars" aria-hidden="true">★★★★★</span><span><b>{{RATING}}</b> from <a href="{{GOOGLE_URL}}" target="_blank" rel="noopener" data-reviews>{{COUNT_FMT}} reviews</a>{{RATING_SUFFIX}}</span></p>
-{{COVER_TAG}}  </figcaption>
+<!--C:clinic-->  <div class="fees-line"><a href="#pricing" data-price-chip><span class="fa">AI Physio Assessment</span> <s class="slash">₹999</s><b class="free">Free</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div>
+<!--/C--><!--C:central-->  <div class="fees-line old"><span>Sessions <b>₹999 to ₹1,499</b></span></div>
+<!--/C-->  <figcaption>
+<!--C:clinic-->   {{COVER_BADGE}}<p class="rating on-photo"><svg class="gmark" viewBox="0 0 48 48" aria-label="Google"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6C44.4 38.02 46.98 31.86 46.98 24.55z"/><path fill="#FBBC05" d="M10.53 28.59A14.41 14.41 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.87 23.87 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.15 1.45-4.92 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span class="stars" aria-hidden="true">★★★★★</span><span><b>{{RATING}}</b> from <a href="{{GOOGLE_URL}}" target="_blank" rel="noopener" data-reviews>{{COUNT_FMT}} reviews</a>{{RATING_SUFFIX}}</span></p>
+<!--/C--><!--C:central-->   <span class="title">Advanced Ortho, Spine &amp; Sports Rehab</span>
+<!--/C-->{{COVER_TAG}}  </figcaption>
  </figure>
 
  <section class="intro wrap">
   {{H1}}
   {{PLACE_LINE}}
-  <div class="cta" id="hero-cta">
+<!--C:central-->  <p class="rating"><svg class="gmark" viewBox="0 0 48 48" aria-label="Google"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6C44.4 38.02 46.98 31.86 46.98 24.55z"/><path fill="#FBBC05" d="M10.53 28.59A14.41 14.41 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.87 23.87 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.15 1.45-4.92 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span class="stars" aria-hidden="true">★★★★★</span><span><b>{{RATING}}</b> from <a href="{{GOOGLE_URL}}" target="_blank" rel="noopener" data-reviews>{{COUNT_FMT}} reviews</a>{{RATING_SUFFIX}}</span></p>
+<!--/C-->  <div class="cta" id="hero-cta">
    <a class="btn call" href="tel:{{TEL}}" data-call="{{ID}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3 4 4c-2 6 10 18 16 16l1-3-5-3-2 2c-3-1-5-3-6-6l2-2z"/></svg>Call to Book Now</a>
   </div>
  </section>
