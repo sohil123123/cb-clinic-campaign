@@ -84,6 +84,17 @@ def review_ld(rows):
     return out
 
 
+def nearest_text(d, cs):
+    where = '; '.join(f"{c['short']} ({c['nearby']})" for c in cs)
+    return f'CB Physiotherapy has five physiotherapy clinics in Delhi: {where}. All are open {hours_label(d)} every day, with the same fees and the same assessment. Choose the one closest to you, or request a call back and we will suggest the nearest clinic.'
+
+
+def nearest_faq(faq, d, cs):
+    faq['mainEntity'].insert(0, {'@type': 'Question', 'name': 'Where is the nearest CB Physiotherapy clinic in Delhi?',
+        'acceptedAnswer': {'@type': 'Answer', 'text': nearest_text(d, cs)}})
+    return faq
+
+
 def faq_ld(d, place, phone_display, decomp=True):
     return {'@type': 'FAQPage', 'mainEntity': [
         {'@type': 'Question', 'name': f'Do I need a doctor\'s referral for physiotherapy at CB Physiotherapy {place}?',
@@ -123,7 +134,7 @@ def clinic_ld(d, c, with_staff=True):
     lat, lng = c['latlng']
     page = page_url(c)
     node = {
-        '@type': ['MedicalClinic', 'LocalBusiness'], '@id': page + '#clinic', 'name': c['full'], 'url': page,
+        '@type': ['MedicalClinic', 'Physiotherapy', 'LocalBusiness'], '@id': page + '#clinic', 'name': c['full'], 'url': page,
         'image': [SITE + c['hero']['src']], 'logo': SITE + '/physiotherapy-near-me-delhi/assets/cb-logo-480.webp',
         'telephone': c['tel'], 'priceRange': '₹999 - ₹1,499', 'currenciesAccepted': 'INR', 'paymentAccepted': 'Cash, Card, UPI',
         'medicalSpecialty': 'Physiotherapy',
@@ -202,7 +213,7 @@ def build_clinic(d, c):
     data = {'mode': 'clinic', 'id': c['id'], 'short': c['short'], 'full': c['full'], 'wa_name': c['full'], 'at': 'at ' + c['short'], 'rv_at': c['short'],
             'tel': c['tel'], 'phone_display': c['phone_display'], 'whatsapp': d['whatsapp'], 'rating': c['rating'], 'count_fmt': fmt_count(c['count']),
             'open_hour': d.get('open_hour', 9), 'close_hour': d.get('close_hour', 20), 'open_label': open_label(d), 'close_label': close_label(d), 'reviews': c['reviews'], 'clinic_names': {}, 'decomp': bool(c.get('decompression'))}
-    ld = {'@context': 'https://schema.org', '@graph': [ORG_LD, webpage_ld(page_url(c), c['title'], c['description'], page_url(c) + '#clinic', SITE + c['hero']['src']), clinic_ld(d, c), faq_ld(d, c['short'], c['phone_display'], bool(c.get('decompression'))),
+    ld = {'@context': 'https://schema.org', '@graph': [ORG_LD, webpage_ld(page_url(c), c['title'], 'Best Physiotherapists with Hi-Tech Clinic in ' + c['short'] + ', Delhi for Accurate Diagnosis, Advanced Treatments and Precision Recovery.', page_url(c) + '#clinic', SITE + c['hero']['src']), clinic_ld(d, c), faq_ld(d, c['short'], c['phone_display'], bool(c.get('decompression'))),
           {'@type': 'BreadcrumbList', '@id': page_url(c) + '#breadcrumb', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'CB Physiotherapy Delhi', 'item': SITE + '/physiotherapy-near-me-delhi/'},
                                                            {'@type': 'ListItem', 'position': 2, 'name': c['full'], 'item': page}]}]}
     data['cond'] = {'rules': ROUTING['conditions'], 'priority': ROUTING.get('condition_priority', ['rehab', 'spine', 'joint', 'other'])}
@@ -260,6 +271,9 @@ location.replace('/physiotherapy-near-me-'+slug+'/?'+q.toString()+location.hash)
     return js % json.dumps(rules, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
 
+CENTRAL_TITLE = 'Physiotherapy Clinics in Delhi Near You | First Consultation Free | CB Physiotherapy'
+
+
 def build_central(d):
     cs = d['clinics']
     total = sum(c['count'] for c in cs)
@@ -309,17 +323,18 @@ def build_central(d):
             'slug_ids': {c['slug']: c['id'] for c in cs},
             'clinics': [{'id': c['id'], 'short': c['short'], 'full': c['full'], 'where': c['where'], 'latlng': c['latlng'], 'maps': maps_url(c)} for c in cs]}
     org = {'@type': 'MedicalOrganization', '@id': page + '#org', 'name': 'CB Physiotherapy Delhi', 'url': page, 'logo': SITE + '/physiotherapy-near-me-delhi/assets/cb-logo-480.webp',
-           'telephone': CENTRAL_TEL, 'medicalSpecialty': 'Physiotherapy', 'areaServed': {'@type': 'City', 'name': 'New Delhi'},
+           'telephone': CENTRAL_TEL, 'medicalSpecialty': 'Physiotherapy', 'areaServed': {'@type': 'City', 'name': 'Delhi'},
+           'availableService': [{'@type': 'MedicalTherapy', 'name': n} for n in SERVICES],
            'aggregateRating': {'@type': 'AggregateRating', 'ratingValue': rating, 'reviewCount': total, 'bestRating': 5},
            'department': [{'@id': page_url(c) + '#clinic'} for c in cs], 'parentOrganization': {'@id': ORG_ID}, 'sameAs': ['https://cbphysiotherapy.in/']}
-    headline = 'Start Your Recovery Journey Today: Free Consultation at Trusted Physiotherapy Clinics in Delhi: ' + ', '.join(c['short'] for c in cs[:-1]) + ' and ' + cs[-1]['short']
-    wp = webpage_ld(page, 'Best Physiotherapy Near You in Delhi | CB Physiotherapy', headline, page + '#org', SITE + hero['src']); wp['headline'] = headline; wp.pop('breadcrumb', None)
-    ld = {'@context': 'https://schema.org', '@graph': [ORG_LD, wp, org] + [clinic_ld(d, c, with_staff=False) for c in cs] + [faq_ld(d, 'Delhi', CENTRAL_DISPLAY)]}
+    headline = '5 Delhi Clinics, One Standard of Care: physiotherapy in ' + ', '.join(c['short'] for c in cs[:-1]) + ' and ' + cs[-1]['short']
+    wp = webpage_ld(page, CENTRAL_TITLE, 'Best Physiotherapists with Hi-Tech Clinics in Delhi for Accurate Diagnosis, Advanced Treatments and Precision Recovery.', page + '#org', SITE + hero['src']); wp['headline'] = headline; wp.pop('breadcrumb', None)
+    ld = {'@context': 'https://schema.org', '@graph': [ORG_LD, wp, org] + [clinic_ld(d, c, with_staff=False) for c in cs] + [nearest_faq(faq_ld(d, 'Delhi', CENTRAL_DISPLAY), d, cs)]}
     data['cond'] = {'rules': ROUTING['conditions'], 'priority': ROUTING.get('condition_priority', ['rehab', 'spine', 'joint', 'other'])}
     repl = common(d, hero, data, round(lat, 5), round(lng, 5))
     repl.update({
         'HEAD_SCRIPT': routing_script(d), 'TOP_STRIP': '', 'ROBOTS': 'noindex, follow', 'PLACENAME': 'New Delhi', 'AREA_META': 'delhi',
-        'TITLE': 'Best Physiotherapy Near You in Delhi | CB Physiotherapy', 'DESCRIPTION': 'Best Physiotherapists with Hi-Tech Clinics in Delhi for Accurate Diagnosis, Advanced Treatments &amp; Precision Recovery.',
+        'TITLE': CENTRAL_TITLE, 'NEAREST_TEXT': e(nearest_text(d, cs)), 'DESCRIPTION': 'Best Physiotherapists with Hi-Tech Clinics in Delhi for Accurate Diagnosis, Advanced Treatments &amp; Precision Recovery.',
         'CANONICAL': page, 'OG_IMAGE': SITE + hero['src'], 'FULL': 'CB Physiotherapy Clinics, Delhi', 'CALL_CONFIG': call_config(d.get('central_ads_call_label'), CENTRAL_DISPLAY), 'COVER_BLOCK': '<p class="title eyebrow"><span>Delhi&#8217;s Trusted Physio Network</span><b><i aria-hidden="true"></i>5+ Clinics</b></p>', 'COVER_TAG': '', 'H1': '<h1 class="serif-line">5 Delhi Clinics, <em>One Standard of Care.</em></h1>', 'SHORT': 'Delhi', 'ID': 'delhi', 'TEL': CENTRAL_TEL, 'PHONE_DISPLAY': CENTRAL_DISPLAY,
         'PLACE_LINE': pills,
         'RATING': str(rating), 'COUNT_FMT': fmt_count(total), 'RATING_SUFFIX': ', 5 clinics', 'COVER_BADGE': '<span class="cl5">' + PIN + '5 Delhi Clinics</span>', 'GOOGLE_URL': '#clinics',
