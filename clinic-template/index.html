@@ -319,6 +319,14 @@ h1 .clinic-pills{letter-spacing:0}
 .cc .acts button.bk{color:#fff;background:var(--green);border-color:var(--green)}
 .cc .acts svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 /* booking dialog */
+.nudge{position:fixed;left:var(--gutter);right:var(--gutter);bottom:calc(14px + env(safe-area-inset-bottom));z-index:31;display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 34px rgba(20,62,55,.18);transform:translateY(16px);opacity:0;pointer-events:none;transition:transform .35s ease,opacity .35s ease}
+.nudge.on{transform:none;opacity:1;pointer-events:auto}
+.bar.show~.nudge{bottom:calc(78px + env(safe-area-inset-bottom))}
+.nudge p{margin:0;flex:1;font-size:13.5px;line-height:1.35;color:var(--ink)}
+.nudge p b{display:block;font-size:14.5px}
+.nudge .btn{min-height:40px;padding:8px 12px;font-size:13.5px;border-radius:10px;white-space:nowrap}
+.nudge .nx{flex:none;width:28px;height:28px;border:0;background:none;font-size:20px;line-height:1;color:var(--muted,#667);cursor:pointer;margin:-14px -6px 0 0;align-self:flex-start}
+@media(min-width:721px){.nudge,.bar.show~.nudge{left:auto;right:24px;bottom:96px;width:340px}}
 dialog#book-dialog{border:0;padding:0;width:min(100%,520px);max-width:100%;border-radius:20px 20px 0 0;margin:auto 0 0;box-shadow:0 -10px 40px rgba(20,62,55,.18);background:#fff;color:var(--ink)}
 @media(min-width:721px){dialog#book-dialog{border-radius:20px;margin:auto}}
 dialog#book-dialog::backdrop{background:rgba(10,30,25,.45);backdrop-filter:blur(2px)}
@@ -494,6 +502,7 @@ dialog#book-dialog .form,dialog#book-dialog .done{margin:0;padding:20px var(--gu
  <a class="btn wa" href="#" data-wa data-intent="floating" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.6-4A8 8 0 1 1 20 11.5Z"/></svg>WhatsApp</a>
  <button class="btn" type="button" data-book data-place="floating">Book Now</button>
 </div>
+<div class="nudge" id="nudge" role="complementary" aria-label="Call back offer" hidden><p id="nudge-txt"><b>Get a free call back</b>We call within 15 min.</p><button class="btn" type="button" data-book data-place="nudge" id="nudge-btn">Call me</button><button type="button" class="nx" id="nudge-x" aria-label="Dismiss">×</button></div>
 
 <script id="clinic-data" type="application/json">{{DATA}}</script>
 <script>
@@ -606,6 +615,23 @@ dialog#book-dialog .form,dialog#book-dialog .done{margin:0;padding:20px var(--gu
   if(fromClick){requestAnimationFrame(()=>{const y=$('#care-heading').getBoundingClientRect().bottom+scrollY-58+2;scrollTo({top:Math.max(0,y),behavior:'smooth'});});}}
  document.addEventListener('click',e=>{const a=e.target.closest('[data-price-chip]');if(!a)return;e.preventDefault();const t=$('#pricing h2')||$('#pricing');if(t){const go=b=>scrollTo({top:t.getBoundingClientRect().top+scrollY-76,behavior:b});go('smooth');setTimeout(()=>{const off=t.getBoundingClientRect().top-76;if(Math.abs(off)>6)go('smooth');},900);}push({event:'price_chip_click'});});
  document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{chosen=true;render(b.dataset.c,true);setTimeout(()=>window.cbOpenBook&&window.cbOpenBook({place:'care_tabs'}),450);push({event:'concern_selected',concern:b.dataset.concern,placement:'care_tabs'});ga('concern_selected',{concern:b.dataset.concern});}));
+
+ // Gentle call-back nudge: once per visit, after 40s or once pricing is seen; never if the visitor already engaged or dismissed it.
+ (function(){const n=$('#nudge');if(!n)return;let done=false,t=0,io=null;const SS='cb_nudge';
+  const ss=k=>{try{return sessionStorage.getItem(k)}catch(_){return null}};const setss=(k,v)=>{try{sessionStorage.setItem(k,v)}catch(_){}};
+  if(ss(SS))return;
+  const tr=(ev,p)=>{try{window.cbTrack&&window.cbTrack(ev,p||{})}catch(_){};ga(ev,p);};
+  const stop=why=>{if(done)return;done=true;setss(SS,why);clearTimeout(t);io&&io.disconnect();};
+  const hide=()=>{n.classList.remove('on');setTimeout(()=>{n.hidden=true},400);};
+  document.addEventListener('click',e=>{const a=e.target.closest('a,button');if(!a||a.closest('#nudge'))return;if(a.matches('a[href^="tel:"],[data-wa],[data-book]')){stop('engaged');if(!n.hidden)hide();}},true);
+  const show=trigger=>{if(done)return;if(window.cbBookOpened){stop('engaged');return;}const dlg=$('#book-dialog');if(dlg&&dlg.open)return;stop('shown');
+   if(document.body.classList.contains('after-hours')){$('#nudge-txt').innerHTML='<b>Opens at 9am</b>Reserve now, we call first thing.';$('#nudge-btn').textContent='Reserve slot';}
+   n.hidden=false;requestAnimationFrame(()=>n.classList.add('on'));tr('nudge_shown',{trigger});};
+  $('#nudge-x').addEventListener('click',()=>{hide();tr('nudge_dismissed',{});});
+  $('#nudge-btn').addEventListener('click',()=>hide());
+  t=setTimeout(()=>show('time'),40000);
+  const pr=$('#pricing');if(pr&&'IntersectionObserver' in window){io=new IntersectionObserver(es=>{es.forEach(x=>{if(!x.isIntersecting&&x.boundingClientRect.top<0)show('pricing');})});io.observe(pr);}
+ })();
  // Pre-select the care area when the ad keyword names a condition (rules from routing.json, embedded at build).
  const kwText=(Q.get('utm_term')||Q.get('kw')||'');const kwWords=' '+kwText.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()+' ';
  const hasPh=p=>kwWords.indexOf(' '+p.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()+' ')>=0;
@@ -619,7 +645,7 @@ dialog#book-dialog .form,dialog#book-dialog .done{margin:0;padding:20px var(--gu
  const setPick=v=>{pickBtns.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.pick===v)));$('#concern').value=v||'';$('#dlg-title').textContent=v&&CONCERNS[v]?CONCERNS[v].title:'Book your first visit';};
  pickBtns.forEach(b=>b.addEventListener('click',()=>setPick(b.dataset.pick)));
  document.querySelectorAll('.when button').forEach(b=>b.addEventListener('click',()=>document.querySelectorAll('.when button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))));
- window.cbOpenBook=o=>{o=o||{};setPick(chosen?current:'');errBox.style.display='none';if(o.clinic&&clinicBtns.length)clinicBtns.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.clinic===o.clinic)));if(!dlg.open)dlg.showModal();if(!o.place||o.place!=='care_tabs')setTimeout(()=>$('#name').focus(),50);};
+ window.cbOpenBook=o=>{o=o||{};window.cbBookOpened=1;setPick(chosen?current:'');errBox.style.display='none';if(o.clinic&&clinicBtns.length)clinicBtns.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.clinic===o.clinic)));if(!dlg.open)dlg.showModal();if(!o.place||o.place!=='care_tabs')setTimeout(()=>$('#name').focus(),50);};
  document.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(!b)return;e.preventDefault();window.cbOpenBook({clinic:b.dataset.clinic,place:b.dataset.place});});
  $('#dlg-close').addEventListener('click',()=>dlg.close());dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
  const showErr=m=>{errBox.innerHTML=m;errBox.style.display='block';};
