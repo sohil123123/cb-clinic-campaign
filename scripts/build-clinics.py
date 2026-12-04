@@ -353,7 +353,7 @@ def build_central(d):
            'availableService': [{'@type': 'MedicalTherapy', 'name': n} for n in SERVICES],
            'aggregateRating': {'@type': 'AggregateRating', 'ratingValue': rating, 'reviewCount': total, 'bestRating': 5},
            'department': [{'@id': page_url(c) + '#clinic'} for c in cs], 'parentOrganization': {'@id': ORG_ID}, 'sameAs': ['https://cbphysiotherapy.in/']}
-    headline = '5 Delhi Clinics, One Standard of Care: physiotherapy in ' + ', '.join(c['short'] for c in cs[:-1]) + ' and ' + cs[-1]['short']
+    headline = '5 Physiotherapy Clinics in Delhi, One Standard of Care: ' + ', '.join(c['short'] for c in cs[:-1]) + ' and ' + cs[-1]['short']
     wp = webpage_ld(page, CENTRAL_TITLE, 'Best Physiotherapists with Hi-Tech Clinics in Delhi for Accurate Diagnosis, Advanced Treatments and Precision Recovery.', page + '#org', SITE + hero['src']); wp['headline'] = headline; wp.pop('breadcrumb', None)
     ld = {'@context': 'https://schema.org', '@graph': [ORG_LD, wp, org] + [clinic_ld(d, c, with_staff=False) for c in cs] + [nearest_faq(faq_ld(d, 'Delhi', CENTRAL_DISPLAY), d, cs)]}
     data['cond'] = {'rules': ROUTING['conditions'], 'priority': ROUTING.get('condition_priority', ['rehab', 'spine', 'joint', 'other'])}
@@ -361,7 +361,7 @@ def build_central(d):
     repl.update({
         'HEAD_SCRIPT': routing_script(d), 'TOP_STRIP': '', 'ROBOTS': 'noindex, follow', 'PLACENAME': 'New Delhi', 'AREA_META': 'delhi',
         'TITLE': CENTRAL_TITLE, 'NEAREST_Q': 'Which clinic is nearest to me?', 'COVER_TITLE': 'Advanced Ortho, Spine &amp; Sports Rehab', 'NEAREST_TEXT': e(nearest_text(d, cs)), 'DESCRIPTION': 'Best Physiotherapists with Hi-Tech Clinics in Delhi for Accurate Diagnosis, Advanced Treatments &amp; Precision Recovery.',
-        'CANONICAL': page, 'OG_IMAGE': SITE + hero['src'], 'FULL': 'CB Physiotherapy Clinics, Delhi', 'CALL_CONFIG': call_config(d.get('central_ads_call_label'), CENTRAL_DISPLAY), 'COVER_BLOCK': '<p class="title eyebrow"><span>Delhi&#8217;s Trusted Physio Network</span><b><i aria-hidden="true"></i>5+ Clinics</b></p>', 'COVER_TAG': '', 'H1': '<h1 class="serif-line">5 Delhi Clinics, <em>One Standard of Care.</em></h1>', 'SHORT': 'Delhi', 'ID': 'delhi', 'TEL': CENTRAL_TEL, 'PHONE_DISPLAY': CENTRAL_DISPLAY,
+        'CANONICAL': page, 'OG_IMAGE': SITE + hero['src'], 'FULL': 'CB Physiotherapy Clinics, Delhi', 'CALL_CONFIG': call_config(d.get('central_ads_call_label'), CENTRAL_DISPLAY), 'COVER_BLOCK': '<p class="title eyebrow"><span>Delhi&#8217;s Trusted Physio Network</span><b><i aria-hidden="true"></i>5+ Clinics</b></p>', 'COVER_TAG': '', 'H1': '<h1 class="serif-line wrap2">5 Physiotherapy Clinics in Delhi, <em>One Standard of Care.</em></h1>', 'SHORT': 'Delhi', 'ID': 'delhi', 'TEL': CENTRAL_TEL, 'PHONE_DISPLAY': CENTRAL_DISPLAY,
         'PLACE_LINE': pills,
         'RATING': str(rating), 'COUNT_FMT': fmt_count(total), 'RATING_SUFFIX': ', 5 clinics', 'COVER_BADGE': '<span class="cl5">' + PIN + '5 Delhi Clinics</span>', 'GOOGLE_URL': '#clinics',
         'TEAM_SECTION': team_section, 'REVIEWS_SUB': 'From patient reviews published for each clinic. Ratings and all reviews are on each clinic\'s Google profile below.',
