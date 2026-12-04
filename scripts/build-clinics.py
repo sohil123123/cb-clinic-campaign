@@ -303,7 +303,7 @@ location.replace('/physiotherapy-near-me-'+slug+'/?'+q.toString()+location.hash)
     return js % json.dumps(rules, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
 
-CENTRAL_TITLE = 'Physiotherapy Clinics in Delhi Near You | First Consultation Free | CB Physiotherapy'
+CENTRAL_TITLE = 'Best Physiotherapy Clinics in Delhi Near You | First Consultation Free | CB Physiotherapy'
 
 
 def build_central(d):
