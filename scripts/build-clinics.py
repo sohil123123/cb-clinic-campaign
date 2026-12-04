@@ -195,6 +195,20 @@ def common(d, hero, data, lat, lng):
 
 
 # ---------- clinic pages ----------
+def write_redirect(old_slug, new_slug):
+    """Old clinic address (before the -delhi suffix): forward visitors, keeping gclid and other parameters."""
+    to = f'/physiotherapy-near-me-{new_slug}/'
+    html = ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, follow">'
+            f'<link rel="canonical" href="{SITE}{to}"><title>CB Physiotherapy</title>'
+            f'<script>location.replace({json.dumps(to)}+location.search+location.hash);</script>'
+            f'<noscript><meta http-equiv="refresh" content="0;url={to}"></noscript></head>'
+            f'<body><p><a href="{to}">Continue to CB Physiotherapy</a></p></body></html>\n')
+    out = os.path.join(ROOT, f'physiotherapy-near-me-{old_slug}', 'index.html')
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    with open(out, 'w', encoding='utf-8') as fh:
+        fh.write(html)
+
+
 def build_clinic(d, c):
     lat, lng = c['latlng']
     page = page_url(c)
@@ -240,6 +254,8 @@ def build_clinic(d, c):
         'CLINIC_FIELD': '', 'SOURCE': f'google-ads-{c["id"]}-landing', 'JSONLD': json.dumps(ld, ensure_ascii=False, separators=(',', ':')),
     })
     fill(repl, os.path.join(ROOT, f'physiotherapy-near-me-{c["slug"]}', 'index.html'), f'clinic={c["id"]}')
+    if c['slug'].endswith('-delhi'):
+        write_redirect(c['slug'][:-len('-delhi')], c['slug'])
 
 
 # ---------- central Delhi page ----------

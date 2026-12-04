@@ -26,7 +26,7 @@
  "clinics": [
   {
    "id": "saket",
-   "slug": "saket",
+   "slug": "saket-delhi",
    "short": "Saket",
    "name": "Saket",
    "full": "CB Physiotherapy, Saket",
@@ -197,7 +197,7 @@
   },
   {
    "id": "gk",
-   "slug": "greater-kailash",
+   "slug": "greater-kailash-delhi",
    "short": "Greater Kailash",
    "name": "Greater Kailash II",
    "full": "CB Physiotherapy, Greater Kailash",
@@ -367,7 +367,7 @@
   },
   {
    "id": "safdarjung",
-   "slug": "safdarjung-enclave",
+   "slug": "safdarjung-enclave-delhi",
    "short": "Safdarjung Enclave",
    "name": "Safdarjung Enclave",
    "full": "CB Physiotherapy, Safdarjung Enclave",
@@ -543,7 +543,7 @@
   },
   {
    "id": "vasant",
-   "slug": "vasant-kunj",
+   "slug": "vasant-kunj-delhi",
    "short": "Vasant Kunj",
    "name": "Vasant Kunj",
    "full": "CB Physiotherapy, Vasant Kunj",
@@ -711,7 +711,7 @@
   },
   {
    "id": "dwarka",
-   "slug": "dwarka",
+   "slug": "dwarka-delhi",
    "short": "Dwarka",
    "name": "Dwarka, Sector 17",
    "full": "CB Physiotherapy, Dwarka",
