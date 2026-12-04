@@ -209,6 +209,12 @@ def write_redirect(old_slug, new_slug):
         fh.write(html)
 
 
+def meta_description(place):
+    return (f'Get Best Physiotherapy in {place} for Back or Neck Pain (slip disc, sciatica, stiffness), Knee or Joint Pain '
+            '(knee, shoulder, arthritis), Injury or Surgery Rehab (ACL, fracture, joint replacement) and Nerve, Heel or Posture Problems. '
+            'First consultation free.')
+
+
 def build_clinic(d, c):
     lat, lng = c['latlng']
     page = page_url(c)
@@ -237,14 +243,14 @@ def build_clinic(d, c):
     data = {'mode': 'clinic', 'id': c['id'], 'short': c['short'], 'full': c['full'], 'wa_name': c['full'], 'at': 'at ' + c['short'], 'rv_at': c['short'],
             'tel': c['tel'], 'phone_display': c['phone_display'], 'whatsapp': d['whatsapp'], 'rating': c['rating'], 'count_fmt': fmt_count(c['count']),
             'open_hour': d.get('open_hour', 9), 'close_hour': d.get('close_hour', 20), 'open_label': open_label(d), 'close_label': close_label(d), 'reviews': c['reviews'], 'clinic_names': {}, 'decomp': bool(c.get('decompression'))}
-    ld = {'@context': 'https://schema.org', '@graph': [ORG_LD, webpage_ld(page_url(c), c['title'], 'Best Physiotherapists with Hi-Tech Clinic in ' + c['short'] + ', Delhi for Accurate Diagnosis, Advanced Treatments and Precision Recovery.', page_url(c) + '#clinic', SITE + c['hero']['src']), clinic_ld(d, c), clinic_where_faq(faq_ld(d, c['short'], c['phone_display'], bool(c.get('decompression'))), d, c),
+    ld = {'@context': 'https://schema.org', '@graph': [ORG_LD, webpage_ld(page_url(c), c['title'], meta_description(c['short'] + ', Delhi'), page_url(c) + '#clinic', SITE + c['hero']['src']), clinic_ld(d, c), clinic_where_faq(faq_ld(d, c['short'], c['phone_display'], bool(c.get('decompression'))), d, c),
           {'@type': 'BreadcrumbList', '@id': page_url(c) + '#breadcrumb', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'CB Physiotherapy Delhi', 'item': SITE + '/physiotherapy-near-me-delhi/'},
                                                            {'@type': 'ListItem', 'position': 2, 'name': c['full'], 'item': page}]}]}
     data['cond'] = {'rules': ROUTING['conditions'], 'priority': ROUTING.get('condition_priority', ['rehab', 'spine', 'joint', 'other'])}
     repl = common(d, c['hero'], data, lat, lng)
     repl.update({
         'HEAD_SCRIPT': '', 'TOP_STRIP': '', 'ROBOTS': 'noindex, follow', 'PLACENAME': e(c['short'] + ', New Delhi'), 'AREA_META': c['id'],
-        'TITLE': e(c['title']), 'DESCRIPTION': 'Best Physiotherapists with Hi-Tech Clinic in ' + e(c['short']) + ', Delhi for Accurate Diagnosis, Advanced Treatments &amp; Precision Recovery.', 'CANONICAL': page, 'OG_IMAGE': SITE + c['hero']['src'],
+        'TITLE': e(c['title']), 'DESCRIPTION': e(meta_description(c['short'] + ', Delhi')), 'CARE_HEADING': 'Get Best Physiotherapy in ' + e(c['short']) + ' for&#8230;', 'CANONICAL': page, 'OG_IMAGE': SITE + c['hero']['src'],
         'FULL': e(c['full']), 'CALL_CONFIG': call_config(c.get('ads_call_label'), c['phone_display']), 'COVER_BLOCK': '<p class="title eyebrow"><span>Delhi&#8217;s Trusted Physio Network</span><b><i aria-hidden="true"></i>' + e(c['short']) + '</b></p>', 'COVER_TAG': '', 'H1': '<h1>Physiotherapy Clinic in ' + e(c['short']) + ', Delhi</h1>', 'COVER_TITLE': 'Advanced Ortho, Spine &amp; Sports Rehab', 'NEAREST_Q': f"Where is the clinic in {e(c['short'])}?", 'NEAREST_TEXT': e(clinic_where_text(d, c)), 'SHORT': e(c['short']), 'ID': c['id'], 'TEL': c['tel'], 'PHONE_DISPLAY': c['phone_display'],
         'PLACE_LINE': f'<p class="where"><a href="{maps_url(c)}" target="_blank" rel="noopener" data-map="{c["id"]}">{PIN}<b>{e(c.get("hero_where", c["where"]))}</b><span>Directions</span></a></p>',
         'RATING': str(c['rating']), 'COUNT_FMT': fmt_count(c['count']), 'RATING_SUFFIX': '', 'COVER_BADGE': '', 'GOOGLE_URL': google_url(c),
@@ -354,13 +360,13 @@ def build_central(d):
            'aggregateRating': {'@type': 'AggregateRating', 'ratingValue': rating, 'reviewCount': total, 'bestRating': 5},
            'department': [{'@id': page_url(c) + '#clinic'} for c in cs], 'parentOrganization': {'@id': ORG_ID}, 'sameAs': ['https://cbphysiotherapy.in/']}
     headline = '5 Physiotherapy Clinics in Delhi, One Standard of Care: ' + ', '.join(c['short'] for c in cs[:-1]) + ' and ' + cs[-1]['short']
-    wp = webpage_ld(page, CENTRAL_TITLE, 'Best Physiotherapists with Hi-Tech Clinics in Delhi for Accurate Diagnosis, Advanced Treatments and Precision Recovery.', page + '#org', SITE + hero['src']); wp['headline'] = headline; wp.pop('breadcrumb', None)
+    wp = webpage_ld(page, CENTRAL_TITLE, meta_description('Delhi'), page + '#org', SITE + hero['src']); wp['headline'] = headline; wp.pop('breadcrumb', None)
     ld = {'@context': 'https://schema.org', '@graph': [ORG_LD, wp, org] + [clinic_ld(d, c, with_staff=False) for c in cs] + [nearest_faq(faq_ld(d, 'Delhi', CENTRAL_DISPLAY), d, cs)]}
     data['cond'] = {'rules': ROUTING['conditions'], 'priority': ROUTING.get('condition_priority', ['rehab', 'spine', 'joint', 'other'])}
     repl = common(d, hero, data, round(lat, 5), round(lng, 5))
     repl.update({
         'HEAD_SCRIPT': routing_script(d), 'TOP_STRIP': '', 'ROBOTS': 'noindex, follow', 'PLACENAME': 'New Delhi', 'AREA_META': 'delhi',
-        'TITLE': CENTRAL_TITLE, 'NEAREST_Q': 'Which clinic is nearest to me?', 'COVER_TITLE': 'Advanced Ortho, Spine &amp; Sports Rehab', 'NEAREST_TEXT': e(nearest_text(d, cs)), 'DESCRIPTION': 'Best Physiotherapists with Hi-Tech Clinics in Delhi for Accurate Diagnosis, Advanced Treatments &amp; Precision Recovery.',
+        'TITLE': CENTRAL_TITLE, 'NEAREST_Q': 'Which clinic is nearest to me?', 'COVER_TITLE': 'Advanced Ortho, Spine &amp; Sports Rehab', 'NEAREST_TEXT': e(nearest_text(d, cs)), 'DESCRIPTION': e(meta_description('Delhi')), 'CARE_HEADING': 'Get Best Physiotherapy in Delhi for&#8230;',
         'CANONICAL': page, 'OG_IMAGE': SITE + hero['src'], 'FULL': 'CB Physiotherapy Clinics, Delhi', 'CALL_CONFIG': call_config(d.get('central_ads_call_label'), CENTRAL_DISPLAY), 'COVER_BLOCK': '<p class="title eyebrow"><span>Delhi&#8217;s Trusted Physio Network</span><b><i aria-hidden="true"></i>5+ Clinics</b></p>', 'COVER_TAG': '', 'H1': '<h1 class="serif-line wrap2">5 Physiotherapy Clinics in Delhi, <em>One Standard of Care.</em></h1>', 'SHORT': 'Delhi', 'ID': 'delhi', 'TEL': CENTRAL_TEL, 'PHONE_DISPLAY': CENTRAL_DISPLAY,
         'PLACE_LINE': pills,
         'RATING': str(rating), 'COUNT_FMT': fmt_count(total), 'RATING_SUFFIX': ', 5 clinics', 'COVER_BADGE': '<span class="cl5">' + PIN + '5 Delhi Clinics</span>', 'GOOGLE_URL': '#clinics',
