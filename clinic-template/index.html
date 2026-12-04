@@ -589,7 +589,7 @@ dialog#book-dialog .form,dialog#book-dialog .done{margin:0;padding:20px var(--gu
  let current='all',chosen=false;
  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  function render(c,fromClick){const d=CONCERNS[c];const P=POINTS[c];const panel=$('#panel');
-  panel.innerHTML=`<h3>${d.name}</h3><p class="who">${d.intro}</p>
+  panel.innerHTML=`${c==='all'?'':'<h3>'+d.name+'</h3>'}<p class="who">${d.intro}</p>
    <ul class="pts">
     <li><i>${ICO.a}</i><div><b>Accurate Assessment<small>15 to 30 min</small></b><span>${P.a}</span><span class="tag">Recovery Plan Report in hand</span></div></li>
     <li><i>${ICO.m}</i><div><b>Advanced Modalities<small>same day</small></b><span>${P.m}</span><div class="usp">${d.usp.map(u=>`<span>${u}</span>`).join('')}</div>${DEC==='some'&&/\*/.test(P.m+d.usp.join()+d.cap)?`<p class="fn">${DEC_NOTE}</p>`:''}</div></li>
