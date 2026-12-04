@@ -219,7 +219,7 @@ def build_clinic(d, c):
     data['cond'] = {'rules': ROUTING['conditions'], 'priority': ROUTING.get('condition_priority', ['rehab', 'spine', 'joint', 'other'])}
     repl = common(d, c['hero'], data, lat, lng)
     repl.update({
-        'HEAD_SCRIPT': '', 'TOP_STRIP': '', 'ROBOTS': 'index, follow, max-image-preview:large', 'PLACENAME': e(c['short'] + ', New Delhi'), 'AREA_META': c['id'],
+        'HEAD_SCRIPT': '', 'TOP_STRIP': '', 'ROBOTS': 'noindex, follow', 'PLACENAME': e(c['short'] + ', New Delhi'), 'AREA_META': c['id'],
         'TITLE': e(c['title']), 'DESCRIPTION': 'Best Physiotherapists with Hi-Tech Clinic in ' + e(c['short']) + ', Delhi for Accurate Diagnosis, Advanced Treatments &amp; Precision Recovery.', 'CANONICAL': page, 'OG_IMAGE': SITE + c['hero']['src'],
         'FULL': e(c['full']), 'CALL_CONFIG': call_config(c.get('ads_call_label'), c['phone_display']), 'COVER_BLOCK': '<p class="title eyebrow"><span>Delhi&#8217;s Trusted Physio Network</span><b><i aria-hidden="true"></i>' + e(c['short']) + '</b></p>', 'COVER_TAG': '', 'H1': '<h1 class="h1"><span class="go">Start Your Recovery Journey Today&#8230;</span> <mark>Free</mark> Consultation at Trusted Physiotherapy Clinic in <span class="where"><a href="' + maps_url(c) + '" target="_blank" rel="noopener" data-map="' + c['id'] + '">' + PIN + '<b>' + e(c['where']) + '</b><span class="dir" aria-label="Directions"></span></a></span></h1>', 'SHORT': e(c['short']), 'ID': c['id'], 'TEL': c['tel'], 'PHONE_DISPLAY': c['phone_display'],
         'PLACE_LINE': '<p class="lead-desc">Best Physiotherapists with Hi-Tech Clinic in ' + e(c['short']) + ', Delhi for Accurate Diagnosis, Advanced Treatments &amp; Precision Recovery.</p>',

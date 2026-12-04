@@ -4,5 +4,3 @@ Disallow: /dashboard/
 Disallow: /demo/
 Disallow: /seed-fund-investor-brief-dec2026/
 Disallow: /seed/
-
-Sitemap: https://book.cbphysiotherapy.in/sitemap.xml
