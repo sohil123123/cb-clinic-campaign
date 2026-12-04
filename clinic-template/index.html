@@ -115,6 +115,7 @@ h1 .where b{color:var(--ink)}
 .where a{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
 .where svg{width:18px;height:18px;fill:none;stroke:var(--call);stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;flex:none}
 .where b{font-size:15.5px;font-weight:600}
+p.where a>span{font-size:12.5px;color:var(--call);text-decoration:underline;text-underline-offset:3px;margin-left:2px}
 .where span.dir::after{content:"Directions";font-size:12.5px;font-weight:500;color:var(--call);text-decoration:underline;text-underline-offset:3px;margin-left:2px}
 .rating{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13.5px;color:var(--ink-2);flex-wrap:wrap}
 .rating .stars{color:#e8a600;letter-spacing:1px;font-size:13.5px}
@@ -385,19 +386,17 @@ dialog#book-dialog .form,dialog#book-dialog .done{margin:0;padding:20px var(--gu
 <main id="top">
  <figure class="cover {{HERO_CLASS}}">
   <img src="{{HERO_SRC}}"{{HERO_SRCSET_ATTR}} width="{{HERO_W}}" height="{{HERO_H}}" alt="Inside {{FULL}}" fetchpriority="high" decoding="async">
-<!--C:clinic-->  <div class="fees-line"><a href="#pricing" data-price-chip><span class="fa">AI Physio Assessment</span> <s class="slash">₹999</s><b class="free">Free</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div>
-<!--/C--><!--C:central-->  <div class="fees-line old"><a href="#pricing" data-price-chip class="fc"><span class="fc-top">First Consultation <b class="free">Free</b></span><span class="fc-sub">Sessions ₹999 to ₹1,499</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div>
-<!--/C-->  <figcaption>
-<!--C:clinic-->   {{COVER_BADGE}}<p class="rating on-photo"><svg class="gmark" viewBox="0 0 48 48" aria-label="Google"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6C44.4 38.02 46.98 31.86 46.98 24.55z"/><path fill="#FBBC05" d="M10.53 28.59A14.41 14.41 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.87 23.87 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.15 1.45-4.92 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span class="stars" aria-hidden="true">★★★★★</span><span><b>{{RATING}}</b> from <a href="{{GOOGLE_URL}}" target="_blank" rel="noopener" data-reviews>{{COUNT_FMT}} reviews</a>{{RATING_SUFFIX}}</span></p>
-<!--/C--><!--C:central-->   <span class="title">Advanced Ortho, Spine &amp; Sports Rehab</span>
-<!--/C-->{{COVER_TAG}}  </figcaption>
+  <div class="fees-line old"><a href="#pricing" data-price-chip class="fc"><span class="fc-top">First Consultation <b class="free">Free</b></span><span class="fc-sub">Sessions ₹999 to ₹1,499</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div>
+  <figcaption>
+   <span class="title">{{COVER_TITLE}}</span>
+{{COVER_TAG}}  </figcaption>
  </figure>
 
  <section class="intro wrap">
   {{H1}}
   {{PLACE_LINE}}
-<!--C:central-->  <p class="rating"><svg class="gmark" viewBox="0 0 48 48" aria-label="Google"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6C44.4 38.02 46.98 31.86 46.98 24.55z"/><path fill="#FBBC05" d="M10.53 28.59A14.41 14.41 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.87 23.87 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.15 1.45-4.92 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span class="stars" aria-hidden="true">★★★★★</span><span><b>{{RATING}}</b> from <a href="{{GOOGLE_URL}}" target="_blank" rel="noopener" data-reviews>{{COUNT_FMT}} reviews</a>{{RATING_SUFFIX}}</span></p>
-<!--/C-->  <div class="cta" id="hero-cta">
+  <p class="rating"><svg class="gmark" viewBox="0 0 48 48" aria-label="Google"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6C44.4 38.02 46.98 31.86 46.98 24.55z"/><path fill="#FBBC05" d="M10.53 28.59A14.41 14.41 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.87 23.87 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.15 1.45-4.92 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span class="stars" aria-hidden="true">★★★★★</span><span><b>{{RATING}}</b> from <a href="{{GOOGLE_URL}}" target="_blank" rel="noopener" data-reviews>{{COUNT_FMT}} reviews</a>{{RATING_SUFFIX}}</span></p>
+  <div class="cta" id="hero-cta">
    <a class="btn call" href="tel:{{TEL}}" data-call="{{ID}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3 4 4c-2 6 10 18 16 16l1-3-5-3-2 2c-3-1-5-3-6-6l2-2z"/></svg>Call to Book Now</a>
   </div>
  </section>
@@ -466,7 +465,7 @@ dialog#book-dialog .form,dialog#book-dialog .done{margin:0;padding:20px var(--gu
  <section class="block wrap faq-section" id="faq">
   <h2>Before you come</h2>
   <div class="faq">
-   <!--C:central--><details><summary>Which clinic is nearest to me?</summary><p>{{NEAREST_TEXT}}</p></details><!--/C--><details><summary>Do I need a doctor's referral?</summary><p>No. You can book directly. If you already have a prescription, scans or surgery notes, bring them and your physiotherapist will work from them.</p></details>
+   <details><summary>{{NEAREST_Q}}</summary><p>{{NEAREST_TEXT}}</p></details><details><summary>Do I need a doctor's referral?</summary><p>No. You can book directly. If you already have a prescription, scans or surgery notes, bring them and your physiotherapist will work from them.</p></details>
    <details><summary>Can I come today?</summary><p>Usually yes. Call or request a call back and we will give you the next free slot. Evenings fill first, so for a same-day visit a morning or early afternoon slot is more likely.</p></details>
    <details><summary>How many sessions will I need?</summary><p id="faq-sessions">You will get an estimate at the end of the first visit. Most problems settle in six to ten sessions; post-surgery rehab follows the surgeon's timeline.</p></details>
    <details><summary>Will insurance cover it?</summary><p>Clinic physiotherapy is usually paid directly and claimed later where your policy allows outpatient care. You get a receipt and a report after every visit for that.</p></details>
@@ -534,7 +533,7 @@ dialog#book-dialog .form,dialog#book-dialog .done{margin:0;padding:20px var(--gu
  const DEC=D.mode==='central'?'some':(D.decomp?'yes':'no');const decAt='*';const DEC_NOTE='* Robotic spinal decompression is available at our Dwarka and Greater Kailash clinics.';
  const CONCERNS={
   all:{name:'Accurate Assessments, Advanced Modalities, Recovery Tracking.',short:'a first assessment',title:'Your first visit',api:'',
-   intro:D.mode==='clinic'?'<b>The CB Physiotherapy way</b>, behind '+D.rating+' stars from '+D.count_fmt+' Google reviews '+D.at+'.':'<b>Best Physiotherapists with Hi-Tech Clinics in Delhi</b> for Accurate Diagnosis, Advanced Treatments &amp; Precision Recovery.',
+   intro:D.mode==='clinic'?'<b>Best Physiotherapists with Hi-Tech Clinic in '+D.short+', Delhi</b> for Accurate Diagnosis, Advanced Treatments &amp; Precision Recovery.':'<b>Best Physiotherapists with Hi-Tech Clinics in Delhi</b> for Accurate Diagnosis, Advanced Treatments &amp; Precision Recovery.',
    assess:'Your physiotherapist works through an AI-guided assessment: history, movement, strength and the tests that fit your problem.',
    relief:'Hands-on treatment, with Class 4 laser or TECAR where it helps, so you leave the first visit already feeling the difference.',
    recover:DEC==='yes'?'A programme built around the cause, not the symptom: robotic spinal decompression for disc and nerve pain, measured strengthening or staged rehab, matched to you.':DEC==='some'?'A programme built around the cause, not the symptom: robotic spinal decompression* for disc and nerve pain, measured strengthening or staged rehab, matched to you.':'A programme built around the cause, not the symptom: targeted manual therapy, measured strengthening or staged rehab, matched to you.',
