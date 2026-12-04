@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<script>/* Demo copy of the central page as live on 30 Nov 2026: no tracking, form does not send. */(function(){const f=window.fetch;window.fetch=function(u,o){if(String(u).indexOf('/api/landing')>=0)return Promise.resolve(new Response('{"ok":true,"demo":true}',{status:200,headers:{"Content-Type":"application/json"}}));return f.apply(this,arguments);};navigator.sendBeacon=()=>true;})();</script>
+<script>(function(){try{
+var R={"clinics":{"saket":["saket","saket metro","malviya nagar","pushp vihar","sainik farms","mehrauli","chhatarpur","chattarpur","chhattarpur","neb sarai","saiyad ul ajaib","khirki","ignou","sheikh sarai","panchsheel","tughlakabad","madangir","khanpur","dakshinpuri","ambedkar nagar","deoli","sangam vihar"],"gk":["greater kailash","greater kailash 2","greater kailash ii","greater kailash 1","gk","gk 2","gk2","gk ii","gk 1","gk1","gk i","cr park","c r park","chittaranjan park","kalkaji","nehru place","east of kailash","lajpat nagar","defence colony","alaknanda","govindpuri","okhla","jamia nagar","jamia","nizamuddin","jangpura","jasola","sarita vihar","new friends colony","friends colony","maharani bagh","amar colony","garhi","south extension","south ex"],"safdarjung":["safdarjung","safdarjung enclave","safdarjung development area","hauz khas","green park","sda","r k puram","rk puram","r.k. puram","moti bagh","chanakyapuri","munirka","aiims","bhikaji cama","sarojini nagar","gulmohar park","lodhi road","lodi road","jor bagh","khan market","kidwai nagar","netaji nagar","nanakpura","anand niketan","shanti niketan","hauz khas village","iit delhi","iit","gautam nagar","yusuf sarai","kailash colony"],"vasant":["vasant kunj","vasant vihar","mahipalpur","kishangarh","ghitorni","aya nagar","rangpuri","masoodpur","jnu","vk","sultanpur","sector a vasant kunj","sector b vasant kunj","sector c vasant kunj","sector d vasant kunj","nelson mandela marg","airport","igi airport","rajokri","samalkha","satbari","dera"],"dwarka":["dwarka","dwarka mor","dwarka sector","palam","uttam nagar","najafgarh","janakpuri","bijwasan","tilak nagar","hari nagar","vikaspuri","dabri","mahavir enclave","sagarpur","kakrola","nawada","matiala","chhawla","dwarka expressway","sector 17 dwarka","sector 10 dwarka","sector 12 dwarka","sector 7 dwarka","sector 6 dwarka","raj nagar palam","om vihar","mohan garden","bindapur"]},"far":["gurgaon","gurugram","noida","greater noida","faridabad","ghaziabad","sonipat","bahadurgarh","indirapuram","vaishali","sahibabad","manesar","sohna","kundli"],"generic":["delhi","new delhi","south delhi","south west delhi","west delhi","north delhi","east delhi","central delhi","ncr","delhi ncr","india","dilli"],"other":["connaught place","cp","cannaught place","model town","rohini","pitampura","pitam pura","shalimar bagh","laxmi nagar","mayur vihar","preet vihar","karol bagh","paschim vihar","rajouri garden","punjabi bagh","ashok nagar","civil lines","mukherjee nagar","kamla nagar","rajendra nagar","patel nagar","moti nagar","kirti nagar","naraina","vikas puri","dilshad garden","vasundhara enclave","yamuna vihar","burari","narela","bawana","mundka","nangloi","peeragarhi","shahdara","anand vihar","ip extension","patparganj","nirman vihar","daryaganj","chandni chowk","paharganj","old delhi","north campus","gtb nagar","azadpur","wazirabad","jahangirpuri","badli","sultanpuri","mangolpuri","madhuban chowk","ashok vihar","tri nagar","shakti nagar","delhi cantt","delhi cantonment","sadar bazar","inderlok","pandav nagar","vinod nagar","ghazipur","kondli","kalyanpuri","trilokpuri","seelampur","welcome","jaffrabad","gokulpuri","karawal nagar","bhajanpura"],"geo":{"9182620":"saket","9061645":"saket","9198016":"saket","9183503":"saket","9061644":"saket","9300870":"saket","9061722":"saket","9061643":"saket","9303471":"saket","9198262":"gk","9061657":"gk","9181926":"gk","9061658":"gk","9185112":"gk","9198107":"gk","9061656":"gk","9061655":"gk","9061654":"gk","9061661":"gk","9061651":"gk","9061652":"gk","9246654":"gk","9242829":"gk","9061647":"safdarjung","9181894":"safdarjung","9250881":"safdarjung","9061721":"safdarjung","9061646":"safdarjung","9197871":"safdarjung","9061718":"safdarjung","9181766":"safdarjung","9061716":"safdarjung","9061717":"safdarjung","9300305":"safdarjung","9061720":"safdarjung","9061650":"safdarjung","9219093":"safdarjung","9061648":"safdarjung","9061649":"safdarjung","9061653":"safdarjung","9061670":"safdarjung","9302932":"safdarjung","9061671":"safdarjung","9195646":"safdarjung","9197996":"vasant","9061723":"vasant","9198348":"vasant","9184591":"vasant","9061719":"vasant","9240746":"vasant","9061713":"vasant","9261983":"vasant","9061725":"vasant","9234981":"vasant","9210565":"vasant","9182825":"dwarka","9061709":"dwarka","9061710":"dwarka","9061708":"dwarka","9183333":"dwarka","9061704":"dwarka","9061712":"dwarka","9061699":"dwarka","9212818":"dwarka","9061705":"dwarka","9061706":"dwarka","9061698":"dwarka","9061688":"dwarka","9061697":"dwarka","9061707":"dwarka"},"slugs":{"saket":"saket","gk":"greater-kailash","safdarjung":"safdarjung-enclave","vasant":"vasant-kunj","dwarka":"dwarka"},"auto":false};var q=new URLSearchParams(location.search);if(q.get('r')==='all')return;
+var off=false;try{off=sessionStorage.getItem('cb_geo_off')==='1';}catch(_){}
+var words=function(s){return ' '+String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()+' ';};
+var has=function(t,p){return t.indexOf(' '+p.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()+' ')>=0;};
+var longest=function(t,list){var b='';for(var i=0;i<list.length;i++){if(has(t,list[i])&&list[i].length>b.length)b=list[i];}return b;};
+var kw=q.get('utm_term')||q.get('kw')||'';if(/^\{.*\}$/.test(kw))kw='';var area=q.get('area')||'';var t=words(kw+' '+area.replace(/-/g,' '));
+var clinic='',best='';for(var id in R.clinics){var m=longest(t,R.clinics[id]);if(m&&m.length>best.length){best=m;clinic=id;}}
+var far=longest(t,R.far),gen=longest(t,R.generic),oth=longest(t,R.other);
+var cls=clinic?'locality':far?'far':oth?'other-delhi':gen?'generic':(kw?'neutral':'none');
+var dec='',slug='';
+if(clinic){slug=R.slugs[clinic];dec=area&&!kw?'area':'keyword';}
+else if(cls==='far'||cls==='other-delhi'){}
+else if(!off&&R.geo[q.get('loc')||'']){slug=R.slugs[R.geo[q.get('loc')]];dec='geo';}
+window.__cbr={kw_class:cls,decision:(cls==='generic'||cls==='far'||cls==='other-delhi')?cls:'none',would:dec,would_clinic:clinic||(dec==='geo'?R.geo[q.get('loc')]:'')};
+if(!slug||!R.auto)return;q.delete('area');q.set('r',dec);q.set('rk',cls);
+location.replace('/physiotherapy-near-me-'+slug+'/?'+q.toString()+location.hash);
+}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Best Physiotherapy Near You in Delhi | CB Physiotherapy</title>
+<meta name="description" content="Physiotherapy in Delhi for back, neck, knee and shoulder pain, injuries and post-surgery rehab at five CB Physiotherapy clinics: Saket, Greater Kailash, Safdarjung Enclave, Vasant Kunj and Dwarka. Same-day appointments, ₹499 first assessment.">
+<meta name="robots" content="noindex, follow">
+
+<meta name="theme-color" content="#143e37">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CB Physiotherapy">
+<meta property="og:title" content="Best Physiotherapy Near You in Delhi | CB Physiotherapy">
+<meta property="og:description" content="Physiotherapy in Delhi for back, neck, knee and shoulder pain, injuries and post-surgery rehab at five CB Physiotherapy clinics: Saket, Greater Kailash, Safdarjung Enclave, Vasant Kunj and Dwarka. Same-day appointments, ₹499 first assessment.">
+<meta property="og:url" content="https://book.cbphysiotherapy.in/physiotherapy-near-me-delhi/">
+<meta property="og:image" content="https://book.cbphysiotherapy.in/physiotherapy-near-me-delhi/assets/reception-800.webp">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="geo.region" content="IN-DL">
+<meta name="geo.placename" content="New Delhi">
+<meta name="geo.position" content="28.54823;77.16849">
+<meta name="ICBM" content="28.54823, 77.16849">
+
+<meta name="cb-area" content="delhi">
+<link rel="icon" href="/physiotherapy-near-me-delhi/assets/cb-logo-480.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="/physiotherapy-near-me-delhi/assets/reception-800.webp" imagesrcset="/physiotherapy-near-me-delhi/assets/reception-560.webp 560w, /physiotherapy-near-me-delhi/assets/reception-800.webp 800w, /physiotherapy-near-me-delhi/assets/reception-1200.webp 1200w" imagesizes="(max-width:720px) 100vw, 680px">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Fraunces:ital,opsz,wght@1,9..144,300..500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MedicalOrganization","@id":"https://book.cbphysiotherapy.in/physiotherapy-near-me-delhi/#org","name":"CB Physiotherapy Delhi","url":"https://book.cbphysiotherapy.in/physiotherapy-near-me-delhi/","logo":"https://book.cbphysiotherapy.in/physiotherapy-near-me-delhi/assets/cb-logo-480.webp","telephone":"+911140846393","medicalSpecialty":"Physiotherapy","areaServed":{"@type":"City","name":"New Delhi"},"aggregateRating":{"@type":"AggregateRating","ratingValue":4.9,"reviewCount":2956,"bestRating":5},"department":[{"@id":"https://book.cbphysiotherapy.in/physiotherapy-near-me-saket/#clinic"},{"@id":"https://book.cbphysiotherapy.in/physiotherapy-near-me-greater-kailash/#clinic"},{"@id":"https://book.cbphysiotherapy.in/physiotherapy-near-me-safdarjung-enclave/#clinic"},{"@id":"https://book.cbphysiotherapy.in/physiotherapy-near-me-vasant-kunj/#clinic"},{"@id":"https://book.cbphysiotherapy.in/physiotherapy-near-me-dwarka/#clinic"}],"sameAs":["https://cbphysiotherapy.in/"]},{"@type":["MedicalClinic","LocalBusiness"],"@id":"https://book.cbphysiotherapy.in/physiotherapy-near-me-saket/#clinic","name":"CB Physiotherapy, Saket","url":"https://book.cbphysiotherapy.in/physiotherapy-near-me-saket/","image":["https://book.cbphysiotherapy.in/physiotherapy-near-me-delhi/assets/clinics/saket-hero-800.webp"],"logo":"https://book.cbphysiotherapy.in/physiotherapy-near-me-delhi/assets/cb-logo-480.webp","telephone":"+917303335605","priceRange":"₹499 - ₹1,499","currenciesAccepted":"INR","paymentAccepted":"Cash, Card, UPI","medicalSpecialty":"Physiotherapy","address":{"@type":"PostalAddress","streetAddress":"J-25, Basement, Mandir Marg, near Hotel Saket 27, Block J, Saket","addressLocality":"New Delhi","addressRegion":"Delhi","postalCode":"110017","addressCountry":"IN"},"geo":{"@type":"GeoCoordinates","latitude":28.5213449,"longitude":77.2162732},"hasMap":"https://www.google.com/maps?cid=3568327738796298549","sameAs":["https://cbphysiotherapy.in/delhi/physiotherapy-clinic/cb-physiotherapy-clinic-saket","https://www.google.com/maps?cid=3568327738796298549"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"09:00","closes":"20:00"}],"areaServed":[{"@type":"Place","name":"Saket, New Delhi"},{"@type":"Place","name":"Malviya Nagar, New Delhi"},{"@type":"Place","name":"Pushp Vihar, New Delhi"},{"@type":"Place","name":"Sainik Farms, New Delhi"},{"@type":"Place","name":"Mehrauli, New Delhi"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":4.9,"reviewCount":747,"bestRating":5},"isPartOf":{"@type":"MedicalOrganization","name":"CB Physiotherapy","url":"https://cbphysiotherapy.in/"}},{"@type":["MedicalClinic","LocalBusiness"],"@id":"https://book.cbphysiotherapy.in/physiotherapy-near-me-greater-kailash/#clinic","name":"CB Physiotherapy, Greater Kailash","url":"https://book.cbphysiotherapy.in/physiotherapy-near-me-greater-kailash/","image":["https://book.cbphysiotherapy.in/physiotherapy-near-me-delhi/assets/clinics/gk.webp"],"logo":"https://book.cbphysiotherapy.in/physiotherapy-near-me-delhi/assets/cb-logo-480.webp","telephone":"+919818843774","priceRange":"₹499 - ₹1,499","currenciesAccepted":"INR","paymentAccepted":"Cash, Card, UPI","medicalSpecialty":"Physiotherapy","address":{"@type":"PostalAddress","streetAddress":"LG Floor, S-210, 80 Feet Road, Block S, Greater Kailash II","addressLocality":"New Delhi","addressRegion":"Delhi","postalCode":"110048","addressCountry":"IN"},"geo":{"@type":"GeoCoordinates","latitude":28.5331683,"longitude":77.2452026},"hasMap":"https://www.google.com/maps?cid=17518812248637208086","sameAs":["https://cbphysiotherapy.in/delhi/physiotherapy-clinic/cb-physiotherapy-greater-kailash","https://www.google.com/maps?cid=17518812248637208086"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"09:00","closes":"20:00"}],"areaServed":[{"@type":"Place","name":"Greater Kailash, New Delhi"},{"@type":"Place","name":"Greater Kailash I, New Delhi"},{"@type":"Place","name":"CR Park, New Delhi"},{"@type":"Place","name":"Kalkaji, New Delhi"},{"@type":"Place","name":"Nehru Place, New Delhi"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":4.9,"reviewCount":445,"bestRating":5},"isPartOf":{"@type":"MedicalOrganization","name":"CB Physiotherapy","url":"https://cbphysiotherapy.in/"}},{"@type":["MedicalClinic","LocalBusiness"],"@id":"https://book.cbphysiotherapy.in/physiotherapy-near-me-safdarjung-enclave/#clinic","name":"CB Physiotherapy, Safdarjung Enclave","url":"https://book.cbphysiotherapy.in/physiotherapy-near-me-safdarjung-enclave/","image":["https://book.cbphysiotherapy.in/physiotherapy-near-me-delhi/assets/clinics/safdarjung.webp"],"logo":"https://book.cbphysiotherapy.in/physiotherapy-near-me-delhi/assets/cb-logo-480.webp","telephone":"+919560762045","priceRange":"₹499 - ₹1,499","currenciesAccepted":"INR","paymentAccepted":"Cash, Card, UPI","medicalSpecialty":"Physiotherapy","address":{"@type":"PostalAddress","streetAddress":"A-1/295, Basement, near AIIMS Trauma Center, Safdarjung Enclave","addressLocality":"New Delhi","addressRegion":"Delhi","postalCode":"110029","addressCountry":"IN"},"geo":{"@type":"GeoCoordinates","latitude":28.5681895,"longitude":77.2006879},"hasMap":"https://www.google.com/maps?cid=519412980264603946","sameAs":["https://cbphysiotherapy.in/delhi/physiotherapy-clinic/cb-physiotherapy-clinic-safdarjung-enclave","https://www.google.com/maps?cid=519412980264603946"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"09:00","closes":"20:00"}],"areaServed":[{"@type":"Place","name":"Safdarjung Enclave, New Delhi"},{"@type":"Place","name":"Green Park, New Delhi"},{"@type":"Place","name":"Hauz Khas, New Delhi"},{"@type":"Place","name":"R.K. Puram, New Delhi"},{"@type":"Place","name":"Moti Bagh, New Delhi"},{"@type":"Place","name":"Chanakyapuri, New Delhi"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":4.8,"reviewCount":938,"bestRating":5},"isPartOf":{"@type":"MedicalOrganization","name":"CB Physiotherapy","url":"https://cbphysiotherapy.in/"}},{"@type":["MedicalClinic","LocalBusiness"],"@id":"https://book.cbphysiotherapy.in/physiotherapy-near-me-vasant-kunj/#clinic","name":"CB Physiotherapy, Vasant Kunj","url":"https://book.cbphysiotherapy.in/physiotherapy-near-me-vasant-kunj/","image":["https://book.cbphysiotherapy.in/physiotherapy-near-me-delhi/assets/reception-800.webp"],"logo":"https://book.cbphysiotherapy.in/physiotherapy-near-me-delhi/assets/cb-logo-480.webp","telephone":"+919773664030","priceRange":"₹499 - ₹1,499","currenciesAccepted":"INR","paymentAccepted":"Cash, Card, UPI","medicalSpecialty":"Physiotherapy","address":{"@type":"PostalAddress","streetAddress":"C-31, First Floor, Nathu Singh Market, near KL 27 Gym, Masoodpur","addressLocality":"New Delhi","addressRegion":"Delhi","postalCode":"110070","addressCountry":"IN"},"geo":{"@type":"GeoCoordinates","latitude":28.524433,"longitude":77.154562},"hasMap":"https://www.google.com/maps?cid=14031998325875161603","sameAs":["https://cbphysiotherapy.in/delhi/physiotherapy-clinic/cb-physiotherapy-vasant-kunj","https://www.google.com/maps?cid=14031998325875161603"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"09:00","closes":"20:00"}],"areaServed":[{"@type":"Place","name":"Vasant Kunj, New Delhi"},{"@type":"Place","name":"Vasant Vihar, New Delhi"},{"@type":"Place","name":"Mahipalpur, New Delhi"},{"@type":"Place","name":"Kishangarh, New Delhi"},{"@type":"Place","name":"Ghitorni, New Delhi"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":4.9,"reviewCount":707,"bestRating":5},"isPartOf":{"@type":"MedicalOrganization","name":"CB Physiotherapy","url":"https://cbphysiotherapy.in/"}},{"@type":["MedicalClinic","LocalBusiness"],"@id":"https://book.cbphysiotherapy.in/physiotherapy-near-me-dwarka/#clinic","name":"CB Physiotherapy, Dwarka","url":"https://book.cbphysiotherapy.in/physiotherapy-near-me-dwarka/","image":["https://book.cbphysiotherapy.in/physiotherapy-near-me-delhi/assets/clinics/dwarka.webp"],"logo":"https://book.cbphysiotherapy.in/physiotherapy-near-me-delhi/assets/cb-logo-480.webp","telephone":"+919217683886","priceRange":"₹499 - ₹1,499","currenciesAccepted":"INR","paymentAccepted":"Cash, Card, UPI","medicalSpecialty":"Physiotherapy","address":{"@type":"PostalAddress","streetAddress":"Plot 7, Basement, near Sarvodaya Vidyalaya School, Sector 17, Dwarka","addressLocality":"New Delhi","addressRegion":"Delhi","postalCode":"110078","addressCountry":"IN"},"geo":{"@type":"GeoCoordinates","latitude":28.594018681288997,"longitude":77.02574329563622},"hasMap":"https://www.google.com/maps?cid=2587984129367049804","sameAs":["https://cbphysiotherapy.in/delhi/physiotherapy-clinic/cb-physiotherapy-dwarka","https://www.google.com/maps?cid=2587984129367049804"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"09:00","closes":"20:00"}],"areaServed":[{"@type":"Place","name":"Dwarka, New Delhi"},{"@type":"Place","name":"Palam, New Delhi"},{"@type":"Place","name":"Dwarka Mor, New Delhi"},{"@type":"Place","name":"Uttam Nagar, New Delhi"},{"@type":"Place","name":"Najafgarh, New Delhi"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":4.9,"reviewCount":119,"bestRating":5},"isPartOf":{"@type":"MedicalOrganization","name":"CB Physiotherapy","url":"https://cbphysiotherapy.in/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need a doctor's referral for physiotherapy at CB Physiotherapy Delhi?","acceptedAnswer":{"@type":"Answer","text":"No. You can book directly. If you already have a prescription, scans or surgery notes, bring them and your physiotherapist will work from them."}},{"@type":"Question","name":"Can I get a same-day physiotherapy appointment in Delhi?","acceptedAnswer":{"@type":"Answer","text":"Usually yes. The clinics are open 9am to 8pm every day. Call 011 4084 6393 or request a call back and we will give you the next free slot."}},{"@type":"Question","name":"How many physiotherapy sessions will I need?","acceptedAnswer":{"@type":"Answer","text":"You get an estimate at the end of the first visit, in your Recovery Plan Report. Most back, neck and joint problems settle in six to ten sessions; post-surgery rehab follows the surgeon's timeline."}},{"@type":"Question","name":"What does the first physiotherapy visit cost?","acceptedAnswer":{"@type":"Answer","text":"The first visit is an AI-guided assessment and consultation, currently ₹499 (usual price ₹999). Standard sessions are ₹999 and advanced sessions with laser, TECAR or robotic spinal decompression are ₹1,499."}},{"@type":"Question","name":"Does CB Physiotherapy Delhi offer home visits?","acceptedAnswer":{"@type":"Answer","text":"Yes, for people who cannot travel after surgery or with severe pain. Home visits cost more and have fewer time slots, so mention it when you call."}}]}]}</script>
+<script>window.dataLayer=[];function gtag(){}</script>
+<style>
+:root{
+ --paper:#fff;--ink:#16261f;--ink-2:#4b5a53;--ink-3:#5f6d66;--line:#dfe6df;
+ --green:#143e37;--green-ink:#0f2e29;--mint:#e9f1e6;--mint-2:#dbe9d6;--lime:#c9e98e;--brand-green:#6aa52a;
+ --call:#1f6fe0;--wa:#0f7a3d;--focus:#1f6fe0;--bad:#9b2323;
+ --gutter:20px;--col:680px;--bar:58px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 "Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--col);margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter)}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.02em;line-height:1.12}
+h1{font-size:22px}h2{font-size:22px}h3{font-size:18px;letter-spacing:-.01em}
+p{margin:0}
+.muted{color:var(--ink-2)}
+.small{font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:var(--bar)}
+.brand{display:flex;align-items:center;text-decoration:none}
+.brand img{height:40px;width:auto}
+@media(max-width:360px){.brand img{height:34px}}
+.open{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:#0f5a36;background:#d9f3e3;border-radius:999px;padding:8px 12px;white-space:nowrap}
+.open i{width:8px;height:8px;border-radius:50%;background:#2bb673}
+.open.closed{background:#fdf0c8;color:#6b4a00}.open.closed i{background:#e0a100}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:12px 18px;border-radius:12px;border:1px solid var(--green);background:var(--green);color:#fff;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn.call{background:var(--call);border-color:var(--call)}
+.btn.quiet{background:#fff;color:var(--green);border-color:#bccdb9}
+.btn.wa{background:var(--wa);border-color:var(--wa)}
+.btn[disabled]{opacity:.6;cursor:default}
+.top .btn{min-height:40px;padding:8px 14px;font-size:14px;border-radius:10px;white-space:nowrap}
+
+/* hero */
+.cover{margin:0;position:relative;aspect-ratio:16/10;background:var(--mint);overflow:hidden}
+@media(min-width:721px){.cover{max-width:var(--col);margin:22px auto 0;border-radius:18px;aspect-ratio:16/9}}
+.cover img{width:100%;height:100%;object-fit:cover;object-position:center}
+.cover.portrait img{object-position:center 30%}
+.cover .fees-line{position:absolute;top:12px;left:var(--gutter);right:var(--gutter);display:flex;gap:6px;flex-wrap:nowrap;overflow:hidden}
+.cover .fees-line span{display:inline-block;padding:8px 13px;border-radius:10px;background:rgba(255,255,255,.97);color:var(--ink);font-size:14px;line-height:1.25;font-weight:500;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.cover .fees-line span b{font-weight:700;color:var(--green);font-size:15px}
+.cover figcaption{position:absolute;left:0;right:0;bottom:0;padding:70px var(--gutter) 14px;color:#fff;background:linear-gradient(to bottom,rgba(8,30,25,0) 0%,rgba(8,30,25,.55) 40%,rgba(8,30,25,.92) 100%);text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.cover .title{display:block;font-size:25px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.cover .tagline{display:block;margin-top:2px;font-family:"Fraunces","Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-variation-settings:"opsz" 60;font-size:22px;line-height:1.15;letter-spacing:-.01em;color:#fff}
+.cover .tagline em{font-style:italic;color:var(--lime)}
+.intro h1.serif-line{max-width:none;font-size:20px;white-space:nowrap;letter-spacing:-.015em}
+@media(max-width:374px){.intro h1.serif-line{font-size:18px}}
+h1.serif-line em{font-family:"Fraunces","Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-variation-settings:"opsz" 60;font-size:1.14em;color:var(--brand-green,#6aa52a);letter-spacing:-.01em}
+.intro{padding-top:20px}
+.intro h1{max-width:24ch;font-weight:600;letter-spacing:-.015em}
+.where{margin-top:10px;line-height:1.4}
+.where a{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.where svg{width:18px;height:18px;fill:none;stroke:var(--call);stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.where b{font-size:15.5px;font-weight:600}
+.where span{font-size:12.5px;color:var(--call);text-decoration:underline;text-underline-offset:3px;margin-left:2px}
+.rating{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13.5px;color:var(--ink-2);flex-wrap:wrap}
+.rating .stars{color:#e8a600;letter-spacing:1px;font-size:13.5px}
+.rating b{color:var(--ink);font-weight:600}
+.rating a{color:var(--ink-2)}
+.rating>span:last-child{flex:1 1 140px;min-width:0}
+.gmark{width:18px;height:18px;flex:none}
+.cta{display:grid;grid-template-columns:1fr;margin-top:18px}
+.cta .btn{min-height:52px;font-size:16px;border-radius:14px;box-shadow:0 6px 18px rgba(31,111,224,.25)}
+.cta .btn svg{width:20px;height:20px}
+.cta .btn.book-night{background:var(--green);border-color:var(--green);box-shadow:0 6px 18px rgba(20,62,55,.25)}
+.night-note{margin:10px 0 0;font-size:13.5px;line-height:1.45;color:var(--ink-2)}
+.night-note a{color:var(--call);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.after-hours .bar{grid-template-columns:1.4fr 1fr 1fr}
+.after-hours .bar [data-book]{order:-1;background:var(--green);border-color:var(--green)}
+.after-hours .bar .call{background:#fff;color:var(--call);border-color:#bfd3f5}
+
+/* care chooser */
+.choose{padding-top:28px}
+.choose h2{font-size:19px}
+.seg-wrap{position:sticky;top:var(--bar);z-index:10;background:var(--paper);padding:8px var(--gutter);margin:6px calc(-1*var(--gutter)) 0}
+@media(min-width:721px){.seg-wrap{margin-left:0;margin-right:0;padding-left:0;padding-right:0}}
+.seg-wrap::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line);opacity:0;transition:opacity .2s}
+.seg-wrap.stuck::after{opacity:1}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{min-height:56px;padding:10px 10px 10px 36px;border:1.5px solid var(--line);border-radius:14px;background:#fff;text-align:left;cursor:pointer;line-height:1.25;font-weight:600;font-size:14.5px;position:relative;box-shadow:0 1px 2px rgba(22,38,31,.06);transition:border-color .15s,background .15s,box-shadow .15s;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.seg button::before{content:"";position:absolute;left:11px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;border:2px solid #a9bfae;background:#fff;box-sizing:border-box;transition:border-color .15s,background .15s}
+.seg button small{font-weight:400;font-size:11.5px;color:var(--ink-3);line-height:1.3}
+.seg button:hover{border-color:var(--green)}
+.seg button[aria-pressed="true"]{border-color:var(--green);background:var(--mint);box-shadow:0 0 0 3px rgba(31,122,77,.12)}
+.seg button[aria-pressed="true"]::before{border-color:var(--green);border-width:5px}
+.seg-wrap.stuck .seg button{min-height:44px;padding-top:8px;padding-bottom:8px}
+.seg-wrap.stuck .seg button small{display:none}
+.panel{margin:10px calc(-1*var(--gutter)) 0;padding:20px var(--gutter) 0;background:var(--mint);overflow:hidden}
+html{overflow-anchor:none}
+@media(min-width:721px){.panel{margin-left:0;margin-right:0;border-radius:18px;padding:22px 22px 0}}
+.panel h3{font-size:21px;letter-spacing:-.015em}
+.panel .who{margin-top:6px;font-size:14.5px;color:var(--ink-2);line-height:1.45}
+.panel .who b{color:var(--ink);font-weight:600}
+.panel .act{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0}
+.panel .act .btn{min-height:46px;font-size:14.5px}
+.pts{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.pts li{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start;background:#fff;border-radius:14px;padding:12px 14px 12px 12px;border:1px solid var(--mint-2)}
+.pts li i{width:38px;height:38px;border-radius:12px;background:var(--lime);display:grid;place-items:center}
+.pts li i svg{width:20px;height:20px;fill:none;stroke:var(--green-ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pts li b{display:block;font-weight:600;font-size:16px;line-height:1.3}
+.pts li b small{font-weight:500;color:var(--ink-2);font-size:12.5px;margin-left:6px}
+.pts li>div>span{display:block;font-size:14.5px;color:var(--ink-2);margin-top:3px;line-height:1.4}
+.pts .tag{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:600;color:var(--green);background:var(--mint);border-radius:999px;padding:4px 9px;line-height:1.2}
+.pts .usp{margin-top:8px}
+.steps{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:16px}
+.steps li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
+.steps li i{font-style:normal;width:28px;height:28px;border-radius:50%;background:#fff;border:1.5px solid var(--green);color:var(--green);display:grid;place-items:center;font-size:13px;font-weight:600}
+.steps li b{display:block;font-weight:600;line-height:1.3}
+.steps li b small{font-weight:500;color:var(--ink-2);font-size:13px;margin-left:6px}
+.steps li>div>span{display:block;font-size:14.5px;color:var(--ink-2);margin-top:3px}
+.steps .report{margin-top:8px;padding:8px 10px;border-left:3px solid var(--lime);background:rgba(255,255,255,.6);border-radius:0 8px 8px 0;color:var(--ink)}
+.steps .report b{display:inline;font-weight:600;color:var(--green)}
+.phase{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.phase li{display:grid;grid-template-columns:auto 1fr;gap:10px;font-size:14.5px;line-height:1.4;align-items:start}
+.phase li em{font-style:normal;font-size:12px;font-weight:600;color:var(--green);background:#fff;border:1px solid var(--mint-2);border-radius:6px;padding:2px 7px;margin-top:1px;white-space:nowrap}
+.usp{margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.fn{margin:12px 0 0;font-size:12.5px;line-height:1.45;color:var(--ink-3,#5b6b66)}
+.price .fn{margin-top:8px}
+.usp span{font-size:13px;font-weight:600;color:var(--green-ink);background:var(--lime);border-radius:999px;padding:5px 10px;line-height:1.2}
+.panel figure{margin:18px calc(-1*var(--gutter)) 0;position:relative;aspect-ratio:16/9;background:var(--mint-2)}
+@media(min-width:721px){.panel figure{margin-left:-22px;margin-right:-22px}}
+.panel figure::before{content:"";position:absolute;left:0;right:0;top:0;height:36px;background:linear-gradient(var(--mint),rgba(233,241,230,0));z-index:1}
+.panel figure img{width:100%;height:100%;object-fit:cover}
+.panel figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px var(--gutter) 14px;color:#fff;background:linear-gradient(transparent,rgba(8,30,25,.82));font-size:15px;font-weight:500;line-height:1.35;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.panel[data-swap]{animation:swap .25s ease}
+@keyframes swap{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* sections */
+section.block{padding-top:34px}
+.block h2+p{margin-top:6px;color:var(--ink-2)}
+.lead{display:grid;grid-template-columns:104px 1fr;gap:14px;margin-top:16px;align-items:start}
+.lead img{width:104px;height:120px;object-fit:cover;object-position:top;border-radius:14px;background:var(--mint)}
+.lead h3{font-size:17px}
+.lead .role{margin-top:4px;font-size:14px;color:var(--ink-2);line-height:1.45}
+.creds{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.creds li{font-size:12.5px;font-weight:500;color:var(--green);background:var(--mint);border-radius:999px;padding:4px 9px}
+.doc-note{margin-top:8px;font-size:14px;line-height:1.45}
+.sub-line{margin-top:18px;font-size:14px;font-weight:600}
+.slider{display:flex;gap:10px;margin:10px calc(-1*var(--gutter)) 0;padding:2px var(--gutter) 8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.slider::-webkit-scrollbar{display:none}
+@media(min-width:721px){.slider{margin-left:0;margin-right:0;padding-left:0;padding-right:0}}
+.slider .card{flex:0 0 150px;scroll-snap-align:start;border:1px solid var(--line);border-radius:14px;padding:10px;background:#fff;display:flex;flex-direction:column;gap:3px;text-decoration:none}
+.slider .card img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:top;border-radius:10px;background:var(--mint);margin-bottom:6px}
+.slider .card b{font-size:14px;font-weight:600;line-height:1.25}
+.slider .card span{font-size:12.5px;color:var(--ink-2);line-height:1.3}
+.slider .card small{font-size:12px;color:var(--ink-2);line-height:1.35;margin-top:2px}
+.slider .card.wide{flex-basis:250px}
+.flow{margin:14px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.flow li{background:var(--mint);border-radius:12px;padding:10px 10px 11px;position:relative}
+.flow li b{display:block;font-size:13.5px;font-weight:600;line-height:1.25}
+.flow li span{display:block;font-size:12px;color:var(--ink-2);line-height:1.35;margin-top:3px}
+.flow li+li::before{content:"";position:absolute;left:-7px;top:50%;width:6px;height:6px;border-top:1.5px solid var(--green);border-right:1.5px solid var(--green);transform:translateY(-50%) rotate(45deg)}
+.prices{display:grid;gap:10px;margin-top:16px}
+.price{border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:start}
+.price.first{border-color:var(--green);background:var(--mint)}
+.price .k{font-size:13px;color:var(--ink-2);grid-column:1/-1}
+.price .k em{font-style:normal;color:var(--green);font-weight:600}
+.price h3{font-size:17px}
+.price .amt{text-align:right;white-space:nowrap;font-weight:600;font-size:22px;letter-spacing:-.02em;line-height:1}
+.price .amt s{display:block;font-size:13px;color:var(--ink-2);font-weight:400;margin-bottom:3px}
+.price .amt small{display:block;font-size:12px;color:var(--ink-2);font-weight:400;margin-top:4px}
+.price p{grid-column:1/-1;font-size:14px;color:var(--ink-2)}
+.price .btn{grid-column:1/-1;justify-self:start;min-height:42px;padding:9px 16px;font-size:14px;margin-top:4px}
+.note{margin-top:12px;font-size:13px;color:var(--ink-3)}
+.reviews{display:grid;gap:10px;margin-top:16px}
+.review{border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.5}
+.review .stars{color:#e8a600;font-size:13px;letter-spacing:1px}
+.review p{margin-top:6px}
+.review .by{display:block;margin-top:8px;font-size:13px;color:var(--ink-3)}
+.here{display:grid;gap:14px;margin-top:16px}
+.addr{font-size:15px;line-height:1.5}
+.near{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.near li{font-size:13px;color:var(--ink-2);background:var(--mint);border-radius:999px;padding:5px 10px}
+.map{border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background:var(--mint);position:relative}
+.map iframe{width:100%;height:100%;border:0;display:block;pointer-events:none}
+.map .map-go{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-end;padding:10px;text-decoration:none}
+.map .map-go span{background:rgba(255,255,255,.95);color:var(--green);font-size:13px;font-weight:600;border-radius:999px;padding:7px 11px;border:1px solid var(--line)}
+.here .btn{justify-self:start}
+.book{margin-top:16px;padding:20px;border:1.5px solid var(--green);border-radius:18px}
+.book h3{font-size:20px}
+.book p.small{margin-top:4px}
+.act2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.faq{margin-top:12px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:14px 0;font-weight:500;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;line-height:1;color:var(--ink-3);flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 0 14px;color:var(--ink-2);font-size:15px;max-width:60ch}
+.others{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.route-note{background:var(--lime);color:var(--green-ink);font-size:14px;line-height:1.45;padding:10px var(--gutter)}
+.route-note .wrap{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:0}
+.route-note a{font-weight:600;white-space:nowrap}
+.clist{display:grid;gap:10px;margin-top:16px}
+.cl{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:start}
+.cl h3{font-size:16px}
+.cl .w{grid-column:1;font-size:14px;color:var(--ink-2);line-height:1.4}
+.cl .acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.cl .acts a{font-size:13.5px;font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 11px;display:inline-flex;align-items:center;gap:6px}
+.cl .acts a.call{color:var(--call);border-color:#bcd3f5}
+.cl .acts a svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.cl .pg{grid-column:2;grid-row:1;font-size:13px;color:var(--ink-2);white-space:nowrap}
+.others a{font-size:14px;border:1px solid var(--line);border-radius:999px;padding:7px 12px;text-decoration:none;color:var(--ink-2)}
+footer{margin-top:40px;padding:22px 0 120px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-3);line-height:1.6}
+footer b{color:var(--ink-2);font-weight:600}
+footer a{color:var(--ink-2)}
+
+/* central page: clinic strip, map and carousel */
+.clinic-pills{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0;list-style:none}
+.clinic-pills li a{display:inline-block;font-size:13px;font-weight:500;color:var(--green);background:var(--mint);border:1px solid var(--mint-2);border-radius:999px;padding:6px 10px;text-decoration:none;white-space:nowrap}
+
+.strip{background:var(--mint);border-bottom:1px solid var(--line);overflow:hidden}
+.strip .wrap{display:flex;align-items:center;gap:12px;min-height:46px}
+.strip b{font-size:13px;white-space:nowrap;font-weight:600}
+@media(max-width:400px){.strip b{font-size:12.5px}}
+.strip .track{flex:1;overflow:hidden;position:relative;mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
+.strip ul{display:flex;gap:8px;margin:0;padding:0 2px;list-style:none;width:max-content;animation:tick 28s linear infinite}
+.strip:hover ul,.strip:focus-within ul{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.strip ul{animation:none}}
+@media(min-width:721px){.strip ul{animation:none}}
+.strip li a{display:inline-block;font-size:13px;font-weight:500;color:var(--green);background:#fff;border:1px solid var(--mint-2);border-radius:999px;padding:6px 12px;text-decoration:none;white-space:nowrap}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.cmap{height:260px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--mint);position:relative;margin-top:16px}
+.cmap .ph{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:var(--ink-3)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.legend button{display:inline-flex;align-items:center;gap:6px;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:6px 11px;background:#fff;cursor:pointer}
+.legend button b{width:20px;height:20px;border-radius:50%;background:var(--green);color:#fff;font-size:12px;display:grid;place-items:center}
+.legend button[aria-pressed="true"]{border-color:var(--green);background:var(--mint)}
+.clinic-pin span{display:grid;place-items:center;width:32px;height:32px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--green);color:#fff;font-weight:700;font-size:13px;border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.clinic-pin span::after{content:attr(data-n);transform:rotate(45deg);display:block}
+.ccar{display:flex;gap:12px;margin:14px calc(-1*var(--gutter)) 0;padding:2px var(--gutter) 10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.ccar::-webkit-scrollbar{display:none}
+@media(min-width:721px){.ccar{margin-left:0;margin-right:0;padding-left:0;padding-right:0}}
+.cc{flex:0 0 280px;scroll-snap-align:start;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:border-color .15s}
+.cc.sel{border-color:var(--green);box-shadow:0 0 0 3px var(--mint)}
+.cc img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 35%}
+.cc .body{padding:12px 14px 14px;display:grid;gap:4px}
+.cc h3{font-size:16px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.cc h3 small{font-size:12.5px;color:var(--ink-2);font-weight:500;white-space:nowrap}
+.cc .w{font-size:13.5px;color:var(--ink-2);line-height:1.4}
+.cc .acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.cc .acts.one{grid-template-columns:1fr}
+.cc .acts.one a{min-height:44px;font-size:14px;border-radius:12px}
+.cc .addr-link{display:flex;gap:6px;align-items:flex-start;text-decoration:none;color:var(--ink)}
+.cc .addr-link svg{width:16px;height:16px;flex:none;margin-top:2px;fill:none;stroke:var(--call);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.cc .addr-link span{text-decoration:underline;text-decoration-color:var(--mint-2);text-underline-offset:3px}
+.cc p.w a{color:var(--ink-2)}
+.cc .acts a,.cc .acts button{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:8px 6px;background:#fff;cursor:pointer;color:var(--ink)}
+.cc .acts a.call{color:#fff;background:var(--call);border-color:var(--call)}
+.cc .acts button.bk{color:#fff;background:var(--green);border-color:var(--green)}
+.cc .acts svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+/* booking dialog */
+dialog#book-dialog{border:0;padding:0;width:min(100%,520px);max-width:100%;border-radius:20px 20px 0 0;margin:auto 0 0;box-shadow:0 -10px 40px rgba(20,62,55,.18);background:#fff;color:var(--ink)}
+@media(min-width:721px){dialog#book-dialog{border-radius:20px;margin:auto}}
+dialog#book-dialog::backdrop{background:rgba(10,30,25,.45);backdrop-filter:blur(2px)}
+dialog#book-dialog .form,dialog#book-dialog .done{margin:0;padding:20px var(--gutter) calc(20px + env(safe-area-inset-bottom))}
+.dlg-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.dlg-head h3{font-size:19px}
+.dlg-head .x{border:0;background:var(--mint);width:36px;height:36px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer;flex:none}
+.form{display:grid;gap:12px}
+.form[hidden]{display:none}
+.field label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+.field input{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.field input:focus{border-color:var(--green);outline:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.pick{display:flex;flex-wrap:wrap;gap:6px}
+.pick button{min-height:36px;padding:6px 11px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-size:13.5px;cursor:pointer}
+.pick button[aria-pressed="true"]{border-color:var(--green);background:var(--mint);font-weight:600}
+.when{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.when button{min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:14px;cursor:pointer}
+.when button[aria-pressed="true"]{border-color:var(--green);background:var(--mint);font-weight:600}
+.form .btn{width:100%;margin-top:4px}
+.err{display:none;padding:10px 12px;border-radius:10px;background:#fbe5e5;color:var(--bad);font-size:14px;line-height:1.45}
+.err a{color:inherit}
+.done{display:none;font-size:15px;line-height:1.5}
+.done .inner{padding:14px 16px;border-radius:12px;background:var(--mint)}
+.done .faster{margin-top:14px;font-size:14px;color:var(--ink-2);line-height:1.45}
+.done .btn{margin-top:10px;width:100%}
+.consent{font-size:12.5px;color:var(--ink-3);line-height:1.45}
+
+/* sticky bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px;padding:10px var(--gutter) calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s}
+.bar.show{transform:none}
+.bar .btn{min-height:46px;padding:10px 8px;font-size:14px;border-radius:12px}
+@media(min-width:721px){.bar{left:auto;right:24px;bottom:24px;width:auto;grid-template-columns:auto auto auto;padding:8px;border-radius:16px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(20,62,55,.12)}}
+</style>
+</head>
+<body data-demo="1" data-area="delhi" data-layout="clinic-v3">
+
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="#top" aria-label="CB Physiotherapy Clinics, Delhi"><img src="/physiotherapy-near-me-delhi/assets/cb-logo-240.webp" alt="CB Physiotherapy" width="240" height="91"></a>
+  <span class="open" id="open-state"><i aria-hidden="true"></i>Open till 8pm</span>
+  <button class="btn" type="button" data-book data-place="header">Book Now</button>
+ </div>
+</header>
+
+<main id="top">
+ <figure class="cover ">
+  <img src="/physiotherapy-near-me-delhi/assets/reception-800.webp" srcset="/physiotherapy-near-me-delhi/assets/reception-560.webp 560w, /physiotherapy-near-me-delhi/assets/reception-800.webp 800w, /physiotherapy-near-me-delhi/assets/reception-1200.webp 1200w" sizes="(max-width:720px) 100vw, 680px" width="1200" height="675" alt="Inside CB Physiotherapy Clinics, Delhi" fetchpriority="high" decoding="async">
+  <div class="fees-line"><span>Sessions <b>₹999 to ₹1,499</b></span></div>
+  <figcaption>
+   <span class="title">Advanced Ortho, Spine &amp; Sports Rehab</span>
+  </figcaption>
+ </figure>
+
+ <section class="intro wrap">
+  <h1 class="serif-line">5 Delhi Clinics, <em>One Standard of Care.</em></h1>
+  <ul class="clinic-pills" aria-label="Our clinics"><li><a href="/physiotherapy-near-me-saket/">Saket</a></li><li><a href="/physiotherapy-near-me-greater-kailash/">Greater Kailash</a></li><li><a href="/physiotherapy-near-me-safdarjung-enclave/">Safdarjung Enclave</a></li><li><a href="/physiotherapy-near-me-vasant-kunj/">Vasant Kunj</a></li><li><a href="/physiotherapy-near-me-dwarka/">Dwarka</a></li></ul>
+  <p class="rating"><svg class="gmark" viewBox="0 0 48 48" aria-label="Google"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6C44.4 38.02 46.98 31.86 46.98 24.55z"/><path fill="#FBBC05" d="M10.53 28.59A14.41 14.41 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.87 23.87 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.15 1.45-4.92 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span class="stars" aria-hidden="true">★★★★★</span><span><b>4.9</b> from <a href="#clinics" data-reviews>2,956 reviews</a>, 5 clinics</span></p>
+  <div class="cta" id="hero-cta">
+   <a class="btn call" href="tel:+911140846393" data-call="delhi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3 4 4c-2 6 10 18 16 16l1-3-5-3-2 2c-3-1-5-3-6-6l2-2z"/></svg>Call to Book Now</a>
+  </div>
+ </section>
+
+ <section class="choose wrap" id="care">
+  <h2 id="care-heading">Expert physio care for your…</h2>
+  <div class="seg-wrap" id="seg-wrap">
+   <div class="seg" role="group" aria-labelledby="care-heading">
+    <button type="button" data-c="spine" data-concern="spine" aria-pressed="false"><span>Back or Neck</span><small>Slip disc, sciatica, stiffness</small></button>
+    <button type="button" data-c="joint" data-concern="joint" aria-pressed="false"><span>Knee or Joint</span><small>Knee pain, shoulder, arthritis</small></button>
+    <button type="button" data-c="rehab" data-concern="rehab" aria-pressed="false"><span>Injury or Surgery</span><small>ACL, fracture, replacement</small></button>
+    <button type="button" data-c="ortho" data-concern="other" aria-pressed="false"><span>Other Ortho or Neuro</span><small>Nerve pain, heel, posture</small></button>
+   </div>
+  </div>
+  <div class="panel" id="panel" aria-live="polite"></div>
+ </section>
+
+ <section class="block wrap" id="team">
+  <h2>Clinic heads across Delhi</h2><p class="muted" style="margin-top:6px">Each clinic is led by a senior physiotherapist who oversees every treatment plan there, whichever physiotherapist you see. Tap a clinic to see its full team.</p><div class="slider" aria-label="Clinic heads"><a class="card" href="/physiotherapy-near-me-saket/"><img src="/physiotherapy-near-me-delhi/assets/team/dr-nitish-kumar-srivastava-pt.webp" alt="Dr. Nitish Kumar Srivastava (PT)" width="320" height="320" loading="lazy" decoding="async"><b>Dr. Nitish Kumar Srivastava (PT)</b><span>Head of the Clinic, Saket</span><small>Orthopaedic physiotherapy, Certified chiropractor</small></a><a class="card" href="/physiotherapy-near-me-greater-kailash/"><img src="/physiotherapy-near-me-delhi/assets/team/dr-monika-bhardwaj-pt.webp" alt="Dr. Monika Bhardwaj (PT)" width="320" height="320" loading="lazy" decoding="async"><b>Dr. Monika Bhardwaj (PT)</b><span>Head of the Clinic, Greater Kailash</span><small>Orthopaedic physiotherapy, MPT Ortho</small></a><a class="card" href="/physiotherapy-near-me-safdarjung-enclave/"><img src="/physiotherapy-near-me-delhi/assets/team/dr-hardika-sood-pt.webp" alt="Dr. Hardika Sood (PT)" width="320" height="320" loading="lazy" decoding="async"><b>Dr. Hardika Sood (PT)</b><span>Clinical Head, Safdarjung Enclave</span><small>Sports physiotherapy, MPT Sports</small></a><a class="card" href="/physiotherapy-near-me-vasant-kunj/"><img src="/physiotherapy-near-me-delhi/assets/team/dr-rahul-dogra-pt.webp" alt="Dr. Rahul Dogra (PT)" width="320" height="320" loading="lazy" decoding="async"><b>Dr. Rahul Dogra (PT)</b><span>Head of the Clinic, Vasant Kunj</span><small>Orthopaedic physiotherapy, MPT Ortho</small></a><a class="card" href="/physiotherapy-near-me-dwarka/"><img src="/physiotherapy-near-me-delhi/assets/team/dr-amit-pt.webp" alt="Dr. Amit (PT)" width="320" height="320" loading="lazy" decoding="async"><b>Dr. Amit (PT)</b><span>Center Head, Dwarka</span><small>Orthopaedic physiotherapy, Certified chiropractor</small></a></div><p class="doc-note sr" id="doc-note"></p>
+ </section>
+
+ <section class="block wrap" id="central">
+  <h2>Your progress is watched, not assumed</h2>
+  <p>Your Recovery Plan Report sets your goal, the plan and the milestones on the way to it. A central clinical team, with more than 20 years of combined experience, monitors every milestone to make sure you are on track to reach your goal, and steps in before you have to ask.</p>
+  <ol class="flow" aria-label="How progress is tracked">
+   <li><b>Recovery Plan Report</b><span>Diagnosis, plan, timeline and milestones</span></li>
+   <li><b>Every session</b><span>Recorded against those milestones</span></li>
+   <li><b>Central team</b><span>Reviews the trend and flags any case that slips</span></li>
+  </ol>
+  <div class="slider" aria-label="Central case monitoring team">
+   <div class="card wide"><img src="/physiotherapy-near-me-delhi/assets/team/dr-deepanshu-khatri.webp" alt="Dr. Deepanshu Khatri" width="320" height="320" loading="lazy" decoding="async"><b>Dr. Deepanshu Khatri</b><span>Head of operations</span><small>Reviews recorded sessions and milestones across all CB clinics, and steps in with the treating physio when a case is not moving as planned.</small></div>
+   <div class="card wide"><img src="/physiotherapy-near-me-delhi/assets/team/dr-iqra-altaf-pt.webp" alt="Dr. Iqra Altaf (PT)" width="320" height="320" loading="lazy" decoding="async"><b>Dr. Iqra Altaf (PT)</b><span>Senior Consultant, Case Monitoring &amp; Audit</span><small>Writes the clinical protocols every CB clinic follows and audits recorded sessions against them. Academically and clinically rigorous, with an eye for the detail that keeps a plan on track.</small></div>
+  </div>
+ </section>
+
+ <section class="block wrap" id="pricing">
+  <h2>Clear fees. Start with confidence.</h2>
+  <p>Start with an assessment. Your physiotherapist recommends the right care from there.</p>
+  <div class="prices">
+   <div class="price first"><span class="k">Your first step <em>Offer, save ₹500</em></span><h3>AI assessment &amp; consultation</h3><div class="amt"><s>₹999</s>₹499<small>per assessment</small></div><p>An AI-guided assessment by your physiotherapist, ending in your Recovery Plan Report: diagnosis, observations and tests, treatment plan and expected timeline.</p><button class="btn" type="button" data-book data-place="pricing">Book the assessment</button></div>
+   <div class="price"><span class="k">Ongoing care</span><h3>Standard physiotherapy</h3><div class="amt">₹999<small>per session</small></div><p>Hands-on manual therapy and electrotherapy, selected for your condition.</p></div>
+   <div class="price"><span class="k">Advanced modalities</span><h3>Advanced physiotherapy</h3><div class="amt">₹1,499<small>per session</small></div><p id="fee-adv">Class 4 laser, TECAR and other advanced modalities, when clinically appropriate.</p><p class="fn" id="fee-fn" hidden>* Robotic spinal decompression is available at our Dwarka and Greater Kailash clinics.</p></div>
+  </div>
+  <p class="note">Save 10% on multi-session treatment packages. Bring any MRI, X-ray or surgery notes you already have.</p>
+ </section>
+
+ <section class="block wrap" id="reviews">
+  <h2 id="rv-title">What patients say about CB Physiotherapy Clinics, Delhi</h2>
+  <p>From patient reviews published for each clinic. Ratings and all reviews are on each clinic's Google profile below.</p>
+  <div class="reviews" id="rv-list"></div>
+ </section>
+
+ <section class="block wrap" id="clinics">
+  <h2>Five clinics across Delhi</h2><p>All open 9am to 8pm, every day, with the same fees, the same assessment and the same central monitoring. Not sure which is closest? Call <a href="tel:+911140846393">011 4084 6393</a> and we will tell you.</p><div class="cmap" id="clinic-map"><div class="ph">Map loads as you scroll</div></div><div class="legend" aria-label="Clinics on the map"><button type="button" data-id="saket" aria-pressed="false"><b>1</b>Saket</button><button type="button" data-id="gk" aria-pressed="false"><b>2</b>Greater Kailash</button><button type="button" data-id="safdarjung" aria-pressed="false"><b>3</b>Safdarjung Enclave</button><button type="button" data-id="vasant" aria-pressed="false"><b>4</b>Vasant Kunj</button><button type="button" data-id="dwarka" aria-pressed="false"><b>5</b>Dwarka</button></div><div class="ccar" aria-label="Our clinics"><article class="cc" data-id="saket" id="clinic-saket"><img src="/physiotherapy-near-me-delhi/assets/clinics/saket-hero-800.webp" alt="Inside CB Physiotherapy, Saket" width="600" height="375" loading="lazy" decoding="async"><div class="body"><h3>1. Saket<small>★ 4.9 · 747</small></h3><a class="w addr-link" href="https://www.google.com/maps/search/?api=1&query=CB+Physiotherapy+Saket+Mandir+Marg,+Saket,+Delhi" target="_blank" rel="noopener" data-map="saket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-7.2-7-12a7 7 0 0 1 14 0c0 4.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Mandir Marg, Saket, Delhi. Near Hotel Saket 27.</span></a><p class="w">Open 9am to 8pm, every day. <a href="/physiotherapy-near-me-saket/">Clinic page</a></p><div class="acts one"><a class="call" href="tel:+917303335605" data-call="saket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3 4 4c-2 6 10 18 16 16l1-3-5-3-2 2c-3-1-5-3-6-6l2-2z"/></svg>Call to Book Now</a></div></div></article><article class="cc" data-id="gk" id="clinic-gk"><img src="/physiotherapy-near-me-delhi/assets/clinics/gk.webp" alt="Inside CB Physiotherapy, Greater Kailash" width="600" height="375" loading="lazy" decoding="async"><div class="body"><h3>2. Greater Kailash<small>★ 4.9 · 445</small></h3><a class="w addr-link" href="https://www.google.com/maps/search/?api=1&query=CB+Physiotherapy+Greater+Kailash+Near+M+Block+Market,+GK+II,+Delhi" target="_blank" rel="noopener" data-map="gk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-7.2-7-12a7 7 0 0 1 14 0c0 4.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Near M Block Market, GK II, Delhi. S-210, Lower Ground Floor.</span></a><p class="w">Open 9am to 8pm, every day. <a href="/physiotherapy-near-me-greater-kailash/">Clinic page</a></p><div class="acts one"><a class="call" href="tel:+919818843774" data-call="gk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3 4 4c-2 6 10 18 16 16l1-3-5-3-2 2c-3-1-5-3-6-6l2-2z"/></svg>Call to Book Now</a></div></div></article><article class="cc" data-id="safdarjung" id="clinic-safdarjung"><img src="/physiotherapy-near-me-delhi/assets/clinics/safdarjung.webp" alt="Inside CB Physiotherapy, Safdarjung Enclave" width="600" height="375" loading="lazy" decoding="async"><div class="body"><h3>3. Safdarjung Enclave<small>★ 4.8 · 938</small></h3><a class="w addr-link" href="https://www.google.com/maps/search/?api=1&query=CB+Physiotherapy+Safdarjung+Enclave+Safdarjung+Enclave,+Delhi" target="_blank" rel="noopener" data-map="safdarjung"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-7.2-7-12a7 7 0 0 1 14 0c0 4.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Safdarjung Enclave, Delhi. Near AIIMS Trauma Centre.</span></a><p class="w">Open 9am to 8pm, every day. <a href="/physiotherapy-near-me-safdarjung-enclave/">Clinic page</a></p><div class="acts one"><a class="call" href="tel:+919560762045" data-call="safdarjung"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3 4 4c-2 6 10 18 16 16l1-3-5-3-2 2c-3-1-5-3-6-6l2-2z"/></svg>Call to Book Now</a></div></div></article><article class="cc" data-id="vasant" id="clinic-vasant"><img src="/physiotherapy-near-me-delhi/assets/reception-800.webp" alt="Inside CB Physiotherapy, Vasant Kunj" width="600" height="375" loading="lazy" decoding="async"><div class="body"><h3>4. Vasant Kunj<small>★ 4.9 · 707</small></h3><a class="w addr-link" href="https://www.google.com/maps/search/?api=1&query=CB+Physiotherapy+Vasant+Kunj+Near+Om+Bikaner,+Vasant+Kunj+Road" target="_blank" rel="noopener" data-map="vasant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-7.2-7-12a7 7 0 0 1 14 0c0 4.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Near Om Bikaner, Vasant Kunj Road. Nathu Singh Market, First Floor.</span></a><p class="w">Open 9am to 8pm, every day. <a href="/physiotherapy-near-me-vasant-kunj/">Clinic page</a></p><div class="acts one"><a class="call" href="tel:+919773664030" data-call="vasant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3 4 4c-2 6 10 18 16 16l1-3-5-3-2 2c-3-1-5-3-6-6l2-2z"/></svg>Call to Book Now</a></div></div></article><article class="cc" data-id="dwarka" id="clinic-dwarka"><img src="/physiotherapy-near-me-delhi/assets/clinics/dwarka.webp" alt="Inside CB Physiotherapy, Dwarka" width="600" height="375" loading="lazy" decoding="async"><div class="body"><h3>5. Dwarka<small>★ 4.9 · 119</small></h3><a class="w addr-link" href="https://www.google.com/maps/search/?api=1&query=CB+Physiotherapy+Dwarka+Sector+17,+Dwarka,+Delhi" target="_blank" rel="noopener" data-map="dwarka"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-7.2-7-12a7 7 0 0 1 14 0c0 4.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Sector 17, Dwarka, Delhi. Near Sarvodaya Vidyalaya.</span></a><p class="w">Open 9am to 8pm, every day. <a href="/physiotherapy-near-me-dwarka/">Clinic page</a></p><div class="acts one"><a class="call" href="tel:+919217683886" data-call="dwarka"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3 4 4c-2 6 10 18 16 16l1-3-5-3-2 2c-3-1-5-3-6-6l2-2z"/></svg>Call to Book Now</a></div></div></article></div>
+ </section>
+
+ <section class="block wrap" id="book">
+  <h2>Book Now</h2>
+  <p>Tell us when suits you. We call back within 15 minutes during opening hours to confirm the time.</p>
+  <div class="book">
+   <h3 id="book-title">Your first visit</h3>
+   <p class="small muted" id="book-sub">Usually 30 to 40 minutes. Tell us what it is for when you book, or let the physiotherapist work it out.</p>
+   <div class="act2"><button class="btn" type="button" data-book data-place="book_section">Request a call back</button><a class="btn call" href="tel:+911140846393" data-call="delhi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3 4 4c-2 6 10 18 16 16l1-3-5-3-2 2c-3-1-5-3-6-6l2-2z"/></svg>Call now</a></div>
+  </div>
+ </section>
+
+ <section class="block wrap faq-section" id="faq">
+  <h2>Before you come</h2>
+  <div class="faq">
+   <details><summary>Do I need a doctor's referral?</summary><p>No. You can book directly. If you already have a prescription, scans or surgery notes, bring them and your physiotherapist will work from them.</p></details>
+   <details><summary>Can I come today?</summary><p>Usually yes. Call or request a call back and we will give you the next free slot. Evenings fill first, so for a same-day visit a morning or early afternoon slot is more likely.</p></details>
+   <details><summary>How many sessions will I need?</summary><p id="faq-sessions">You will get an estimate at the end of the first visit. Most problems settle in six to ten sessions; post-surgery rehab follows the surgeon's timeline.</p></details>
+   <details><summary>Will insurance cover it?</summary><p>Clinic physiotherapy is usually paid directly and claimed later where your policy allows outpatient care. You get a receipt and a report after every visit for that.</p></details>
+   <details><summary>Can the physiotherapist visit me at home?</summary><p>Yes, for people who cannot travel after surgery or with severe pain. Home visits cost more and have fewer time slots, so mention it when you call.</p></details>
+  </div>
+  
+ </section>
+</main>
+
+<footer class="wrap">
+ <b>CB Physiotherapy, Delhi</b>. Five clinics: <a href="/physiotherapy-near-me-saket/">Saket</a>, <a href="/physiotherapy-near-me-greater-kailash/">Greater Kailash</a>, <a href="/physiotherapy-near-me-safdarjung-enclave/">Safdarjung Enclave</a>, <a href="/physiotherapy-near-me-vasant-kunj/">Vasant Kunj</a>, <a href="/physiotherapy-near-me-dwarka/">Dwarka</a>. Open 9am to 8pm, every day. Central line <a href="tel:+911140846393">011 4084 6393</a>. <a href="https://cbphysiotherapy.in/" rel="noopener">cbphysiotherapy.in</a>.
+</footer>
+
+<dialog id="book-dialog" aria-labelledby="dlg-title">
+ <form class="form" id="form" novalidate data-endpoint="https://cbphysiotherapy.in/api/landing/book-appointment" data-source="google-ads-delhi-landing">
+  <div class="dlg-head"><div><h3 id="dlg-title">Book your first visit</h3><p class="small muted" id="dlg-sub">We call back within 15 minutes to confirm a time.</p></div><button type="button" class="x" id="dlg-close" aria-label="Close">×</button></div>
+  <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required maxlength="80"></div>
+  <div class="field"><label for="phone">Mobile number</label><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" required></div>
+  <div class="field"><label>What is it for?</label>
+   <div class="pick" role="group" aria-label="Your concern">
+    <button type="button" data-pick="spine" aria-pressed="false">Back or neck</button>
+    <button type="button" data-pick="joint" aria-pressed="false">Knee or joint</button>
+    <button type="button" data-pick="rehab" aria-pressed="false">Injury or surgery</button>
+    <button type="button" data-pick="ortho" aria-pressed="false">Other ortho or neuro</button>
+    <button type="button" data-pick="unsure" aria-pressed="false">Not sure yet</button>
+   </div>
+  </div>
+  <div class="field"><label>Which clinic?</label><div class="pick clinics" role="group" aria-label="Clinic"><button type="button" data-clinic="saket" aria-pressed="false">Saket</button><button type="button" data-clinic="gk" aria-pressed="false">Greater Kailash</button><button type="button" data-clinic="safdarjung" aria-pressed="false">Safdarjung Enclave</button><button type="button" data-clinic="vasant" aria-pressed="false">Vasant Kunj</button><button type="button" data-clinic="dwarka" aria-pressed="false">Dwarka</button><button type="button" data-clinic="help" aria-pressed="false">Nearest to me</button></div></div>
+  <div class="field"><label>When would you like to come?</label>
+   <div class="when" role="group" aria-label="Preferred time">
+    <button type="button" data-when="today" aria-pressed="true">Today</button>
+    <button type="button" data-when="tomorrow" aria-pressed="false">Tomorrow</button>
+    <button type="button" data-when="week" aria-pressed="false">This week</button>
+   </div>
+  </div>
+  <input type="hidden" name="concern" id="concern" value="">
+  <div class="hp" aria-hidden="true"><label>Website<input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
+  <div class="err" id="form-error" role="alert"></div>
+  <button class="btn" type="submit" id="submit-btn">Request a call back</button>
+  <p class="consent">We use your number only to confirm this appointment. Prefer to talk now? <a href="tel:+911140846393">Call 011 4084 6393</a> or <a href="#" id="wa-inline" data-wa data-intent="booking_form" target="_blank" rel="noopener">message on WhatsApp</a>.</p>
+ </form>
+ <div class="done" id="done" role="status"></div>
+</dialog>
+
+<div class="bar" id="bar" aria-label="Quick actions">
+ <a class="btn call" href="tel:+911140846393" data-call="delhi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3 4 4c-2 6 10 18 16 16l1-3-5-3-2 2c-3-1-5-3-6-6l2-2z"/></svg>Call</a>
+ <a class="btn wa" href="#" data-wa data-intent="floating" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.6-4A8 8 0 1 1 20 11.5Z"/></svg>WhatsApp</a>
+ <button class="btn" type="button" data-book data-place="floating">Book Now</button>
+</div>
+
+<script id="clinic-data" type="application/json">{"mode": "central", "id": "delhi", "short": "Delhi", "full": "CB Physiotherapy, Delhi", "wa_name": "CB Physiotherapy in Delhi", "at": "across our five Delhi clinics", "rv_at": "our Delhi clinics", "tel": "+911140846393", "phone_display": "011 4084 6393", "whatsapp": "919821966696", "rating": 4.9, "count_fmt": "2,956", "open_hour": 9, "close_hour": 20, "open_label": "9am", "close_label": "8pm", "reviews": {"all": [{"text": "I had a really good experience with my physiotherapist. Very professional, knowledgeable, and attentive. They took the time to understand my problem and provided effective treatment along with helpful exercises. I noticed improvement in my shoulder and upper back discomfort after the sessions. Highly recommended for anyone looking for quality physiotherapy care!", "author": "Rishabh (Dwarka)", "date": "29 Oct 2026"}, {"text": "One of the best physiotherapy clinics I’ve visited. The therapist was patient, knowledgeable, and genuinely concerned about my recovery. I’m finally able to walk comfortably again.Very clean clinic with advanced equipment and supportive staff. My back pain improved significantly after a few sessions. Thank you for the amazing care.", "author": "Sameen Anjum (Saket)", "date": "30 Apr 2026"}, {"text": "I have severe back pain from long time ago,I came here for consultation only but Dr. Shreya educated me about my condition and treatment plan, I took 20 days treatment as prescribed and now I am happy sith my decision. Dr. Shreya is doing excellent work and she gave me pain free life. Dedicated and passionate therapist.", "author": "Parul mishra (Vasant Kunj)", "date": "19 Nov 2026"}], "spine": [{"text": "I had a neck pain on the right which was very painfull and I went to CB Physiotheraphy, Saket and I was having a short stay 5 days here before going back to my country and with these short time they scheduled me a series of sessions and I see a progress all the way and got fully recovered and back to my normal state. Thankyou very much. I will always recomend my close ones to come @ CB Physiotheraphy. A huge thanks for Dr. Meghna for the relief and care.", "author": "Temesgen Worku (Saket)", "date": "22 Mar 2026"}, {"text": "I visited CB Physiotherapy for pain in neck, shoulders and lower back. I was suggested to take 7 sessions. Dr Iqra treated me and taught exercises. Now I feel better and pain is gone. Dr Iqra is very helpful and very good at her work. Clinic is very clean. Thanks a lot.", "author": "Supriya Dogra (Greater Kailash)", "date": "17 Jan 2026"}, {"text": "I had back back since 1 month, then I visit CB physiotherapy, Vasant kunj. The treatment given by Dr. Sristi has cured my back problem or even I am able to walk properly. Dr. Sristi is very great and capable physiotherapist.", "author": "Mohit Kumar (Vasant Kunj)", "date": "14 Jun 2026"}], "joint": [{"text": "I had physiotherapy sessions for tennis elbow with Dr. Kuwali Das, and my experience was very good. The treatment was professional, and the doctor explained the condition and treatment process clearly. I felt well cared for throughout the sessions. I would recommend Dr. Kuwali Das to anyone looking for physiotherapy treatment for tennis elbow and elbow pain.", "author": "Gayatri Bhuyan (Dwarka)", "date": "09 Nov 2026"}, {"text": "Dealing with arthritis, I found solace in the expert care provided by CB Physiotherapy Saket. The team implemented a comprehensive approach, combining joint mobilization techniques with tailored exercises to enhance my joint mobility. Their understanding of arthritis-specific challenges and commitment to minimizing pain has greatly improved my daily life.", "author": "Mr. Atul (Saket)", "date": "12 Dec 2026"}, {"text": "I had been struggling with shoulder pain for a while and decided to visit CB Physiotherapy. Dr. Chirag provided a thorough assessment and personalized treatment plan. Thanks to his expertise, my shoulder pain has improved greatly, and I’m feeling much better. Highly recommend Dr. Chirag for any shoulder issues.", "author": "Anil bishnoi (Vasant Kunj)", "date": "26 Nov 2026"}], "rehab": [{"text": "I am a recreational athlete, and I recently suffered a sports injury. I was referred to CB Physiotherapy Clinic GK by my doctor, and I am so glad I went. The physiotherapists were able to diagnose my injury quickly and accurately, and they developed a treatment plan that helped me recover quickly and safely.", "author": "Nishant kapooor (Greater Kailash)", "date": "02 Dec 2026"}, {"text": "CB Physiotherapy Safdarjung Enclave is my go-to place for sports injury recovery. The team not only helped me recover from my injury but also showed me how to prevent future ones. With targeted exercises, hands-on therapy, and expert advice, they made my recovery faster and smoother.", "author": "Rahul singh (Safdarjung Enclave)", "date": "12 Dec 2026"}, {"text": "I am pain free after 8 years of knee pain. Even after surgery, I continued to suffer. After taking treatment here, I can confidently say that I am very happy with the results. This is a new centre in Dwarka and it's well designed, with good facilities.", "author": "Akshit Mathur (Dwarka)", "date": "10 Feb 2026"}], "ortho": [{"text": "I was undergoing treatment with Dr. Jaspreet( presently Clinic Head in CB, Dwarka) for severe cervical pain that had begun to interfere with my daily activities. With her holistic approach, targeted techniques, and well-structured long term exercise plan, she helped me recover completely. Her guidance has not only relieved my pain but also strengthened my overall posture and mobility.", "author": "Garima Srivastava (Dwarka)", "date": "10 Feb 2026"}, {"text": "Dr. Chirag’s expertise in pudendal nerve physiotherapy was life-changing for me. He identified that my pain was due to nerve compression from tight fascia and skillfully released it through MFR, providing significant relief. His precise approach, clear explanations, and effective techniques set him apart. Highly recommended for anyone dealing with pudendal neuralgia or pelvic pain!", "author": "Kailash Lakhera (Vasant Kunj)", "date": "24 Mar 2026"}, {"text": "CB Physiotherapy in Saket is an absolute gem! I went there since I had been experiencing shoulder ache for some weeks. The therapist not only efficiently cured my discomfort, but also advised me on posture correction and exercises to avoid future problems. The personnel is really kind and approachable. I'm really amazed.", "author": "Akash chopra (Saket)", "date": "27 Dec 2026"}]}, "clinic_names": {"saket": "Saket", "gk": "Greater Kailash", "safdarjung": "Safdarjung Enclave", "vasant": "Vasant Kunj", "dwarka": "Dwarka"}, "slug_ids": {"saket": "saket", "greater-kailash": "gk", "safdarjung-enclave": "safdarjung", "vasant-kunj": "vasant", "dwarka": "dwarka"}, "clinics": [{"id": "saket", "short": "Saket", "full": "CB Physiotherapy, Saket", "where": "Mandir Marg, Saket, Delhi", "latlng": [28.5213449, 77.2162732], "maps": "https://www.google.com/maps/search/?api=1&query=CB+Physiotherapy+Saket+Mandir+Marg,+Saket,+Delhi"}, {"id": "gk", "short": "Greater Kailash", "full": "CB Physiotherapy, Greater Kailash", "where": "Near M Block Market, GK II, Delhi", "latlng": [28.5331683, 77.2452026], "maps": "https://www.google.com/maps/search/?api=1&query=CB+Physiotherapy+Greater+Kailash+Near+M+Block+Market,+GK+II,+Delhi"}, {"id": "safdarjung", "short": "Safdarjung Enclave", "full": "CB Physiotherapy, Safdarjung Enclave", "where": "Safdarjung Enclave, Delhi", "latlng": [28.5681895, 77.2006879], "maps": "https://www.google.com/maps/search/?api=1&query=CB+Physiotherapy+Safdarjung+Enclave+Safdarjung+Enclave,+Delhi"}, {"id": "vasant", "short": "Vasant Kunj", "full": "CB Physiotherapy, Vasant Kunj", "where": "Near Om Bikaner, Vasant Kunj Road", "latlng": [28.524433, 77.154562], "maps": "https://www.google.com/maps/search/?api=1&query=CB+Physiotherapy+Vasant+Kunj+Near+Om+Bikaner,+Vasant+Kunj+Road"}, {"id": "dwarka", "short": "Dwarka", "full": "CB Physiotherapy, Dwarka", "where": "Sector 17, Dwarka, Delhi", "latlng": [28.594018681288997, 77.02574329563622], "maps": "https://www.google.com/maps/search/?api=1&query=CB+Physiotherapy+Dwarka+Sector+17,+Dwarka,+Delhi"}], "cond": {"rules": {"spine": ["back pain", "lower back", "lower back pain", "backache", "back ache", "slip disc", "slipped disc", "disc", "sciatica", "spine", "spinal", "cervical", "neck", "neck pain", "lumbar", "spondylitis", "spondylosis", "spondylolisthesis", "scoliosis", "herniated", "slipped", "upper back", "mid back", "stiff neck", "neck stiffness", "cervical pain", "spondylo", "l4", "l5", "disk", "back spasm", "back stiffness", "lumbago", "sciatic"], "joint": ["knee", "knee pain", "shoulder", "frozen shoulder", "joint", "joint pain", "arthritis", "osteoarthritis", "hip", "ankle", "elbow", "wrist", "heel", "plantar", "tennis elbow", "rheumatoid", "gout", "knees", "shoulders", "joints", "hips", "frozen", "rotator cuff", "elbow pain", "heel pain", "foot pain", "ankle pain", "hip pain", "shoulder pain", "osteo", "calf pain", "hand pain", "thumb", "finger", "feet"], "rehab": ["sports", "sports injury", "injury", "post surgery", "post-surgery", "post operative", "acl", "fracture", "rehab", "rehabilitation", "ligament", "meniscus", "knee replacement", "hip replacement", "surgery", "cpm", "cpm machine", "total knee replacement", "tkr", "thr", "fractures", "injuries", "injured", "ligament tear", "tear", "post op", "postoperative", "replacement", "sport", "athlete", "hamstring", "muscle pull", "strain", "sprain", "ankle sprain", "acl tear", "plaster", "cast"], "other": ["pelvic", "pelvic floor", "neuro", "neurological", "stroke", "paralysis", "parkinson", "parkinsons", "pediatric", "paediatric", "child", "children", "bells palsy", "bell's palsy", "vertigo", "cerebral palsy", "ms", "multiple sclerosis", "geriatric", "old age", "postural", "posture", "tmj", "jaw", "vestibular", "balance", "postpartum", "post partum", "diastasis recti", "prenatal", "antenatal", "pregnancy", "kids", "chest", "gait", "gait training", "developmental delay", "autism", "down syndrome", "nerve", "neuropathy", "facial palsy", "face", "numbness", "tingling", "nerve pain", "pinched nerve", "headache", "migraine", "fibromyalgia", "dizziness", "weakness", "muscle weakness", "bedridden", "bed ridden", "walking difficulty", "difficulty walking"]}, "priority": ["rehab", "spine", "joint", "other"]}}</script>
+<script>
+(()=>{
+ const D=JSON.parse(document.getElementById('clinic-data').textContent);
+ const A='/physiotherapy-near-me-delhi/assets/';
+ const WA='https://wa.me/'+D.whatsapp+'?text=';
+ const $=s=>document.querySelector(s);
+ const dl=window.dataLayer=window.dataLayer||[];const push=o=>dl.push(o);const ga=(n,p)=>{try{if(typeof gtag==='function')gtag('event',n,Object.assign({clinic:D.id},p||{}));}catch(_){}};
+ document.addEventListener('click',e=>{const a=e.target.closest('a,button');if(!a)return;if(a.matches('a[href^="tel:"]'))ga('call_click',{placement:a.closest('.bar')?'floating':a.closest('header')?'header':a.closest('#panel')?'care_panel':a.closest('#hero-cta')?'hero':a.closest('#clinics')?'clinics':'page'});else if(a.matches('[data-wa]'))ga('whatsapp_click',{placement:a.dataset.intent||'page'});else if(a.closest('[data-book]'))ga('booking_opened',{placement:a.closest('[data-book]').dataset.place||'page'});},true);
+ const Q=new URLSearchParams(location.search);const R=(Q.get('r')||'').replace(/[^a-z-]/g,'');
+ const H=window.__cbr||{};
+ window.cbRoute={decision:D.mode==='clinic'?(R||'page'):(H.decision||'none'),would:D.mode==='clinic'?'':(H.would||''),would_clinic:D.mode==='clinic'?'':(H.would_clinic||''),clinic:D.mode==='clinic'?D.id:'',kw_class:D.mode==='clinic'?(Q.get('rk')||'').replace(/[^a-z-]/g,''):(H.kw_class||''),conditions:[],services:[],irrelevant:false};
+ if(D.mode==='central'){document.querySelectorAll('a[href^="/physiotherapy-near-me-"]').forEach(a=>{const u=new URL(a.getAttribute('href'),location.origin);if(u.pathname.indexOf('-delhi/')>=0)return;Q.forEach((v,k)=>{if(k!=='r'&&k!=='rk'&&k!=='area')u.searchParams.set(k,v);});u.searchParams.set('r','pick');if(H.kw_class)u.searchParams.set('rk',H.kw_class);a.href=u.pathname+u.search;const sl=u.pathname.replace(/^\/physiotherapy-near-me-|\/$/g,'');a.dataset.goto=(D.slug_ids||{})[sl]||sl;});}
+ if(D.mode==='clinic'&&R){document.body.dataset.areaSource=R;if(R==='geo'||R==='interest'){const n=document.createElement('div');n.className='route-note';const back=new URL('/physiotherapy-near-me-delhi/',location.origin);Q.forEach((v,k)=>{if(k!=='r'&&k!=='rk')back.searchParams.set(k,v);});back.searchParams.set('r','all');n.innerHTML=`<div class="wrap"><span>Showing our <b>${D.short}</b> clinic, the nearest to you.</span><a href="${back}" id="geo-all">Not right? See all five</a></div>`;document.querySelector('main').insertAdjacentElement('afterbegin',n);n.querySelector('#geo-all').addEventListener('click',()=>{try{sessionStorage.setItem('cb_geo_off','1');}catch(_){}push({event:'geo_guess_dismissed',clinic_id:D.id,how:R});});}}
+ const DEC=D.mode==='central'?'some':(D.decomp?'yes':'no');const decAt='*';const DEC_NOTE='* Robotic spinal decompression is available at our Dwarka and Greater Kailash clinics.';
+ const CONCERNS={
+  all:{name:'Accurate Assessments, Advanced Modalities, Recovery Tracking.',short:'a first assessment',title:'Your first visit',api:'',
+   intro:'<b>The CB Physiotherapy way</b>, behind '+D.rating+' stars from '+D.count_fmt+' Google reviews '+D.at+'.',
+   assess:'Your physiotherapist works through an AI-guided assessment: history, movement, strength and the tests that fit your problem.',
+   relief:'Hands-on treatment, with Class 4 laser or TECAR where it helps, so you leave the first visit already feeling the difference.',
+   recover:DEC==='yes'?'A programme built around the cause, not the symptom: robotic spinal decompression for disc and nerve pain, measured strengthening or staged rehab, matched to you.':DEC==='some'?'A programme built around the cause, not the symptom: robotic spinal decompression* for disc and nerve pain, measured strengthening or staged rehab, matched to you.':'A programme built around the cause, not the symptom: targeted manual therapy, measured strengthening or staged rehab, matched to you.',
+   usp:DEC==='yes'?['AI-assisted assessment','Robotic spinal decompression','Class 4 laser & TECAR']:DEC==='some'?['AI-assisted assessment','Robotic spinal decompression*','Class 4 laser & TECAR']:['AI-assisted assessment','Advanced modalities','Precision exercise'],
+   track:'Goals in your words, milestones you can feel, and a plan that changes as you do.',
+   img:'precision-strength-testing-800.webp',cap:'AI-guided assessment, so the diagnosis and plan rest on measurements, not guesswork.',
+   feeAdv:DEC==='no'?'Class 4 laser or TECAR, when clinically appropriate.':DEC==='some'?'Class 4 laser, TECAR or robotic spinal decompression*, when clinically appropriate.':'Class 4 laser, TECAR or robotic spinal decompression, when clinically appropriate.',
+   bookSub:'Usually 30 to 40 minutes. Tell us what it is for when you book, or let the physiotherapist work it out.',
+   faq:'You will get an estimate at the end of the first visit. Most problems settle in six to ten sessions; post-surgery rehab follows the surgeon’s timeline.',
+   rvTitle:'What patients say about '+(D.mode==='clinic'?D.full:'CB Physiotherapy in Delhi'),doc:'Leads the '+D.short+' team and reviews every treatment plan here.',
+   wa:'Hi, I would like to book a first visit at '+D.wa_name+'.'},
+  spine:{name:'Back or neck pain',short:'back or neck pain',title:'Back or neck, first visit',api:'spine',
+   intro:'<b>Root cause analysis and expert care</b> for slip disc, sciatica, cervical pain, muscle spasm, stiff neck and lower back pain.',
+   assess:'Whether it is the muscle, a joint, a disc or a nerve: history, posture, movement, nerve and strength tests, guided step by step.',
+   relief:'Hands-on release and Class 4 laser or TECAR to settle the spasm and take the edge off, usually from the first visit.',
+   recover:DEC==='yes'?'Robotic spinal decompression for disc and nerve pain, and precision exercises that rebuild the support around your spine so it stays better.':DEC==='some'?'Robotic spinal decompression* for disc and nerve pain, and precision exercises that rebuild the support around your spine so it stays better.':'Hands-on spinal mobilisation and nerve-gliding for disc and nerve pain, and precision exercises that rebuild the support around your spine so it stays better.',
+   usp:DEC==='no'?['Spinal mobilisation & nerve care','Class 4 laser & TECAR','Precision spine exercise']:DEC==='some'?['Robotic spinal decompression*','Class 4 laser & TECAR','Precision spine exercise']:['Robotic spinal decompression','Class 4 laser & TECAR','Precision spine exercise'],
+   track:'Milestones you can feel: sitting through a meeting, sleeping through the night, bending without bracing. Goals set with you and the plan adjusted at every review.',
+   img:DEC==='no'?'slider/exercise-800.webp':'slider/spine-800.webp',cap:DEC==='no'?'Guided spine and posture work, with hands-on care, for disc and nerve-related back and neck pain.':DEC==='some'?'Robotic spinal decompression*, for disc and nerve-related back and neck pain.':'Robotic spinal decompression, for disc and nerve-related back and neck pain.',
+   feeAdv:DEC==='no'?'Class 4 laser or TECAR for the spine, when your physio recommends it.':DEC==='some'?'Class 4 laser, TECAR or robotic spinal decompression*, when your physio recommends it.':'Robotic spinal decompression, Class 4 laser or TECAR for the spine, when your physio recommends it.',
+   bookSub:'Usually 30 to 40 minutes. Wear something you can bend and twist in.',
+   faq:'You will get an estimate at the end of the first visit. Most back and neck problems settle in six to ten sessions; disc-related pain can take longer.',
+   rvTitle:'What patients say about back and neck care at '+D.rv_at,doc:'Sees back and neck problems every day, including disc and nerve-related pain, and personally plans the '+(DEC==='yes'?'decompression and exercise programme.':'treatment and exercise programme.'),
+   wa:'Hi, I have back or neck pain and would like an appointment at '+D.wa_name+'.'},
+  joint:{name:'Knee, shoulder or joint pain',short:'knee or joint pain',title:'Knee or joint, first visit',api:'joint',
+   intro:'<b>Find the source of the pain, with advanced care</b> for knee pain, frozen shoulder, arthritis, hip pain, ankle sprains and tennis elbow.',
+   assess:'Whether the pain comes from the joint, the tendon or the muscles around it, and how much movement and strength you have lost, measured.',
+   relief:'Class 4 laser or TECAR to calm the joint, with taping or hands-on work so it moves easier from day one.',
+   recover:'Strength around the joint measured with digital testing and rebuilt with guided exercise, so the pain does not come back when you stop.',
+   usp:['Class 4 laser & TECAR','Digital strength testing','Guided strengthening'],
+   track:'Stairs, squatting, reaching overhead: each becomes a milestone. Strength is re-tested so you see the numbers move, and the plan changes as you do.',
+   img:'care/knee-rehab-800.webp',cap:'Strength around the joint, measured on every visit, not guessed.',
+   feeAdv:'Class 4 laser or TECAR for the joint, when your physio recommends it.',
+   bookSub:'Usually 30 to 40 minutes. Shorts for knees, a vest or loose top for shoulders.',
+   faq:'You will get an estimate at the end of the first visit. Most joint problems improve in six to eight sessions; arthritic joints do best with an ongoing routine, which we teach you.',
+   rvTitle:'What patients say about knee and shoulder care at '+D.rv_at,doc:'Treats knees, shoulders and hips daily, from frozen shoulder to arthritic knees, with hands-on care and measured strengthening.',
+   wa:'Hi, I have knee, shoulder or joint pain and would like an appointment at '+D.wa_name+'.'},
+  rehab:{name:'Injury or post-surgery rehab',short:'rehab',title:'Injury or surgery rehab, first visit',api:'rehab',
+   intro:'<b>A structured recovery plan</b> for ACL and ligament tears, fractures, knee and hip replacement, shoulder surgery and sports injuries.',
+   assess:'Range, swelling, strength and how you walk or lift, checked against your surgeon’s protocol and the stage you are at.',
+   relief:'Pain and swelling control first: Class 4 laser or TECAR for healing tissue, and safe early movement so nothing stiffens.',
+   recover:'Progressive strengthening in stages, timed to your surgeon’s follow-ups, until you are back to the activity you miss.',
+   usp:['Protocol-led rehab','Laser & TECAR for healing','Measured strength milestones'],
+   track:'Week-by-week milestones: full bend, walking without support, first jog. Reviewed alongside your surgeon’s visits and adjusted as you heal.',
+   img:'slider/exercise-800.webp',cap:'Guided, progressive strength work, stage by stage, with your physio beside you.',
+   feeAdv:'Class 4 laser or TECAR for healing tissue, when your physio recommends it.',
+   bookSub:'Usually 40 minutes. Bring your discharge summary or surgeon’s protocol.',
+   faq:'It depends on the injury or surgery. Knee replacement rehab usually runs eight to twelve weeks; a ligament repair follows the surgeon’s timeline, which we plan around.',
+   rvTitle:'What patients say about rehab at '+D.rv_at,doc:'Runs post-surgery and sports injury rehab in step with the operating surgeon’s protocol, with milestones checked each week.',
+   wa:'Hi, I need physiotherapy after an injury or surgery and would like an appointment at '+D.wa_name+'.'},
+  ortho:{name:'Other ortho or nerve-related problems',short:'ortho or nerve care',title:'Other ortho or neuro, first visit',api:'other',
+   intro:'<b>Accurate diagnosis, with focused care</b> for pinched nerves, tingling and numbness, heel pain, posture-related pain and balance after a fall.',
+   assess:'Which nerve, joint or muscle is behind it, and what is safe to do now: nerve, posture and balance tests, guided step by step.',
+   relief:'Nerve-gliding and hands-on work to ease the irritation, with Class 4 laser or TECAR for the painful area.',
+   recover:'Strength, posture and balance retraining, measured with digital testing, so the problem does not creep back.',
+   usp:['Nerve & posture care','Class 4 laser & TECAR','Measured balance & strength'],
+   track:'Milestones in your words: typing without tingling, walking further, standing steadier. Checked and adjusted at each visit.',
+   img:'slider/laser-800.webp',cap:'Class 4 laser and TECAR, for irritated nerves and painful tissue.',
+   feeAdv:DEC==='no'?'Class 4 laser or TECAR for nerve-related pain, when your physio recommends it.':'Class 4 laser, TECAR or decompression for nerve-related pain, when your physio recommends it.',
+   bookSub:'Usually 30 to 40 minutes. Bring any nerve conduction or MRI reports you have.',
+   faq:'You will get an estimate at the end of the first visit. Nerve-related pain usually eases over six to ten sessions; posture and balance work continues at home.',
+   rvTitle:'What patients say about nerve and posture care at '+D.rv_at,doc:'Combines orthopaedic physiotherapy with chiropractic assessment for nerve, posture and alignment problems.',
+   wa:'Hi, I have a nerve-related or other orthopaedic problem and would like an appointment at '+D.wa_name+'.'}
+ };
+ const SPINE_M=DEC==='no'?'Spasm settled on day one, then spinal mobilisation, nerve care and spine exercise.':DEC==='some'?'Spasm settled on day one, then robotic spinal decompression* and spine exercise.':'Spasm settled on day one, then robotic spinal decompression and spine exercise.';
+ const POINTS={
+  all:{a:'History, movement and strength tests, guided by AI, not guesswork.',m:'Hands-on care with Class 4 laser or TECAR, relief from the first visit.',t:'Your goal set on day one, broken into milestones, each one checked so you stay on track.'},
+  spine:{a:'Muscle, joint, disc or nerve: pinpointed with nerve and strength tests.',m:SPINE_M,t:'Milestones towards your goal: sit through a meeting, sleep through the night, bend without bracing. Each one checked so you stay on track.'},
+  joint:{a:'Joint, tendon or muscle: range and strength measured, not estimated.',m:'Laser or TECAR to calm the joint, strength rebuilt and re-measured.',t:'Milestones towards your goal: stairs, squatting, reaching overhead. Strength re-tested at each one so you stay on track.'},
+  rehab:{a:'Range, swelling, strength and gait, checked against your surgeon’s protocol.',m:'Swelling and pain controlled, then staged strengthening timed to your follow-ups.',t:'Week-by-week milestones towards your goal: full bend, walking unaided, first jog. Checked against your surgeon’s timeline so you stay on track.'},
+  ortho:{a:'Which nerve, joint or muscle: nerve, posture and balance tests.',m:'Nerve-gliding and hands-on care, laser or TECAR for the painful area.',t:'Milestones towards your goal: typing without tingling, walking further, standing steadier. Each one checked so you stay on track.'}
+ };
+ const ICO={a:'<svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',m:'<svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>',t:'<svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg>'};
+ let current='all',chosen=false;
+ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ function render(c,fromClick){const d=CONCERNS[c];const P=POINTS[c];const panel=$('#panel');
+  panel.innerHTML=`<h3>${d.name}</h3><p class="who">${d.intro}</p>
+   <ul class="pts">
+    <li><i>${ICO.a}</i><div><b>Accurate Assessment<small>15 to 30 min</small></b><span>${P.a}</span><span class="tag">Recovery Plan Report in hand</span></div></li>
+    <li><i>${ICO.m}</i><div><b>Advanced Modalities<small>same day</small></b><span>${P.m}</span><div class="usp">${d.usp.map(u=>`<span>${u}</span>`).join('')}</div>${DEC==='some'&&/\*/.test(P.m+d.usp.join()+d.cap)?`<p class="fn">${DEC_NOTE}</p>`:''}</div></li>
+    <li><i>${ICO.t}</i><div><b>Recovery Tracking</b><span>${P.t}</span><span class="tag">Central team monitors every milestone</span></div></li>
+   </ul>
+   <figure><img src="${A}${d.img}" alt="" loading="lazy" decoding="async" width="800" height="450"><figcaption>${d.cap}</figcaption></figure>`;
+  if(fromClick){panel.removeAttribute('data-swap');void panel.offsetWidth;panel.setAttribute('data-swap','');}
+  $('#book-title').textContent=d.title;$('#book-sub').textContent=d.bookSub;$('#fee-adv').textContent=d.feeAdv;const fn=$('#fee-fn');if(fn)fn.hidden=!(DEC==='some'&&/\*/.test(d.feeAdv));$('#faq-sessions').textContent=d.faq;
+  const rv=(D.reviews[c]&&D.reviews[c].length?D.reviews[c]:D.reviews.all)||[];
+  $('#rv-title').textContent=d.rvTitle;$('#rv-list').innerHTML=rv.map(r=>`<div class="review"><span class="stars" aria-hidden="true">★★★★★</span><p>${esc(r.text)}</p><span class="by">${esc(r.author)}, patient review${r.date?', '+esc(r.date.replace(/^\d+ /,'')):''}</span></div>`).join('')||'<p class="muted small">Reviews are on the clinic’s Google profile.</p>';
+  if($('#doc-note'))$('#doc-note').textContent=d.doc;
+  const wa=WA+encodeURIComponent(d.wa);document.querySelectorAll('[data-wa]').forEach(a=>a.href=wa);
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===c)));current=c;
+  if(fromClick){requestAnimationFrame(()=>{const y=$('#care-heading').getBoundingClientRect().bottom+scrollY-58+2;scrollTo({top:Math.max(0,y),behavior:'smooth'});});}}
+ document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{chosen=true;render(b.dataset.c,true);push({event:'concern_selected',concern:b.dataset.concern,placement:'care_tabs'});ga('concern_selected',{concern:b.dataset.concern});}));
+ // Pre-select the care area when the ad keyword names a condition (rules from routing.json, embedded at build).
+ const kwText=(Q.get('utm_term')||Q.get('kw')||'');const kwWords=' '+kwText.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()+' ';
+ const hasPh=p=>kwWords.indexOf(' '+p.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()+' ')>=0;
+ const matched=kwText&&!/^\{.*\}$/.test(kwText)?Object.keys(D.cond.rules).filter(c=>D.cond.rules[c].some(hasPh)):[];
+ const pre=D.cond.priority.find(c=>matched.includes(c))||'';const preArea={spine:'spine',joint:'joint',rehab:'rehab',other:'ortho'}[pre]||'';
+ window.cbRoute.conditions=matched;window.cbRoute.preselect=preArea;
+ if(preArea){chosen=true;render(preArea,false);}else render('all',false);
+ // booking
+ const dlg=$('#book-dialog'),form=$('#form'),errBox=$('#form-error'),submitBtn=$('#submit-btn');
+ const pickBtns=[...document.querySelectorAll('.pick:not(.clinics) button')];const clinicBtns=[...document.querySelectorAll('.pick.clinics button')];clinicBtns.forEach(b=>b.addEventListener('click',()=>clinicBtns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)))));
+ const setPick=v=>{pickBtns.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.pick===v)));$('#concern').value=v||'';$('#dlg-title').textContent=v&&CONCERNS[v]?CONCERNS[v].title:'Book your first visit';};
+ pickBtns.forEach(b=>b.addEventListener('click',()=>setPick(b.dataset.pick)));
+ document.querySelectorAll('.when button').forEach(b=>b.addEventListener('click',()=>document.querySelectorAll('.when button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))));
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(!b)return;e.preventDefault();setPick(chosen?current:'');errBox.style.display='none';if(b.dataset.clinic&&clinicBtns.length)clinicBtns.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.clinic===b.dataset.clinic)));if(!dlg.open)dlg.showModal();setTimeout(()=>$('#name').focus(),50);});
+ $('#dlg-close').addEventListener('click',()=>dlg.close());dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+ const showErr=m=>{errBox.innerHTML=m;errBox.style.display='block';};
+ const failMsg=(res,data)=>{if(!res)return `We could not reach our booking service. Please check your connection and try again, or call us on <a href="tel:${D.tel}">${D.phone_display}</a>.`;if(res.status===422)return (data&&data.message)?esc(data.message):'Please check the name and mobile number and try again.';if(res.status===429)return 'Too many attempts just now. Please wait a minute, or call us.';return `We could not save your request right now. Please call us on <a href="tel:${D.tel}">${D.phone_display}</a> or try again shortly.`;};
+ let sending=false;
+ form.addEventListener('submit',async e=>{e.preventDefault();if(sending)return;const name=form.name.value.trim();const raw=form.phone.value.trim();const phone=raw.replace(/[\s()-]/g,'').replace(/^(\+91|0091)/,'').replace(/^91(?=\d{10}$)/,'');
+  if(!name){form.name.focus();showErr('Please tell us your name.');return;}if(!/^[6-9]\d{9}$/.test(phone)){form.phone.focus();showErr('Please enter a valid 10-digit Indian mobile number.');return;}
+  const pick=$('#concern').value;if(!pick){showErr('Please pick what the visit is for, or choose "Not sure yet".');$('.pick button').focus();return;}
+  let clinicId=D.id;if(D.mode==='central'){const cb=document.querySelector('.pick.clinics [aria-pressed="true"]');if(!cb){showErr('Please pick a clinic, or choose "Nearest to me".');clinicBtns[0].focus();return;}clinicId=cb.dataset.clinic;}
+  const when=document.querySelector('.when [aria-pressed="true"]').dataset.when;const whenText={today:'today',tomorrow:'tomorrow',week:'this week'}[when];
+  const forWhat=CONCERNS[pick]?CONCERNS[pick].short:'a first assessment';
+  const params=new URLSearchParams(location.search);
+  const payload={name,phone,clinic:clinicId,website:$('#website').value,source:(D.mode==='clinic'&&R?'google-ads-delhi-'+R+'-'+D.id:form.dataset.source),landing_url:location.href.slice(0,2000),preferred_time:when};
+  if(CONCERNS[pick]&&CONCERNS[pick].api)payload.concern=CONCERNS[pick].api;
+  ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid'].forEach(k=>{const v=params.get(k);if(v)payload[k]=v.slice(0,200);});
+  sending=true;submitBtn.disabled=true;submitBtn.textContent='Sending…';errBox.style.display='none';
+  const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),20000);let res=null,data=null;
+  try{res=await fetch(form.dataset.endpoint,{method:'POST',mode:'cors',credentials:'omit',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload),signal:ctrl.signal});try{data=await res.json();}catch(_){data=null;}}catch(_){res=null;}
+  clearTimeout(timer);sending=false;submitBtn.disabled=false;submitBtn.textContent='Request a call back';
+  if(res&&res.ok&&data&&data.success===true){
+   const waMsg=WA+encodeURIComponent(`Hi, I just requested a call back on your website. Name: ${name}. For: ${forWhat}. Preferred time: ${whenText}. ${D.mode==='central'?(clinicId==='help'?'Nearest CB clinic in Delhi':'CB Physiotherapy, '+(D.clinic_names[clinicId]||clinicId)):D.full}.`);
+   const done=$('#done');done.innerHTML=`<div class="inner"><b>Thanks, ${esc(name.split(' ')[0])}.</b> We have your request${D.mode==='central'?'':' for '+D.short} and will call ${phone.replace(/(\d{5})(\d{5})$/,'$1 $2')} within 15 minutes during opening hours to fix a time ${whenText} for ${forWhat}.</div><p class="faster">Want a faster reply? Send the same request on WhatsApp and the team picks it up straight away.</p><a class="btn wa" href="${waMsg}" target="_blank" rel="noopener" data-intent="after_booking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.6-4A8 8 0 1 1 20 11.5Z"/></svg>Send on WhatsApp</a><button class="btn quiet" type="button" id="dlg-done">Done</button>`;
+   done.style.display='block';form.hidden=true;$('#dlg-done').addEventListener('click',()=>dlg.close());
+   push({event:'booking_request_sent',clinic_id:clinicId,preferred:when});ga('generate_lead',{clinic:clinicId,concern:payload.concern||'unsure',preferred:when,value:499,currency:'INR'});try{if(typeof gtag==='function')gtag('event','conversion',{send_to:'AW-339021647/nu_0CI6insEdEM-e1KEB',value:499,currency:'INR',transaction_id:'bk-'+Date.now().toString(36)});}catch(_){}return;}
+  showErr(failMsg(res,data));push({event:'booking_request_failed',reason:res?String(res.status):'network'});ga('booking_failed',{reason:res?String(res.status):'network'});});
+ // central page: clinic map, legend and carousel
+ if(D.mode==='central'&&D.clinics){
+  const C=D.clinics;let map=null,markers={},loading=null;
+  const loadLeaflet=()=>{if(window.L)return Promise.resolve();if(loading)return loading;loading=new Promise((res,rej)=>{const base='/physiotherapy-near-me-delhi/vendor/leaflet/';let n=2;const done=()=>{if(--n===0)res();};const css=document.createElement('link');css.rel='stylesheet';css.href=base+'leaflet.css';css.onload=done;css.onerror=done;document.head.appendChild(css);const js=document.createElement('script');js.src=base+'leaflet.js';js.async=true;js.onload=done;js.onerror=()=>rej(new Error('leaflet'));document.head.appendChild(js);});return loading;};
+  const select=id=>{document.querySelectorAll('.cc').forEach(c=>c.classList.toggle('sel',c.dataset.id===id));document.querySelectorAll('.legend button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===id)));const card=document.querySelector('.cc[data-id="'+id+'"]');if(card){const car=card.parentElement;car.scrollTo({left:card.offsetLeft-car.offsetLeft,behavior:'smooth'});}};
+  const initMap=()=>loadLeaflet().then(()=>{if(map||!window.L)return;const el=$('#clinic-map');el.innerHTML='';map=L.map(el,{scrollWheelZoom:false,dragging:!L.Browser.mobile});L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,referrerPolicy:'strict-origin-when-cross-origin',attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+   C.forEach((c,i)=>{const m=L.marker(c.latlng,{title:c.short,alt:c.short,icon:L.divIcon({className:'clinic-pin',html:'<span data-n="'+(i+1)+'"></span>',iconSize:[32,40],iconAnchor:[16,40],popupAnchor:[0,-38]})}).addTo(map);m.bindPopup('<b>'+esc(c.full)+'</b><br>'+esc(c.where)+'<br><a href="'+c.maps+'" target="_blank" rel="noopener">Directions</a>');m.on('click',()=>{select(c.id);push({event:'map_pin_click',clinic:c.id});});markers[c.id]=m;});
+   map.fitBounds(C.map(c=>c.latlng),{padding:[30,30]});}).catch(()=>{});
+  const mapEl=$('#clinic-map');if('IntersectionObserver' in window){const io=new IntersectionObserver(en=>{if(en.some(x=>x.isIntersecting)){initMap();io.disconnect();}},{rootMargin:'400px'});io.observe(mapEl);}else initMap();
+  document.querySelectorAll('.legend button').forEach(b=>b.addEventListener('click',()=>{select(b.dataset.id);initMap().then(()=>{if(markers[b.dataset.id])markers[b.dataset.id].openPopup();});}));
+  document.querySelectorAll('.cc').forEach(c=>c.addEventListener('click',e=>{if(e.target.closest('a,button'))return;select(c.dataset.id);}));
+ }
+ // bars and open state
+ const bar=$('#bar'),cover=$('.cover'),segWrap=$('#seg-wrap'),heroCta=$('#hero-cta');
+ const upd=()=>{bar.classList.toggle('show',scrollY>40);segWrap.classList.toggle('stuck',segWrap.getBoundingClientRect().top<=59&&scrollY>0);};
+ upd();addEventListener('scroll',upd,{passive:true});
+ try{const h=+new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',hour12:false}).format(new Date());if(h<D.open_hour||h>=D.close_hour){const el=$('#open-state');el.classList.add('closed');el.innerHTML='<i aria-hidden="true"></i>Opens '+D.open_label;
+  document.body.classList.add('after-hours');const cta=$('#hero-cta');if(cta){cta.innerHTML='<button class="btn book-night" type="button" data-book data-place="hero_closed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v3M16 2v3M3 9h18M5 5h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>Reserve your Slot</button><p class="night-note">Clinic opens at '+D.open_label+'. Reserve now and the team calls you first thing to confirm.</p>';}
+  const ds=$('#dlg-sub');if(ds)ds.textContent='We are closed right now. We call you back soon after '+D.open_label+' to confirm a time.';}}catch(_){}
+})();
+</script>
+
+</body>
+</html>
