@@ -277,11 +277,11 @@ def build_central(d):
                 rows.append(r)
         rows.sort(key=lambda r: -len(r['text']))
         reviews[area] = rows[:3]
-    heads = ''.join(f'<a class="card" href="/physiotherapy-near-me-{c["slug"]}/"><img src="{e(c["head"]["img"])}" alt="{e(c["head"]["name"])}" width="320" height="320" loading="lazy" decoding="async"><b>{e(c["head"]["name"])}</b><span>{e(c["head"]["role"])}, {e(c["short"])}</span><small>{e(", ".join(c["head"]["creds"][:2]))}</small></a>' for c in cs)
-    team_section = (f'<h2>Clinic heads across Delhi</h2><p class="muted" style="margin-top:6px">Each clinic is led by a senior physiotherapist who oversees every treatment plan there, whichever physiotherapist you see. Tap a clinic to see its full team.</p>'
+    heads = ''.join(f'<a class="card" href="/physiotherapy-near-me-{c["slug"]}/" data-book data-clinic="{c["id"]}" data-place="team_card"><img src="{e(c["head"]["img"])}" alt="{e(c["head"]["name"])}" width="320" height="320" loading="lazy" decoding="async"><b>{e(c["head"]["name"])}</b><span>{e(c["head"]["role"])}, {e(c["short"])}</span><small>{e(", ".join(c["head"]["creds"][:2]))}</small></a>' for c in cs)
+    team_section = (f'<h2>Clinic heads across Delhi</h2><p class="muted" style="margin-top:6px">Each clinic is led by a senior physiotherapist who oversees every treatment plan there, whichever physiotherapist you see. Tap a clinic to book there.</p>'
                     f'<div class="slider" aria-label="Clinic heads">{heads}</div><p class="doc-note sr" id="doc-note"></p>')
     cards = ''.join(
-        f'<div class="cl"><h3>{e(c["short"])}</h3><span class="pg"><a href="/physiotherapy-near-me-{c["slug"]}/">Clinic page</a></span>'
+        f'<div class="cl"><h3>{e(c["short"])}</h3><span class="pg"><a href="/physiotherapy-near-me-{c["slug"]}/" data-book data-clinic="{c["id"]}" data-place="clinic_list">Book here</a></span>'
         f'<p class="w">{e(c["where"])}. {e(c["nearby"])}. Also serving {e(", ".join(c["near"][:3]))}.</p>'
         f'<div class="acts"><a class="call" href="tel:{c["tel"]}" data-call="{c["id"]}">{PHONE}Call {c["phone_display"]}</a><a href="{maps_url(c)}" target="_blank" rel="noopener" data-map="{c["id"]}">{PIN}Directions</a><a href="{google_url(c)}" target="_blank" rel="noopener" data-reviews>★ {c["rating"]} · {fmt_count(c["count"])}</a></div></div>'
         for c in cs)
@@ -289,14 +289,14 @@ def build_central(d):
     ccards = ''.join(
         f'<article class="cc" data-id="{c["id"]}" id="clinic-{c["id"]}"><img src="{e(c["hero"]["src"] if c["hero"].get("srcset") else "/physiotherapy-near-me-delhi/assets/clinics/" + c["id"] + ".webp")}" alt="Inside {e(c["full"])}" width="600" height="375" loading="lazy" decoding="async">'
         f'<div class="body"><h3>{i+1}. {e(c["short"])}<small>★ {c["rating"]} · {fmt_count(c["count"])}</small></h3>'
-        f'<a class="w addr-link" href="{maps_url(c)}" target="_blank" rel="noopener" data-map="{c["id"]}">{PIN}<span>{e(c["where"])}. {e(c["nearby"])}.</span></a><p class="w">Open {hours_label(d)}, every day. <a href="/physiotherapy-near-me-{c["slug"]}/">Clinic page</a></p>'
+        f'<a class="w addr-link" href="{maps_url(c)}" target="_blank" rel="noopener" data-map="{c["id"]}">{PIN}<span>{e(c["where"])}. {e(c["nearby"])}.</span></a><p class="w">Open {hours_label(d)}, every day. <a href="/physiotherapy-near-me-{c["slug"]}/" data-book data-clinic="{c["id"]}" data-place="clinic_card">Book at this clinic</a></p>'
         f'<div class="acts one"><a class="call" href="tel:{c["tel"]}" data-call="{c["id"]}">{PHONE}Call to Book Now</a></div></div></article>'
         for i, c in enumerate(cs))
     here_section = (f'<h2>Five clinics across Delhi</h2><p>All open {hours_label(d)}, every day, with the same fees, the same assessment and the same central monitoring. Not sure which is closest? Call <a href="tel:{CENTRAL_TEL}">{CENTRAL_DISPLAY}</a> and we will tell you.</p>'
                     f'<div class="cmap" id="clinic-map"><div class="ph">Map loads as you scroll</div></div><div class="legend" aria-label="Clinics on the map">{legend}</div>'
                     f'<div class="ccar" aria-label="Our clinics">{ccards}</div>')
     # Clinic buttons live inside the H1 as visible links, so the heading reads "...Near You in Saket, Greater Kailash, ..." to search engines
-    pills = '<span class="clinic-pills">' + ', '.join(f'<a href="/physiotherapy-near-me-{c["slug"]}/">{PIN}{e(c["short"])}</a>' for c in cs) + '</span>'
+    pills = '<span class="clinic-pills">' + ', '.join(f'<a href="/physiotherapy-near-me-{c["slug"]}/" data-book data-clinic="{c["id"]}" data-place="h1_pill">{PIN}{e(c["short"])}</a>' for c in cs) + '</span>'
     clinic_field = ('<div class="field"><label>Which clinic?</label><div class="pick clinics" role="group" aria-label="Clinic">' +
                     ''.join(f'<button type="button" data-clinic="{c["id"]}" aria-pressed="false">{e(c["short"])}</button>' for c in cs) +
                     '<button type="button" data-clinic="help" aria-pressed="false">Nearest to me</button></div></div>\n  ')
@@ -323,7 +323,7 @@ def build_central(d):
         'RATING': str(rating), 'COUNT_FMT': fmt_count(total), 'RATING_SUFFIX': '', 'COVER_BADGE': '<span class="cl5">' + PIN + '5 Delhi Clinics</span>', 'GOOGLE_URL': '#clinics',
         'TEAM_SECTION': team_section, 'REVIEWS_SUB': 'From patient reviews published for each clinic. Ratings and all reviews are on each clinic\'s Google profile below.',
         'HERE_SECTION': here_section, 'OTHERS_BLOCK': '', 'CLINIC_FIELD': clinic_field, 'SOURCE': 'google-ads-delhi-landing',
-        'FOOTER_LINE': f'<b>CB Physiotherapy, Delhi</b>. Five clinics: ' + ', '.join(f'<a href="/physiotherapy-near-me-{c["slug"]}/">{e(c["short"])}</a>' for c in cs) + f'. Open {hours_label(d)}, every day. Central line <a href="tel:{CENTRAL_TEL}">{CENTRAL_DISPLAY}</a>. <a href="https://cbphysiotherapy.in/" rel="noopener">cbphysiotherapy.in</a>.',
+        'FOOTER_LINE': f'<b>CB Physiotherapy, Delhi</b>. Five clinics: ' + ', '.join(f'<a href="/physiotherapy-near-me-{c["slug"]}/" data-book data-clinic="{c["id"]}" data-place="footer">{e(c["short"])}</a>' for c in cs) + f'. Open {hours_label(d)}, every day. Central line <a href="tel:{CENTRAL_TEL}">{CENTRAL_DISPLAY}</a>. <a href="https://cbphysiotherapy.in/" rel="noopener">cbphysiotherapy.in</a>.',
         'JSONLD': json.dumps(ld, ensure_ascii=False, separators=(',', ':')),
     })
     fill(repl, os.path.join(ROOT, 'physiotherapy-near-me-delhi', 'index.html'), 'central')
