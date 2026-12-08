@@ -190,7 +190,7 @@ tr.pg-sub.note td{color:var(--muted,#6b7280);font-style:italic}
     <div class="card span-6"><h2>By keyword</h2><p class="sub">Search keyword and match type from Google Ads (needs the tracking template)</p><div class="table-wrap" id="t-keywords"></div></div>
     <div class="card span-6"><h2>Google location IDs</h2><p class="sub">Where Google placed the searcher, by its location ID. Use this to map IDs to clinics.</p><div class="table-wrap" id="t-locs"></div></div>
     <div class="card span-6"><h2>Concerns chosen</h2><p class="sub">Taps on the concern buttons and care cards</p><ul class="hbars" id="c-concerns"></ul></div>
-    <div class="card span-6"><h2>Leads by hour</h2><p class="sub">Bookings, calls and WhatsApp by hour of day, Indian time</p><div class="chart" id="c-hours"></div></div>
+    <div class="card span-6"><h2>Leads by hour</h2><p class="sub">People who booked, called or sent a WhatsApp, by the hour of their first contact, Indian time</p><div class="chart" id="c-hours"></div></div>
     <div class="card span-3"><h2>Where people call from</h2><p class="sub">Placement of the call button tapped</p><ul class="hbars" id="c-callplace"></ul></div>
     <div class="card span-3"><h2>WhatsApp topics</h2><p class="sub">Topic chosen before sending</p><ul class="hbars" id="c-waintent"></ul></div>
     <div class="card span-6"><h2>Engagement</h2><p class="sub">How far people read and how long they stay</p><div id="c-engage"></div></div>
@@ -318,6 +318,8 @@ const PLACE={floating:'Floating bar / buttons',header:'Header',landing_card:'Lan
 const INTENT={appointment:'Book an appointment',pricing:'Pricing & packages',service:'Treatment for my concern',other:'Another question',after_booking:'After booking',none:'No topic'};
 const FAIL={network:'No connection',422:'Invalid details',429:'Too many attempts',502:'Server could not save',403:'Blocked origin'};
 const LEAD_EVENTS=['booking_request_sent','call_click','whatsapp_send'];
+// One lead per visit: the first booking, call or WhatsApp in each session, so a person who taps several options counts once (matches the Leads total).
+function firstLeads(ev){const m=new Map();ev.forEach(e=>{if(!LEAD_EVENTS.includes(e.event))return;const k=e.session||e.visitor;const f=m.get(k);if(!f||e.ts<f.ts)m.set(k,e);});return [...m.values()];}
 const COLORS=['var(--s1)','var(--s2)','var(--s3)','var(--s4)','var(--s5)','var(--s6)'];
 const $=s=>document.querySelector(s);
 const fmt=n=>Number(n||0).toLocaleString('en-IN');
@@ -421,7 +423,7 @@ function metrics(ev){
   ttfaMedian:median(ttfa),ttfa,
   sections:by(ev.filter(e=>e.event==='section_seen'),e=>e.props.section),exits:by(leaves,e=>e.props.last_section||'hero'),
   byDay:by(views,e=>dayKey(e.ts)),leadsByDay:{bookings:by(ev.filter(e=>e.event==='booking_request_sent'),e=>dayKey(e.ts)),calls:by(ev.filter(e=>e.event==='call_click'),e=>dayKey(e.ts)),wa:by(ev.filter(e=>e.event==='whatsapp_send'),e=>dayKey(e.ts))},
-  leadsByDayTotal:by(ev.filter(e=>LEAD_EVENTS.includes(e.event)),e=>dayKey(e.ts)),byHour:by(ev.filter(e=>LEAD_EVENTS.includes(e.event)),e=>hourKey(e.ts)),
+  leadsByDayTotal:by(firstLeads(ev),e=>dayKey(e.ts)),byHour:by(firstLeads(ev),e=>hourKey(e.ts)),
   concerns:by(ev.filter(e=>e.event==='concern_selected'),e=>e.props.concern||'?'),concernByPlace:by(ev.filter(e=>e.event==='concern_selected'),e=>(e.props.concern||'?')+'|'+(e.props.placement||'?')),
   bookPlace:by(ev.filter(e=>e.event==='booking_opened'),e=>e.props.placement||'?'),callPlace:by(ev.filter(e=>e.event==='call_click'),e=>e.props.placement||'?'),waPlace:by(ev.filter(e=>e.event==='whatsapp_open'),e=>e.props.placement||'?'),
   waIntent:by(ev.filter(e=>e.event==='whatsapp_send'),e=>e.props.intent||'?'),failures:by(ev.filter(e=>e.event==='booking_request_failed'),e=>e.props.reason||'?'),faqQ:by(ev.filter(e=>e.event==='faq_opened'),e=>e.props.question||'?'),
