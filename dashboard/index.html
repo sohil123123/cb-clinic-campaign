@@ -367,7 +367,11 @@ const LAYOUT={hero1:'Landing screen v1 (concern buttons first)',hero2:'Landing s
 const adOf=e=>sessionAd.get(e.session)||{};
 // Clinic pages moved to /physiotherapy-near-me-<area>-delhi/ on 4 Dec 2026; count old and new addresses as one page.
 function normPage(p){return String(p).replace(/^(\/physiotherapy-near-me-(?!delhi\/)[a-z-]+?)-delhi(\/|$)/,'$1/');}
-function normalise(rows){return rows.map(r=>{let props=r.props||{};if(typeof props==='string'){try{props=JSON.parse(props);}catch(_){props={};}}return {ts:new Date(r.ts||r.created_at),event:r.event,page:normPage(r.page||''),area:r.area||'',device:r.device||'',gclid:+(r.gclid||0),visitor:r.visitor||r.visitor_id||'',session:r.session||r.session_id||'',utm_source:r.utm_source||'',utm_medium:r.utm_medium||'',utm_campaign:r.utm_campaign||'',referrer:r.referrer||'',props};}).filter(e=>!isNaN(e.ts));}
+// Google Ads campaign ID (from the {campaignid} ValueTrack tag on the ad URL) to campaign name.
+// Copied campaigns keep the UTM tag of the campaign they were copied from, so the ID decides the name.
+const CAMPAIGN_BY_ID={'23292488065':'Del Intrst Exact City All','20780580893':'Del Pre Ex Phr Clinics All','16828970531':'Del Intrst Exact Locs ALL','24590306520':'Del Intrst VK All','24590306610':'Del Intrst Dwarka All','24595256876':'Del Intrst SFD All','24600267094':'Del Intrst Saket All','24601398217':'Del Intrst GK II All','20369427335':'CB GK2 broad Nearby Search','20958538070':'CB Saket broad Nearby Search','21107021441':'CB VK broad Nearby Search','23551921824':'CB Dwarka broad Nearby Search','19700199763':'CB SFD broad Nearby Search'};
+function campaignName(r,props){const cid=String(((props||{}).ad||{}).cid||'');if(cid&&CAMPAIGN_BY_ID[cid])return CAMPAIGN_BY_ID[cid];if(cid)return (r.utm_campaign?r.utm_campaign+' ':'')+'(campaign '+cid+')';return r.utm_campaign||'';}
+function normalise(rows){return rows.map(r=>{let props=r.props||{};if(typeof props==='string'){try{props=JSON.parse(props);}catch(_){props={};}}return {ts:new Date(r.ts||r.created_at),event:r.event,page:normPage(r.page||''),area:r.area||'',device:r.device||'',gclid:+(r.gclid||0),visitor:r.visitor||r.visitor_id||'',session:r.session||r.session_id||'',utm_source:r.utm_source||'',utm_medium:r.utm_medium||'',utm_campaign:campaignName(r,props),referrer:r.referrer||'',props};}).filter(e=>!isNaN(e.ts));}
 
 // ---------- filters ----------
 document.querySelectorAll('#range button').forEach(b=>b.addEventListener('click',()=>{setRange(+b.dataset.days,+b.dataset.offset||0);load();}));
