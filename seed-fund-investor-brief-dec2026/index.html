@@ -74,6 +74,8 @@ tr.t td{font-weight:700;background:var(--soft);color:var(--head)}
 .card .shot{margin:0;position:relative;aspect-ratio:16/9;background:var(--soft)}
 .card .shot img{width:100%;height:100%;object-fit:cover;border-radius:0}
 .card .shot figcaption{position:absolute;left:12px;bottom:10px;margin:0;font-size:12px;font-weight:600;color:#fff;background:rgba(11,22,64,.72);padding:4px 10px;border-radius:999px}
+.card .shot.plain{aspect-ratio:auto;background:none}.card .shot.plain img{height:auto}.card .shot.plain figcaption{position:static;background:none;color:var(--muted);font-weight:500;font-size:13px;padding:8px 20px 0;border-radius:0}
+.card .cbody ul.pts{margin-top:14px;font-size:15px}.card .cbody ul.pts li{margin-bottom:8px}
 .card .cbody{padding:18px 20px 20px}
 .card h3{font-size:19px;margin:2px 0 6px}
 .card p{margin:0 0 8px;font-size:16px}.card .imp{color:var(--muted);font-size:15px;margin:0}
@@ -143,7 +145,6 @@ body.locked main,body.locked nav,body.locked header,body.locked footer{display:n
     </div>
     <div class="kpis">
       <div class="kpi"><div class="v">₹1 crore</div><div class="l">Seed ask (equity + debt)</div></div>
-      <div class="kpi"><div class="v">₹10 crore</div><div class="l">Pre-money valuation</div></div>
       <div class="kpi"><div class="v">₹4.1 crore</div><div class="l">FY 2026-27 revenue, projected (+24%)</div></div>
       <div class="kpi"><div class="v">₹8–10 crore</div><div class="l">Annual run-rate target, Dec 2027</div></div>
     </div>
@@ -230,12 +231,18 @@ body.locked main,body.locked nav,body.locked header,body.locked footer{display:n
 <section id="technology"><div class="wrap">
   <div class="kick">Technology today</div>
   <h2>Powerful, but behind the scenes</h2>
-  <p>Fizo, our AI assessment and monitoring system, is live in every clinic and drives accuracy and quality control, but patients barely see it. Our most visible technology is still to come, and every module feeds the same clinical reasoning engine.</p>
+  <p>Fizo, our AI assessment and monitoring system, is live in every clinic and drives accuracy and quality control, but patients barely see it. Our most visible technology is still to come, and every module feeds the same clinical reasoning engine. Fizo AI, the biofeedback screen, Fizo Force and Fizo-Move are all proprietary, built in-house. The three that patients will see roll out over the next 3–4 months.</p>
   <div class="cards">
     <article class="card"><figure class="shot"><img src="img/fizo-ai-1400.webp" srcset="img/fizo-ai-800.webp 800w, img/fizo-ai-1400.webp 1400w" sizes="(max-width:760px) 100vw, 720px" alt="Physiotherapist taking a patient history on Fizo AI" loading="lazy" decoding="async" width="960" height="540"><figcaption>Fizo AI patient history, in use today</figcaption></figure><div class="cbody"><span class="pill live">Live · all 5 clinics</span><h3>1. Fizo AI assessment and monitoring</h3><p>Structures every assessment and treatment plan; tracks goals and milestones.</p><p class="imp">Accuracy and quality control across clinics, though mostly invisible to patients.</p></div></article>
     <article class="card"><figure class="shot"><img src="img/fizo-screen.webp" alt="Fizo patient screen during assessment" loading="lazy" decoding="async" width="960" height="540"><figcaption>Patient screen during assessment (illustrative)</figcaption></figure><div class="cbody"><span class="pill ready">Ready to deploy</span><h3>2. Biofeedback screen</h3><p>A TV in the treatment room shows patients their assessment results as they happen.</p><p class="imp">Patients see the technology and their progress, building trust and treatment completion.</p></div></article>
     <article class="card"><figure class="shot"><img src="img/fizo-force.webp" alt="Fizo Force isometric strength test" loading="lazy" decoding="async" width="960" height="540"><figcaption>Isometric strength test (illustrative)</figcaption></figure><div class="cbody"><span class="pill ready">Ready to deploy</span><h3>3. Fizo Force: strength testing</h3><p>A dynamometer records muscle strength in kilograms, at 80 readings a second, integrated with Fizo's reasoning.</p><p class="imp">Finds strength gaps, imbalances and compensations a manual exam misses, so treatment targets the real cause.</p></div></article>
-    <article class="card"><figure class="shot"><img src="img/fizo-move.webp" alt="Fizo Move knee assessment" loading="lazy" decoding="async" width="960" height="540"><figcaption>Knee movement assessment (illustrative)</figcaption></figure><div class="cbody"><span class="pill test">Clinical testing</span><h3>4. Fizo Move: movement analysis</h3><p>Single or multi-camera analysis of posture, joint range and movement quality, with no wearables.</p><p class="imp">Standard, objective assessments and reassessments in every clinic.</p></div></article>
+    <article class="card" id="fizomove"><figure class="shot plain"><img src="img/fizo-move-screen.webp" alt="Fizo-Move screen running a Y-balance test with four camera views and a 3D muscle model" loading="lazy" decoding="async" width="1668" height="962"><figcaption>Fizo-Move running a Y-balance test: actual screen from our system, with the room background tidied</figcaption></figure><div class="cbody"><span class="pill test">Built · clinical refinement stage</span><h3>4. Fizo-Move: 3D gait and movement lab</h3><p>Four cameras capture gait, balance, posture and range of motion in 3D, with no markers or wearables.</p><p class="imp">Objective, lab-grade assessment and reassessment in every clinic.</p>
+      <ul class="pts">
+        <li><b>Four-camera 3D capture.</b> Markerless tracking with live 3D joint angles, no wearables.</li>
+        <li><b>Full test battery from one recording.</b> Gait, balance, posture and range of motion, detected automatically.</li>
+        <li><b>3D bones and muscles.</b> Shows which muscles are shortened or stretched in each movement.</li>
+        <li><b>AI inference and report.</b> Findings in plain language, feeding Fizo's clinical reasoning, with a patient report.</li>
+      </ul></div></article>
   </div>
 </div></section>
 
@@ -258,8 +265,8 @@ body.locked main,body.locked nav,body.locked header,body.locked footer{display:n
 
 <section id="raise"><div class="wrap">
   <div class="kick">The raise</div>
-  <h2>₹1 crore at ₹10 crore pre-money</h2>
-  <p>We are raising ₹1 crore in equity and debt at a ₹10 crore pre-money valuation, about 2.4 times this year's projected revenue.</p>
+  <h2>₹1 crore in equity and debt</h2>
+  <p>We are raising ₹1 crore in equity and debt. This is how it will be used:</p>
   <div class="scroll"><table>
     <tr><th>Use of funds</th><th class="n">₹ lakh</th></tr>
     <tr><td>Upgrade four clinics to the full specification</td><td class="n">40</td></tr>
@@ -271,9 +278,9 @@ body.locked main,body.locked nav,body.locked header,body.locked footer{display:n
   <p><b>Payback.</b> The upgrades add about ₹6.8 lakh of contribution a month across four clinics, paying back the ₹40 lakh in about six months at target run-rate.</p>
   <div class="kick" style="margin-top:28px">Why now</div>
   <h2>Entry before the institutional round</h2>
-  <div class="callout">In 3–4 months the clinics will be upgraded and every technology module live. At that point we plan to start an <b>institutional fundraise</b>. Seed investors come in at today's valuation, before the business is valued on those results.</div>
+  <div class="callout">In 3–4 months the clinics will be upgraded and every technology module live. At that point we plan to start an <b>institutional fundraise</b>. Seed investors come in now, ahead of that round.</div>
   <div class="tl">
-    <div><small>Months 1–4</small>All four clinic upgrades complete; biofeedback, force measurement and camera analysis live in every clinic and integrated with Fizo AI.</div>
+    <div><small>Months 1–4</small>All four clinic upgrades complete; biofeedback, force measurement and Fizo-Move live in every clinic and integrated with Fizo AI.</div>
     <div><small>Month 4 onwards</small>Planned start of institutional fundraise, once clinics are upgraded and technology is fully deployed.</div>
     <div><small>Month 12</small>₹8–10 crore annual revenue run-rate; 8–10 clinics live.</div>
   </div>
@@ -286,7 +293,7 @@ body.locked main,body.locked nav,body.locked header,body.locked footer{display:n
     <li><b>Specialist focus</b> on ortho, spine and sports injury rehab, the largest and fastest-growing physiotherapy needs.</li>
     <li><b>Treatment plus maintenance.</b> Measured strength and conditioning keeps patients coming back, giving repeat revenue that one-off treatment clinics lack.</li>
     <li><b>Efficient patient demand.</b> Our own digital marketing wins a paying patient for ₹1,500, who brings in about ₹10,200.</li>
-    <li><b>Integrated technology.</b> Assessment, strength and movement tools all feed one clinical reasoning engine, built in-house and live in 5 clinics.</li>
+    <li><b>Proprietary, integrated technology.</b> Fizo AI, the biofeedback screen, Fizo Force and Fizo-Move are built in-house, and every tool feeds one clinical reasoning engine.</li>
     <li><b>Trusted by patients.</b> 4.9 Google rating from close to 3,000 reviews.</li>
     <li><b>A repeatable clinic model</b> with known costs and a capital-light expansion route.</li>
   </ul>
