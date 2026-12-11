@@ -4,7 +4,8 @@
 Run at deploy (see .github/workflows/deploy.yml) or locally:
     python3 scripts/build-clinics.py
 Writes physiotherapy-near-me-<slug>/index.html for each clinic (generated, git-ignored) and
-physiotherapy-near-me-delhi/index.html (the central page, committed for visibility).
+physiotherapy-near-me-delhi/index.html (the central page, committed for visibility), then the same set again
+for the spine-care pages: spine-care-back-neck-pain-near-me-<slug>/ and spine-care-back-neck-pain-near-me-delhi/.
 
 The central page carries the routing rules from routing.json and geo-clinics.json inline: when an
 ad click names a clinic area (keyword alias), or the keyword is neutral or Delhi-wide and Google places the visitor near a clinic (loc),
@@ -55,8 +56,57 @@ def google_url(c):
     return f'https://www.google.com/maps?cid={c["cid"]}'
 
 
+# Page families: the general physiotherapy pages and the spine-care (back and neck pain) pages share one template and
+# one set of clinics; only the address prefix, the headlines and the default care area differ. V is the family being built.
+VARIANTS = {
+    'general': {'prefix': 'physiotherapy-near-me-', 'focus': ''},
+    'spine': {'prefix': 'spine-care-back-neck-pain-near-me-', 'focus': 'spine',
+              # The ad points at this mixed-case address; the same page is written there too, so the click needs no redirect.
+              'alias': 'spine-care-Back-neck-Pain-near-me-delhi'},
+}
+V = VARIANTS['general']
+
+
+def spine_description(place, decomp):
+    therapy = 'traction, robotic spinal decompression' if decomp == 'all' else 'traction, robotic spinal decompression (Dwarka and Greater Kailash)' if decomp == 'some' else 'traction'
+    return (f'Physiotherapy for back pain, neck pain, sciatica and slip disc in {place}: a detailed spine assessment, manual therapy, {therapy}, '
+            'Class 4 laser and TECAR, with a guided exercise plan so the pain stays away. First consultation with AI assessment free.')
+
+
+def T(key, *a):
+    """Text that differs between page families."""
+    c = a[0] if a else None
+    if V['focus'] == 'spine':
+        return {
+            'clinic_title': lambda: f'Back & Neck Pain Physiotherapy in {c["short"]}, Delhi | Sciatica, Slip Disc | First Consultation Free',
+            'clinic_h1': lambda: '<h1>Back &amp; Neck Pain Physiotherapy in ' + e(c['short']) + ', Delhi</h1>',
+            'clinic_desc': lambda: spine_description(c['short'] + ', Delhi', 'all' if c.get('decompression') else 'none'),
+            'clinic_headline': lambda: f'Back and Neck Pain Physiotherapy in {c["short"]}, Delhi: Sciatica, Slip Disc and Spine Care',
+            'cover': lambda: 'Spine Care for Back &amp; Neck Pain',
+            'central_title': lambda: 'Physiotherapy for Back & Neck Pain in Delhi | Sciatica, Slip Disc Treatment Near You | CB Physiotherapy',
+            'central_h1': lambda: '<h1 class="serif-line wrap2">Back &amp; Neck Pain Physiotherapy in Delhi, <em>5 Clinics Near You.</em></h1>',
+            'central_desc': lambda: spine_description('Delhi', 'some'),
+            'central_headline': lambda: 'Back and Neck Pain Physiotherapy in Delhi: Sciatica, Slip Disc and Spine Care at 5 Clinics',
+        }[key]()
+    return {
+        'clinic_title': lambda: c['title'],
+        'clinic_h1': lambda: '<h1>Physiotherapy Clinic in ' + e(c['short']) + ', Delhi</h1>',
+        'clinic_desc': lambda: meta_description(c['short'] + ', Delhi'),
+        'clinic_headline': lambda: 'Physiotherapy Clinic in ' + c['short'] + ', Delhi: Advanced Ortho, Spine and Sports Rehab',
+        'cover': lambda: 'Advanced Ortho, Spine &amp; Sports Rehab',
+        'central_title': lambda: CENTRAL_TITLE,
+        'central_h1': lambda: '<h1 class="serif-line wrap2">5 Physiotherapy Clinics in Delhi, <em>One Standard of Care.</em></h1>',
+        'central_desc': lambda: meta_description('Delhi'),
+        'central_headline': lambda: None,
+    }[key]()
+
+
+def path(slug):
+    return f'/{V["prefix"]}{slug}/'
+
+
 def page_url(c):
-    return f'{SITE}/physiotherapy-near-me-{c["slug"]}/'
+    return SITE + path(c['slug'])
 
 
 # ---------- shared fragments ----------
@@ -197,13 +247,13 @@ def common(d, hero, data, lat, lng):
 # ---------- clinic pages ----------
 def write_redirect(old_slug, new_slug):
     """Old clinic address (before the -delhi suffix): forward visitors, keeping gclid and other parameters."""
-    to = f'/physiotherapy-near-me-{new_slug}/'
+    to = path(new_slug)
     html = ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, follow">'
             f'<link rel="canonical" href="{SITE}{to}"><title>CB Physiotherapy</title>'
             f'<script>location.replace({json.dumps(to)}+location.search+location.hash);</script>'
             f'<noscript><meta http-equiv="refresh" content="0;url={to}"></noscript></head>'
             f'<body><p><a href="{to}">Continue to CB Physiotherapy</a></p></body></html>\n')
-    out = os.path.join(ROOT, f'physiotherapy-near-me-{old_slug}', 'index.html')
+    out = os.path.join(ROOT, V['prefix'] + old_slug, 'index.html')
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, 'w', encoding='utf-8') as fh:
         fh.write(html)
@@ -239,19 +289,19 @@ def build_clinic(d, c):
         f'<div class="map"><iframe title="Map of {e(c["full"])}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.openstreetmap.org/export/embed.html?bbox={bbox}&layer=mapnik&marker={lat}%2C{lng}"></iframe><a class="map-go" href="{maps_url(c)}" target="_blank" rel="noopener" data-map="{c["id"]}" aria-label="Open {e(c["full"])} in Google Maps"><span>Open in Google Maps</span></a></div>'
         f'<p class="small muted">Also serving</p><ul class="near">{"".join(f"<li>{e(n)}</li>" for n in near)}</ul>{metro}'
         f'<a class="btn quiet" href="{maps_url(c)}" target="_blank" rel="noopener" data-map="{c["id"]}">{PIN}Open in Google Maps</a></div>')
-    others = ''.join(f'<a href="/physiotherapy-near-me-{o["slug"]}/">{e(o["short"])}</a>' for o in d['clinics'] if o['id'] != c['id']) + '<a href="/physiotherapy-near-me-delhi/?r=all">All five clinics</a>'
+    others = ''.join(f'<a href="{path(o["slug"])}">{e(o["short"])}</a>' for o in d['clinics'] if o['id'] != c['id']) + f'<a href="{path("delhi")}?r=all">All five clinics</a>'
     data = {'mode': 'clinic', 'id': c['id'], 'short': c['short'], 'full': c['full'], 'wa_name': c['full'], 'at': 'at ' + c['short'], 'rv_at': c['short'],
             'tel': c['tel'], 'phone_display': c['phone_display'], 'whatsapp': d['whatsapp'], 'rating': c['rating'], 'count_fmt': fmt_count(c['count']),
-            'open_hour': d.get('open_hour', 9), 'close_hour': d.get('close_hour', 20), 'open_label': open_label(d), 'close_label': close_label(d), 'reviews': c['reviews'], 'clinic_names': {}, 'decomp': bool(c.get('decompression'))}
-    ld = {'@context': 'https://schema.org', '@graph': [ORG_LD, dict(webpage_ld(page_url(c), c['title'], meta_description(c['short'] + ', Delhi'), page_url(c) + '#clinic', SITE + c['hero']['src']), headline='Physiotherapy Clinic in ' + c['short'] + ', Delhi: Advanced Ortho, Spine and Sports Rehab'), clinic_ld(d, c), clinic_where_faq(faq_ld(d, c['short'], c['phone_display'], bool(c.get('decompression'))), d, c),
-          {'@type': 'BreadcrumbList', '@id': page_url(c) + '#breadcrumb', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'CB Physiotherapy Delhi', 'item': SITE + '/physiotherapy-near-me-delhi/'},
+            'open_hour': d.get('open_hour', 9), 'close_hour': d.get('close_hour', 20), 'open_label': open_label(d), 'close_label': close_label(d), 'reviews': c['reviews'], 'clinic_names': {}, 'decomp': bool(c.get('decompression')), 'focus': V['focus'], 'central': path('delhi')}
+    ld = {'@context': 'https://schema.org', '@graph': [ORG_LD, dict(webpage_ld(page_url(c), T('clinic_title', c), T('clinic_desc', c), page_url(c) + '#clinic', SITE + c['hero']['src']), headline=T('clinic_headline', c)), clinic_ld(d, c), clinic_where_faq(faq_ld(d, c['short'], c['phone_display'], bool(c.get('decompression'))), d, c),
+          {'@type': 'BreadcrumbList', '@id': page_url(c) + '#breadcrumb', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'CB Physiotherapy Delhi', 'item': SITE + path('delhi')},
                                                            {'@type': 'ListItem', 'position': 2, 'name': c['full'], 'item': page}]}]}
     data['cond'] = {'rules': ROUTING['conditions'], 'priority': ROUTING.get('condition_priority', ['rehab', 'spine', 'joint', 'other'])}
     repl = common(d, c['hero'], data, lat, lng)
     repl.update({
         'HEAD_SCRIPT': '', 'TOP_STRIP': '', 'ROBOTS': 'noindex, follow', 'PLACENAME': e(c['short'] + ', New Delhi'), 'AREA_META': c['id'],
-        'TITLE': e(c['title']), 'DESCRIPTION': e(meta_description(c['short'] + ', Delhi')), 'CARE_HEADING': 'Get Best Physiotherapy in ' + e(c['short']) + ' for&#8230;', 'CANONICAL': page, 'OG_IMAGE': SITE + c['hero']['src'],
-        'FULL': e(c['full']), 'CALL_CONFIG': call_config(c.get('ads_call_label'), c['phone_display']), 'COVER_BLOCK': '<p class="title eyebrow"><span>Delhi&#8217;s Trusted Physio Network</span><b><i aria-hidden="true"></i>' + e(c['short']) + '</b></p>', 'COVER_TAG': '', 'H1': '<h1>Physiotherapy Clinic in ' + e(c['short']) + ', Delhi</h1>', 'COVER_TITLE': 'Advanced Ortho, Spine &amp; Sports Rehab', 'NEAREST_Q': f"Where is the clinic in {e(c['short'])}?", 'NEAREST_TEXT': e(clinic_where_text(d, c)), 'SHORT': e(c['short']), 'ID': c['id'], 'TEL': c['tel'], 'PHONE_DISPLAY': c['phone_display'],
+        'TITLE': e(T('clinic_title', c)), 'DESCRIPTION': e(T('clinic_desc', c)), 'CARE_HEADING': 'Get Best Physiotherapy in ' + e(c['short']) + ' for&#8230;', 'CANONICAL': page, 'OG_IMAGE': SITE + c['hero']['src'],
+        'FULL': e(c['full']), 'CALL_CONFIG': call_config(c.get('ads_call_label'), c['phone_display']), 'COVER_BLOCK': '<p class="title eyebrow"><span>Delhi&#8217;s Trusted Physio Network</span><b><i aria-hidden="true"></i>' + e(c['short']) + '</b></p>', 'COVER_TAG': '', 'H1': T('clinic_h1', c), 'COVER_TITLE': T('cover'), 'NEAREST_Q': f"Where is the clinic in {e(c['short'])}?", 'NEAREST_TEXT': e(clinic_where_text(d, c)), 'SHORT': e(c['short']), 'ID': c['id'], 'TEL': c['tel'], 'PHONE_DISPLAY': c['phone_display'],
         'PLACE_LINE': f'<p class="where"><a href="{maps_url(c)}" target="_blank" rel="noopener" data-map="{c["id"]}">{PIN}<b>{e(c.get("hero_where", c["where"]))}</b><span>Directions</span></a></p>',
         'RATING': str(c['rating']), 'COUNT_FMT': fmt_count(c['count']), 'RATING_SUFFIX': '', 'COVER_BADGE': '', 'GOOGLE_URL': google_url(c),
         'TEAM_SECTION': team_section, 'REVIEWS_SUB': f'From the clinic\'s patient reviews. <a href="{google_url(c)}" target="_blank" rel="noopener" data-reviews>Read all {fmt_count(c["count"])} on Google</a>.',
@@ -259,7 +309,7 @@ def build_clinic(d, c):
         'FOOTER_LINE': f'<b>{e(c["full"])}</b>, {e(c["address"])}. Open {hours_label(d)}, every day. Phone <a href="tel:{c["tel"]}">{c["phone_display"]}</a>. Central line <a href="tel:{CENTRAL_TEL}">{CENTRAL_DISPLAY}</a>. One of five CB Physiotherapy clinics in Delhi. <a href="{e(c["page"])}" rel="noopener">Clinic profile on cbphysiotherapy.in</a>.',
         'CLINIC_FIELD': '', 'SOURCE': f'google-ads-{c["id"]}-landing', 'JSONLD': json.dumps(ld, ensure_ascii=False, separators=(',', ':')),
     })
-    fill(repl, os.path.join(ROOT, f'physiotherapy-near-me-{c["slug"]}', 'index.html'), f'clinic={c["id"]}')
+    fill(repl, os.path.join(ROOT, V['prefix'] + c['slug'], 'index.html'), f'clinic={c["id"]}')
     if c['slug'].endswith('-delhi'):
         write_redirect(c['slug'][:-len('-delhi')], c['slug'])
 
@@ -280,7 +330,7 @@ def routing_script(d):
         for gid in ids:
             geo[gid] = cid
     slugs = {c['id']: c['slug'] for c in d['clinics']}
-    rules = {'clinics': ROUTING['clinics'], 'far': ROUTING['far_locations'], 'generic': ROUTING['generic_locations'], 'other': ROUTING.get('other_delhi', []), 'geo': geo, 'slugs': slugs, 'auto': ROUTING.get('auto_handover', True)}
+    rules = {'clinics': ROUTING['clinics'], 'far': ROUTING['far_locations'], 'generic': ROUTING['generic_locations'], 'other': ROUTING.get('other_delhi', []), 'geo': geo, 'slugs': slugs, 'auto': ROUTING.get('auto_handover', True), 'prefix': '/' + V['prefix']}
     js = """<script>(function(){try{
 var R=%s;var q=new URLSearchParams(location.search);if(q.get('r')==='all')return;
 var off=false;try{off=sessionStorage.getItem('cb_geo_off')==='1';}catch(_){}
@@ -297,7 +347,7 @@ else if(cls==='far'||cls==='other-delhi'){}
 else if(!off&&R.geo[q.get('loc')||'']){slug=R.slugs[R.geo[q.get('loc')]];dec='geo';}
 window.__cbr={kw_class:cls,decision:(cls==='generic'||cls==='far'||cls==='other-delhi')?cls:'none',would:dec,would_clinic:clinic||(dec==='geo'?R.geo[q.get('loc')]:'')};
 if(!slug||!R.auto)return;q.delete('area');q.set('r',dec);q.set('rk',cls);
-location.replace('/physiotherapy-near-me-'+slug+'/?'+q.toString()+location.hash);
+location.replace(R.prefix+slug+'/?'+q.toString()+location.hash);
 }catch(e){}})();</script>
 """
     return js % json.dumps(rules, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
@@ -313,7 +363,7 @@ def build_central(d):
     lat = sum(c['latlng'][0] for c in cs) / len(cs)
     lng = sum(c['latlng'][1] for c in cs) / len(cs)
     hero = {'src': '/physiotherapy-near-me-delhi/assets/reception-800.webp', 'srcset': '/physiotherapy-near-me-delhi/assets/reception-560.webp 560w, /physiotherapy-near-me-delhi/assets/reception-800.webp 800w, /physiotherapy-near-me-delhi/assets/reception-1200.webp 1200w', 'w': 1200, 'h': 675}
-    page = SITE + '/physiotherapy-near-me-delhi/'
+    page = SITE + path('delhi')
     # Delhi-wide reviews: the strongest from different clinics for each area
     reviews = {}
     for area in ['all', 'spine', 'joint', 'rehab', 'ortho']:
@@ -325,11 +375,11 @@ def build_central(d):
                 rows.append(r)
         rows.sort(key=lambda r: -len(r['text']))
         reviews[area] = rows[:3]
-    heads = ''.join(f'<a class="card" href="/physiotherapy-near-me-{c["slug"]}/" data-book data-clinic="{c["id"]}" data-place="team_card"><img src="{e(c["head"]["img"])}" alt="{e(c["head"]["name"])}" width="320" height="320" loading="lazy" decoding="async"><b>{e(c["head"]["name"])}</b><span>{e(c["head"]["role"])}, {e(c["short"])}</span><small>{e(", ".join(c["head"]["creds"][:2]))}</small></a>' for c in cs)
+    heads = ''.join(f'<a class="card" href="{path(c["slug"])}" data-book data-clinic="{c["id"]}" data-place="team_card"><img src="{e(c["head"]["img"])}" alt="{e(c["head"]["name"])}" width="320" height="320" loading="lazy" decoding="async"><b>{e(c["head"]["name"])}</b><span>{e(c["head"]["role"])}, {e(c["short"])}</span><small>{e(", ".join(c["head"]["creds"][:2]))}</small></a>' for c in cs)
     team_section = (f'<h2>Clinic heads across Delhi</h2><p class="muted" style="margin-top:6px">Each clinic is led by a senior physiotherapist who oversees every treatment plan there, whichever physiotherapist you see. Tap a clinic to book there.</p>'
                     f'<div class="slider" aria-label="Clinic heads">{heads}</div><p class="doc-note sr" id="doc-note"></p>')
     cards = ''.join(
-        f'<div class="cl"><h3>{e(c["short"])}</h3><span class="pg"><a href="/physiotherapy-near-me-{c["slug"]}/" data-book data-clinic="{c["id"]}" data-place="clinic_list">Book here</a></span>'
+        f'<div class="cl"><h3>{e(c["short"])}</h3><span class="pg"><a href="{path(c["slug"])}" data-book data-clinic="{c["id"]}" data-place="clinic_list">Book here</a></span>'
         f'<p class="w">{e(c["where"])}. {e(c["nearby"])}. Also serving {e(", ".join(c["near"][:3]))}.</p>'
         f'<div class="acts"><a class="call" href="tel:{c["tel"]}" data-call="{c["id"]}">{PHONE}Call {c["phone_display"]}</a><a href="{maps_url(c)}" target="_blank" rel="noopener" data-map="{c["id"]}">{PIN}Directions</a><a href="{google_url(c)}" target="_blank" rel="noopener" data-reviews>★ {c["rating"]} · {fmt_count(c["count"])}</a></div></div>'
         for c in cs)
@@ -337,14 +387,14 @@ def build_central(d):
     ccards = ''.join(
         f'<article class="cc" data-id="{c["id"]}" id="clinic-{c["id"]}"><img src="{e(c["hero"]["src"] if c["hero"].get("srcset") else "/physiotherapy-near-me-delhi/assets/clinics/" + c["id"] + ".webp")}" alt="Inside {e(c["full"])}" width="600" height="375" loading="lazy" decoding="async">'
         f'<div class="body"><h3>{i+1}. {e(c["short"])}<small>★ {c["rating"]} · {fmt_count(c["count"])}</small></h3>'
-        f'<a class="w addr-link" href="{maps_url(c)}" target="_blank" rel="noopener" data-map="{c["id"]}">{PIN}<span>{e(c["where"])}. {e(c["nearby"])}.</span></a><p class="w">Open {hours_label(d)}, every day. <a href="/physiotherapy-near-me-{c["slug"]}/" data-book data-clinic="{c["id"]}" data-place="clinic_card">Book at this clinic</a></p>'
+        f'<a class="w addr-link" href="{maps_url(c)}" target="_blank" rel="noopener" data-map="{c["id"]}">{PIN}<span>{e(c["where"])}. {e(c["nearby"])}.</span></a><p class="w">Open {hours_label(d)}, every day. <a href="{path(c["slug"])}" data-book data-clinic="{c["id"]}" data-place="clinic_card">Book at this clinic</a></p>'
         f'<div class="acts one"><a class="call" href="tel:{c["tel"]}" data-call="{c["id"]}">{PHONE}Call to Book Now</a></div></div></article>'
         for i, c in enumerate(cs))
     here_section = (f'<h2>Five clinics across Delhi</h2><p>All open {hours_label(d)}, every day, with the same fees, the same assessment and the same central monitoring. Not sure which is closest? Call <a href="tel:{CENTRAL_TEL}">{CENTRAL_DISPLAY}</a> and we will tell you.</p>'
                     f'<div class="cmap" id="clinic-map"><div class="ph">Map loads as you scroll</div></div><div class="legend" aria-label="Clinics on the map">{legend}</div>'
                     f'<div class="ccar" aria-label="Our clinics">{ccards}</div>')
     # Clinic buttons live inside the H1 as visible links, so the heading reads "...Near You in Saket, Greater Kailash, ..." to search engines
-    pills = '<ul class="clinic-pills" aria-label="Our clinics">' + ''.join(f'<li><a href="/physiotherapy-near-me-{c["slug"]}/" data-book data-clinic="{c["id"]}" data-place="h1_pill">{e(c["short"])}</a></li>' for c in cs) + '</ul>'
+    pills = '<ul class="clinic-pills" aria-label="Our clinics">' + ''.join(f'<li><a href="{path(c["slug"])}" data-book data-clinic="{c["id"]}" data-place="h1_pill">{e(c["short"])}</a></li>' for c in cs) + '</ul>'
     clinic_field = ('<div class="field"><label>Which clinic?</label><div class="pick clinics" role="group" aria-label="Clinic">' +
                     ''.join(f'<button type="button" data-clinic="{c["id"]}" aria-pressed="false">{e(c["short"])}</button>' for c in cs) +
                     '<button type="button" data-clinic="help" aria-pressed="false">Nearest to me</button></div></div>\n  ')
@@ -353,31 +403,37 @@ def build_central(d):
             'open_hour': d.get('open_hour', 9), 'close_hour': d.get('close_hour', 20), 'open_label': open_label(d), 'close_label': close_label(d), 'reviews': reviews,
             'clinic_names': {c['id']: c['short'] for c in cs},
             'slug_ids': {c['slug']: c['id'] for c in cs},
-            'clinics': [{'id': c['id'], 'short': c['short'], 'full': c['full'], 'where': c['where'], 'latlng': c['latlng'], 'maps': maps_url(c)} for c in cs]}
+            'clinics': [{'id': c['id'], 'short': c['short'], 'full': c['full'], 'where': c['where'], 'latlng': c['latlng'], 'maps': maps_url(c)} for c in cs],
+            'focus': V['focus'], 'central': path('delhi')}
     org = {'@type': 'MedicalOrganization', '@id': page + '#org', 'name': 'CB Physiotherapy Delhi', 'url': page, 'logo': SITE + '/physiotherapy-near-me-delhi/assets/cb-logo-480.webp',
            'telephone': CENTRAL_TEL, 'medicalSpecialty': 'Physiotherapy', 'areaServed': {'@type': 'City', 'name': 'Delhi'},
            'availableService': [{'@type': 'MedicalTherapy', 'name': n} for n in SERVICES],
            'aggregateRating': {'@type': 'AggregateRating', 'ratingValue': rating, 'reviewCount': total, 'bestRating': 5},
            'department': [{'@id': page_url(c) + '#clinic'} for c in cs], 'parentOrganization': {'@id': ORG_ID}, 'sameAs': ['https://cbphysiotherapy.in/']}
-    headline = '5 Physiotherapy Clinics in Delhi, One Standard of Care: ' + ', '.join(c['short'] for c in cs[:-1]) + ' and ' + cs[-1]['short']
-    wp = webpage_ld(page, CENTRAL_TITLE, meta_description('Delhi'), page + '#org', SITE + hero['src']); wp['headline'] = headline; wp.pop('breadcrumb', None)
+    headline = T('central_headline') or '5 Physiotherapy Clinics in Delhi, One Standard of Care: ' + ', '.join(c['short'] for c in cs[:-1]) + ' and ' + cs[-1]['short']
+    wp = webpage_ld(page, T('central_title'), T('central_desc'), page + '#org', SITE + hero['src']); wp['headline'] = headline; wp.pop('breadcrumb', None)
     ld = {'@context': 'https://schema.org', '@graph': [ORG_LD, wp, org] + [clinic_ld(d, c, with_staff=False) for c in cs] + [nearest_faq(faq_ld(d, 'Delhi', CENTRAL_DISPLAY), d, cs)]}
     data['cond'] = {'rules': ROUTING['conditions'], 'priority': ROUTING.get('condition_priority', ['rehab', 'spine', 'joint', 'other'])}
     repl = common(d, hero, data, round(lat, 5), round(lng, 5))
     repl.update({
         'HEAD_SCRIPT': routing_script(d), 'TOP_STRIP': '', 'ROBOTS': 'noindex, follow', 'PLACENAME': 'New Delhi', 'AREA_META': 'delhi',
-        'TITLE': CENTRAL_TITLE, 'NEAREST_Q': 'Which clinic is nearest to me?', 'COVER_TITLE': 'Advanced Ortho, Spine &amp; Sports Rehab', 'NEAREST_TEXT': e(nearest_text(d, cs)), 'DESCRIPTION': e(meta_description('Delhi')), 'CARE_HEADING': 'Get Best Physiotherapy in Delhi for&#8230;',
-        'CANONICAL': page, 'OG_IMAGE': SITE + hero['src'], 'FULL': 'CB Physiotherapy Clinics, Delhi', 'CALL_CONFIG': call_config(d.get('central_ads_call_label'), CENTRAL_DISPLAY), 'COVER_BLOCK': '<p class="title eyebrow"><span>Delhi&#8217;s Trusted Physio Network</span><b><i aria-hidden="true"></i>5+ Clinics</b></p>', 'COVER_TAG': '', 'H1': '<h1 class="serif-line wrap2">5 Physiotherapy Clinics in Delhi, <em>One Standard of Care.</em></h1>', 'SHORT': 'Delhi', 'ID': 'delhi', 'TEL': CENTRAL_TEL, 'PHONE_DISPLAY': CENTRAL_DISPLAY,
+        'TITLE': e(T('central_title')), 'NEAREST_Q': 'Which clinic is nearest to me?', 'COVER_TITLE': T('cover'), 'NEAREST_TEXT': e(nearest_text(d, cs)), 'DESCRIPTION': e(T('central_desc')), 'CARE_HEADING': 'Get Best Physiotherapy in Delhi for&#8230;',
+        'CANONICAL': page, 'OG_IMAGE': SITE + hero['src'], 'FULL': 'CB Physiotherapy Clinics, Delhi', 'CALL_CONFIG': call_config(d.get('central_ads_call_label'), CENTRAL_DISPLAY), 'COVER_BLOCK': '<p class="title eyebrow"><span>Delhi&#8217;s Trusted Physio Network</span><b><i aria-hidden="true"></i>5+ Clinics</b></p>', 'COVER_TAG': '', 'H1': T('central_h1'), 'SHORT': 'Delhi', 'ID': 'delhi', 'TEL': CENTRAL_TEL, 'PHONE_DISPLAY': CENTRAL_DISPLAY,
         'PLACE_LINE': pills,
         'RATING': str(rating), 'COUNT_FMT': fmt_count(total), 'RATING_SUFFIX': ', 5 clinics', 'COVER_BADGE': '<span class="cl5">' + PIN + '5 Delhi Clinics</span>', 'GOOGLE_URL': '#clinics',
         'TEAM_SECTION': team_section, 'REVIEWS_SUB': 'From patient reviews published for each clinic. Ratings and all reviews are on each clinic\'s Google profile below.',
         'HERE_SECTION': here_section, 'OTHERS_BLOCK': '', 'CLINIC_FIELD': clinic_field, 'SOURCE': 'google-ads-delhi-landing',
-        'FOOTER_LINE': f'<b>CB Physiotherapy, Delhi</b>. Five clinics: ' + ', '.join(f'<a href="/physiotherapy-near-me-{c["slug"]}/" data-book data-clinic="{c["id"]}" data-place="footer">{e(c["short"])}</a>' for c in cs) + f'. Open {hours_label(d)}, every day. Central line <a href="tel:{CENTRAL_TEL}">{CENTRAL_DISPLAY}</a>. <a href="https://cbphysiotherapy.in/" rel="noopener">cbphysiotherapy.in</a>.',
+        'FOOTER_LINE': f'<b>CB Physiotherapy, Delhi</b>. Five clinics: ' + ', '.join(f'<a href="{path(c["slug"])}" data-book data-clinic="{c["id"]}" data-place="footer">{e(c["short"])}</a>' for c in cs) + f'. Open {hours_label(d)}, every day. Central line <a href="tel:{CENTRAL_TEL}">{CENTRAL_DISPLAY}</a>. <a href="https://cbphysiotherapy.in/" rel="noopener">cbphysiotherapy.in</a>.',
         'JSONLD': json.dumps(ld, ensure_ascii=False, separators=(',', ':')),
     })
-    fill(repl, os.path.join(ROOT, 'physiotherapy-near-me-delhi', 'index.html'), 'central')
+    out = os.path.join(ROOT, V['prefix'] + 'delhi', 'index.html')
+    fill(repl, out, 'central')
+    if V.get('alias'):
+        fill(repl, os.path.join(ROOT, V['alias'], 'index.html'), 'central (ad address)')
 
 
-for clinic in DATA['clinics']:
-    build_clinic(DATA, clinic)
-build_central(DATA)
+for _name in ('general', 'spine'):
+    V = VARIANTS[_name]
+    for clinic in DATA['clinics']:
+        build_clinic(DATA, clinic)
+    build_central(DATA)
