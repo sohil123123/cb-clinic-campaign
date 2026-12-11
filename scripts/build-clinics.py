@@ -89,7 +89,7 @@ def T(key, *a):
             'clinic_h1': lambda: '<h1>Knee &amp; Joint Pain Physiotherapy in ' + e(c['short']) + ', Delhi</h1>',
             'clinic_desc': lambda: joint_description(c['short'] + ', Delhi'),
             'clinic_headline': lambda: f'Knee and Joint Pain Physiotherapy in {c["short"]}, Delhi: Arthritis, Frozen Shoulder and Joint Care',
-            'cover': lambda: 'Joint Care for Knee &amp; Joint Pain',
+            'cover': lambda: 'Advanced Knee, Shoulder &amp; Joint Rehab',
             'central_title': lambda: 'Physiotherapy for Knee & Joint Pain in Delhi | Arthritis, Frozen Shoulder Treatment Near You | CB Physiotherapy',
             'central_h1': lambda: '<h1 class="serif-line wrap2">Knee &amp; Joint Pain Physiotherapy in Delhi, <em>5 Clinics Near You.</em></h1>',
             'central_desc': lambda: joint_description('Delhi'),
