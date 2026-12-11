@@ -5,7 +5,8 @@ Run at deploy (see .github/workflows/deploy.yml) or locally:
     python3 scripts/build-clinics.py
 Writes physiotherapy-near-me-<slug>/index.html for each clinic (generated, git-ignored) and
 physiotherapy-near-me-delhi/index.html (the central page, committed for visibility), then the same set again
-for the spine-care pages: spine-care-back-neck-pain-near-me-<slug>/ and spine-care-back-neck-pain-near-me-delhi/.
+for the spine-care pages: spine-care-back-neck-pain-near-me-<slug>/ and spine-care-back-neck-pain-near-me-delhi/,
+and the knee and joint pain pages: knee-joint-pain-near-me-<slug>/ and knee-joint-pain-near-me-delhi/.
 
 The central page carries the routing rules from routing.json and geo-clinics.json inline: when an
 ad click names a clinic area (keyword alias), or the keyword is neutral or Delhi-wide and Google places the visitor near a clinic (loc),
@@ -63,6 +64,7 @@ VARIANTS = {
     'spine': {'prefix': 'spine-care-back-neck-pain-near-me-', 'focus': 'spine',
               # The ad points at this mixed-case address; the same page is written there too, so the click needs no redirect.
               'alias': 'spine-care-Back-neck-Pain-near-me-delhi'},
+    'knee': {'prefix': 'knee-joint-pain-near-me-', 'focus': 'joint'},
 }
 V = VARIANTS['general']
 
@@ -73,9 +75,26 @@ def spine_description(place, decomp):
             'Class 4 laser and TECAR, with a guided exercise plan so the pain stays away. First consultation with AI assessment free.')
 
 
+def joint_description(place):
+    return (f'Physiotherapy for knee pain, arthritis, frozen shoulder, hip and ankle pain in {place}: a detailed joint assessment, manual therapy, '
+            'Class 4 laser and TECAR, with measured strengthening so the pain does not come back. First consultation with AI assessment free.')
+
+
 def T(key, *a):
     """Text that differs between page families."""
     c = a[0] if a else None
+    if V['focus'] == 'joint':
+        return {
+            'clinic_title': lambda: f'Knee & Joint Pain Physiotherapy in {c["short"]}, Delhi | Arthritis, Frozen Shoulder | First Consultation Free',
+            'clinic_h1': lambda: '<h1>Knee &amp; Joint Pain Physiotherapy in ' + e(c['short']) + ', Delhi</h1>',
+            'clinic_desc': lambda: joint_description(c['short'] + ', Delhi'),
+            'clinic_headline': lambda: f'Knee and Joint Pain Physiotherapy in {c["short"]}, Delhi: Arthritis, Frozen Shoulder and Joint Care',
+            'cover': lambda: 'Joint Care for Knee &amp; Joint Pain',
+            'central_title': lambda: 'Physiotherapy for Knee & Joint Pain in Delhi | Arthritis, Frozen Shoulder Treatment Near You | CB Physiotherapy',
+            'central_h1': lambda: '<h1 class="serif-line wrap2">Knee &amp; Joint Pain Physiotherapy in Delhi, <em>5 Clinics Near You.</em></h1>',
+            'central_desc': lambda: joint_description('Delhi'),
+            'central_headline': lambda: 'Knee and Joint Pain Physiotherapy in Delhi: Arthritis, Frozen Shoulder and Joint Care at 5 Clinics',
+        }[key]()
     if V['focus'] == 'spine':
         return {
             'clinic_title': lambda: f'Back & Neck Pain Physiotherapy in {c["short"]}, Delhi | Sciatica, Slip Disc | First Consultation Free',
@@ -432,7 +451,7 @@ def build_central(d):
         fill(repl, os.path.join(ROOT, V['alias'], 'index.html'), 'central (ad address)')
 
 
-for _name in ('general', 'spine'):
+for _name in ('general', 'spine', 'knee'):
     V = VARIANTS[_name]
     for clinic in DATA['clinics']:
         build_clinic(DATA, clinic)
