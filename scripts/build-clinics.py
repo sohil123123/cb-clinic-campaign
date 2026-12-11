@@ -101,7 +101,7 @@ def T(key, *a):
             'clinic_h1': lambda: '<h1>Back &amp; Neck Pain Physiotherapy in ' + e(c['short']) + ', Delhi</h1>',
             'clinic_desc': lambda: spine_description(c['short'] + ', Delhi', 'all' if c.get('decompression') else 'none'),
             'clinic_headline': lambda: f'Back and Neck Pain Physiotherapy in {c["short"]}, Delhi: Sciatica, Slip Disc and Spine Care',
-            'cover': lambda: 'Spine Care for Back &amp; Neck Pain',
+            'cover': lambda: 'Advanced Spine, Back &amp; Neck Rehab',
             'central_title': lambda: 'Physiotherapy for Back & Neck Pain in Delhi | Sciatica, Slip Disc Treatment Near You | CB Physiotherapy',
             'central_h1': lambda: '<h1 class="serif-line wrap2">Back &amp; Neck Pain Physiotherapy in Delhi, <em>5 Clinics Near You.</em></h1>',
             'central_desc': lambda: spine_description('Delhi', 'some'),
