@@ -70,8 +70,8 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-6{grid-column:span 6}.span-4{grid-column:span 4}.span-3{grid-column:span 3}
 @media(max-width:900px){.span-8,.span-6,.span-4{grid-column:span 12}.span-3{grid-column:span 6}}
 @media(max-width:520px){.span-3{grid-column:span 12}}
-.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:14px}
-@media(max-width:1000px){.tiles{grid-template-columns:repeat(3,1fr)}}
+.tiles{display:grid;grid-template-columns:repeat(7,1fr);gap:14px;margin-bottom:14px}
+@media(max-width:1000px){.tiles{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:520px){.tiles{grid-template-columns:repeat(2,1fr)}}
 .tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .tile .label{font-size:13px;color:var(--ink-2)}
@@ -318,6 +318,9 @@ const PLACE={floating:'Floating bar / buttons',header:'Header',landing_card:'Lan
 const INTENT={appointment:'Book an appointment',pricing:'Pricing & packages',service:'Treatment for my concern',other:'Another question',after_booking:'After booking',none:'No topic'};
 const FAIL={network:'No connection',422:'Invalid details',429:'Too many attempts',502:'Server could not save',403:'Blocked origin'};
 const LEAD_EVENTS=['booking_request_sent','call_click','whatsapp_send'];
+// Softer intent: tapped directions to a clinic but never called, sent a WhatsApp or booked. Counted apart from leads, since many of these people call or walk in later.
+const INTENT_EVENTS=['directions_click'];
+function directionsOnly(ev){const lead=new Set(ev.filter(e=>LEAD_EVENTS.includes(e.event)).map(e=>e.session));return new Set(ev.filter(e=>INTENT_EVENTS.includes(e.event)&&!lead.has(e.session)).map(e=>e.session)).size;}
 // One lead per visit: the first booking, call or WhatsApp in each session, so a person who taps several options counts once (matches the Leads total).
 function firstLeads(ev){const m=new Map();ev.forEach(e=>{if(!LEAD_EVENTS.includes(e.event))return;const k=e.session||e.visitor;const f=m.get(k);if(!f||e.ts<f.ts)m.set(k,e);});return [...m.values()];}
 const COLORS=['var(--s1)','var(--s2)','var(--s3)','var(--s4)','var(--s5)','var(--s6)'];
@@ -421,7 +424,7 @@ function metrics(ev){
  const ttfa=[];firstAct.forEach((t,s)=>{const v=firstView.get(s);if(v)ttfa.push(Math.max(0,(t-v)/1000));});
  const opened=sess('booking_opened'),sent=sess('booking_request_sent');
  return {n,visitors:new Set(views.map(e=>e.visitor)).size,bookings:count('booking_request_sent'),calls:count('call_click'),wa:count('whatsapp_send'),waOpen:count('whatsapp_open'),directions:count('directions_click'),
-  leadSessions:new Set(ev.filter(e=>LEAD_EVENTS.includes(e.event)).map(e=>e.session)).size,concernSess:sess('concern_selected'),opened,sent,failed:count('booking_request_failed'),
+  leadSessions:new Set(ev.filter(e=>LEAD_EVENTS.includes(e.event)).map(e=>e.session)).size,dirOnly:directionsOnly(ev),concernSess:sess('concern_selected'),opened,sent,failed:count('booking_request_failed'),
   medianSeconds:median(leaves.map(e=>+e.props.seconds||0).filter(x=>x>0)),scroll50:sess('scroll_50'),scroll90:sess('scroll_90'),faq:count('faq_opened'),reviews:count('reviews_opened'),profile:count('google_profile_click'),
   ttfaMedian:median(ttfa),ttfa,
   sections:by(ev.filter(e=>e.event==='section_seen'),e=>e.props.section),exits:by(leaves,e=>e.props.last_section||'hero'),
@@ -441,7 +444,7 @@ function render(){const ev=filtered();const hidden=$('#f-bots').checked?0:state.
 function renderOverview(ev){
  const a=metrics(ev),{span,events:prevEv}=previousPeriodEvents(),p=metrics(prevEv);
  const delta=(cur,prev)=>!prev?'':`<div class="delta ${cur>=prev?'up':'down'}">${cur>=prev?'▲':'▼'} ${pct(Math.abs(cur-prev),prev)} vs previous ${span}d</div>`;
- $('#tiles').innerHTML=[['Visits',fmt(a.n),delta(a.n,p.n)],['Visitors',fmt(a.visitors),delta(a.visitors,p.visitors)],['Bookings',fmt(a.bookings),delta(a.bookings,p.bookings)],['Calls',fmt(a.calls),delta(a.calls,p.calls)],['WhatsApp sent',fmt(a.wa),delta(a.wa,p.wa)],['Lead rate',pct(a.leadSessions,a.n),`<div class="delta">${fmt(a.leadSessions)} of ${fmt(a.n)} visits took an action</div>`]].map(([l,v,d])=>`<div class="tile"><div class="label">${l}</div><div class="value">${v}</div>${d||''}</div>`).join('');
+ $('#tiles').innerHTML=[['Visits',fmt(a.n),delta(a.n,p.n)],['Visitors',fmt(a.visitors),delta(a.visitors,p.visitors)],['Bookings',fmt(a.bookings),delta(a.bookings,p.bookings)],['Calls',fmt(a.calls),delta(a.calls,p.calls)],['WhatsApp sent',fmt(a.wa),delta(a.wa,p.wa)],['Directions only',fmt(a.dirOnly),`<div class="delta">Tapped directions, no call or message</div>`],['Lead rate',pct(a.leadSessions,a.n),`<div class="delta">${fmt(a.leadSessions)} of ${fmt(a.n)} visits took an action</div>`]].map(([l,v,d])=>`<div class="tile"><div class="label">${l}</div><div class="value">${v}</div>${d||''}</div>`).join('');
  if(!ev.length){document.querySelectorAll('#tab-overview .card > div, #tab-overview .card > ul').forEach(el=>el.innerHTML='<p class="empty">No events in this range.</p>');return;}
  const days=daysBetween(state.from,state.to),every=Math.ceil(days.length/8);
  barChart('#c-visits',days,[{name:'Visits',color:'var(--s1)',values:days.map(d=>a.byDay.get(d)||0)}],{labelEvery:every});
@@ -454,11 +457,11 @@ function renderOverview(ev){
  $('#c-device').innerHTML=['mobile','desktop'].map(d=>{const s=metrics(ev.filter(e=>e.device===d));return `<div class="kv"><div><div style="font-weight:600;text-transform:capitalize;color:var(--ink)">${d}</div><div class="status">${pct(s.n,a.n)} of visits</div></div><div style="text-align:right"><div class="mono" style="font-size:22px;font-weight:600;color:var(--ink)">${fmt(s.n)}</div><div class="status">lead rate ${pct(s.leadSessions,s.n)}</div></div></div>`;}).join('');
  renderPages(ev);
  const srcKey=e=>[(e.utm_source||'direct'),e.utm_medium||'',e.utm_campaign||''].join(' / ').replace(/( \/ )+$/,'');
- const srcs=[...new Set(ev.map(srcKey))].map(k=>{const s=metrics(ev.filter(e=>srcKey(e)===k));return [k,s.n,s.leadSessions,pct(s.leadSessions,s.n)];}).sort((x,y)=>y[1]-x[1]).slice(0,15);
- table('#t-sources',['Source / medium / campaign','Visits','Leads','Lead rate'],srcs,{bar:1});
+ const srcs=[...new Set(ev.map(srcKey))].map(k=>{const s=metrics(ev.filter(e=>srcKey(e)===k));return [k,s.n,s.leadSessions,pct(s.leadSessions,s.n),s.dirOnly];}).sort((x,y)=>y[1]-x[1]).slice(0,15);
+ table('#t-sources',['Source / medium / campaign','Visits','Leads','Lead rate','Directions only'],srcs,{bar:1});
  const MT={e:'exact',p:'phrase',b:'broad'};const kwKey=e=>{const ad=adOf(e);return ad.kw?ad.kw+(ad.mt?' ('+(MT[ad.mt]||ad.mt)+')':''):'';};
- const kws=[...new Set(ev.map(kwKey))].filter(Boolean).map(k=>{const s=metrics(ev.filter(e=>kwKey(e)===k));return [k,s.n,s.leadSessions,pct(s.leadSessions,s.n)];}).sort((x,y)=>y[1]-x[1]).slice(0,15);
- if(kws.length)table('#t-keywords',['Keyword (match type)','Visits','Leads','Lead rate'],kws,{bar:1});else $('#t-keywords').innerHTML='<p class="empty">No keyword data yet. Add the Google Ads tracking template and keywords appear here.</p>';
+ const kws=[...new Set(ev.map(kwKey))].filter(Boolean).map(k=>{const s=metrics(ev.filter(e=>kwKey(e)===k));return [k,s.n,s.leadSessions,pct(s.leadSessions,s.n),s.dirOnly];}).sort((x,y)=>y[1]-x[1]).slice(0,15);
+ if(kws.length)table('#t-keywords',['Keyword (match type)','Visits','Leads','Lead rate','Directions only'],kws,{bar:1});else $('#t-keywords').innerHTML='<p class="empty">No keyword data yet. Add the Google Ads tracking template and keywords appear here.</p>';
  const locKey=e=>adOf(e).loc||'';
  const locs=[...new Set(ev.map(locKey))].filter(Boolean).map(k=>{const sub=ev.filter(e=>locKey(e)===k);const s=metrics(sub);const top=[...by(sub.filter(e=>e.event==='page_view'),e=>e.page).entries()].sort((x,y)=>y[1]-x[1])[0];return [typeof locLabel==='function'?locLabel(k):k,s.n,s.bookings+s.calls+s.wa,pct(s.leadSessions,s.n),top?pageName(top[0]):'–'];}).sort((x,y)=>y[1]-x[1]).slice(0,20);
  if(locs.length)table('#t-locs',['Where the visitor was (Google location)','Visits','Leads','Lead rate','Page shown most'],locs,{bar:1});else $('#t-locs').innerHTML='<p class="empty">No location IDs yet. They arrive with the tracking template.</p>';
