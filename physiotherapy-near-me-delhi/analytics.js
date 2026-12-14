@@ -26,7 +26,11 @@
   fetch(endpoint,{method:'POST',body,keepalive:true,mode:'cors',credentials:'omit',headers:{'Content-Type':'text/plain;charset=UTF-8'}}).catch(()=>{});
   if(queue.length)flush(final);
  }
- function track(event,props){queue.push({event,ts:new Date().toISOString(),...ctx,props:props||{}});clearTimeout(timer);timer=setTimeout(()=>flush(false),2500);}
+ // Google Ads conversions for landing-page calls and WhatsApps ('Landing call tap', 'Landing WhatsApp sent').
+ // Fill in each label from Google Ads (Goals > Conversions > the action > Tag setup); an empty label sends nothing.
+ const ADS_ID='AW-339021647',ADS_LABELS={call_click:'',whatsapp_send:''},adsSent={};
+ function adsConversion(event){const label=ADS_LABELS[event];if(!label||adsSent[event])return;adsSent[event]=1;try{if(typeof gtag==='function')gtag('event','conversion',{send_to:ADS_ID+'/'+label});}catch(_){}}
+ function track(event,props){if(event in ADS_LABELS)adsConversion(event);queue.push({event,ts:new Date().toISOString(),...ctx,props:props||{}});clearTimeout(timer);timer=setTimeout(()=>flush(false),2500);}
  window.cbTrack=track;
 
  // ---- engagement: active time and scroll depth ----
