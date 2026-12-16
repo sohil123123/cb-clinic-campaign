@@ -349,7 +349,10 @@ def routing_script(d):
         for gid in ids:
             geo[gid] = cid
     slugs = {c['id']: c['slug'] for c in d['clinics']}
-    rules = {'clinics': ROUTING['clinics'], 'far': ROUTING['far_locations'], 'generic': ROUTING['generic_locations'], 'other': ROUTING.get('other_delhi', []), 'geo': geo, 'slugs': slugs, 'auto': ROUTING.get('auto_handover', True), 'prefix': '/' + V['prefix']}
+    # Location headline test: only PIN codes and named neighbourhoods count as a sure location.
+    # Sub-districts and districts in geo-clinics.json (labelled "(sub-district)" / "(district)") are too wide.
+    precise = {gid: 1 for cid, ids in GEO['clinics'].items() for gid, label in ids.items() if not re.search(r'\((sub-)?district\)', label, re.I)}
+    rules = {'clinics': ROUTING['clinics'], 'far': ROUTING['far_locations'], 'generic': ROUTING['generic_locations'], 'other': ROUTING.get('other_delhi', []), 'geo': geo, 'precise': precise, 'slugs': slugs, 'auto': ROUTING.get('auto_handover', True), 'prefix': '/' + V['prefix']}
     js = """<script>(function(){try{
 var R=%s;var q=new URLSearchParams(location.search);if(q.get('r')==='all')return;
 var off=false;try{off=sessionStorage.getItem('cb_geo_off')==='1';}catch(_){}
@@ -365,6 +368,9 @@ if(clinic){slug=R.slugs[clinic];dec=area&&!kw?'area':'keyword';}
 else if(cls==='far'||cls==='other-delhi'){}
 else if(!off&&R.geo[q.get('loc')||'']){slug=R.slugs[R.geo[q.get('loc')]];dec='geo';}
 window.__cbr={kw_class:cls,decision:(cls==='generic'||cls==='far'||cls==='other-delhi')?cls:'none',would:dec,would_clinic:clinic||(dec==='geo'?R.geo[q.get('loc')]:'')};
+var L=q.get('loc')||'',LI=q.get('loci')||'';if(/^\\{.*\\}$/.test(LI))LI='';
+if(!off&&R.precise[L]){var pc=R.geo[L];var ok=!LI||LI===L||R.geo[LI]===pc;if(cls==='far'||cls==='other-delhi'||(cls==='locality'&&clinic!==pc))ok=false;
+if(ok){var arm='';try{arm=sessionStorage.getItem('cb_lh')||'';}catch(_){}if(arm!=='a'&&arm!=='b'){arm=Math.random()<0.5?'a':'b';try{sessionStorage.setItem('cb_lh',arm);}catch(_){}}window.__cbr.lh={clinic:pc,arm:arm,show:arm==='b'};}}
 if(!slug||!R.auto)return;q.delete('area');q.set('r',dec);q.set('rk',cls);
 location.replace(R.prefix+slug+'/?'+q.toString()+location.hash);
 }catch(e){}})();</script>
@@ -422,7 +428,7 @@ def build_central(d):
             'open_hour': d.get('open_hour', 9), 'close_hour': d.get('close_hour', 20), 'open_label': open_label(d), 'close_label': close_label(d), 'reviews': reviews,
             'clinic_names': {c['id']: c['short'] for c in cs},
             'slug_ids': {c['slug']: c['id'] for c in cs},
-            'clinics': [{'id': c['id'], 'short': c['short'], 'full': c['full'], 'where': c['where'], 'latlng': c['latlng'], 'maps': maps_url(c)} for c in cs],
+            'clinics': [{'id': c['id'], 'short': c['short'], 'full': c['full'], 'where': c['where'], 'hero_where': c.get('hero_where', c['where']), 'latlng': c['latlng'], 'maps': maps_url(c), 'google': google_url(c), 'rating': c['rating'], 'count_fmt': fmt_count(c['count'])} for c in cs],
             'focus': V['focus'], 'central': path('delhi')}
     org = {'@type': 'MedicalOrganization', '@id': page + '#org', 'name': 'CB Physiotherapy Delhi', 'url': page, 'logo': SITE + '/physiotherapy-near-me-delhi/assets/cb-logo-480.webp',
            'telephone': CENTRAL_TEL, 'medicalSpecialty': 'Physiotherapy', 'areaServed': {'@type': 'City', 'name': 'Delhi'},
