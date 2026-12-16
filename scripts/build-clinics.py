@@ -112,7 +112,7 @@ def T(key, *a):
         'clinic_h1': lambda: '<h1>Physiotherapy Clinic in ' + e(c['short']) + ', Delhi</h1>',
         'clinic_desc': lambda: meta_description(c['short'] + ', Delhi'),
         'clinic_headline': lambda: 'Physiotherapy Clinic in ' + c['short'] + ', Delhi: Pain Relief and Movement Recovery',
-        'cover': lambda: 'Pain Relief &amp; Movement Recovery Clinics',
+        'cover': lambda: 'Pain Relief &amp; Movement Recovery',
         'central_title': lambda: CENTRAL_TITLE,
         'central_h1': lambda: '<h1 class="serif-line wrap2">5 Physiotherapy Clinics in Delhi, <em>One Standard of Care.</em></h1>',
         'central_desc': lambda: meta_description('Delhi'),
@@ -238,7 +238,7 @@ def clinic_ld(d, c, with_staff=True):
 
 
 def fill(repl, out_path, label):
-    out = TEMPLATE
+    out = TEMPLATE.replace('{{COVER_CLASS}}', ' one' if V['focus'] == '' else '')
     mode = 'central' if label.startswith('central') or 'clinic=' not in label else 'clinic'
     out = re.sub(r'<!--C:(\w+)-->(.*?)<!--/C-->', lambda m: m.group(2) if m.group(1) == mode else '', out, flags=re.S)
     for k, v in repl.items():
