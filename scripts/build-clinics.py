@@ -370,7 +370,7 @@ else if(!off&&R.geo[q.get('loc')||'']){slug=R.slugs[R.geo[q.get('loc')]];dec='ge
 window.__cbr={kw_class:cls,decision:(cls==='generic'||cls==='far'||cls==='other-delhi')?cls:'none',would:dec,would_clinic:clinic||(dec==='geo'?R.geo[q.get('loc')]:'')};
 var L=q.get('loc')||'',LI=q.get('loci')||'';if(/^\\{.*\\}$/.test(LI))LI='';
 if(!off&&R.precise[L]){var pc=R.geo[L];var ok=!LI||LI===L||R.geo[LI]===pc;if(cls==='far'||cls==='other-delhi'||(cls==='locality'&&clinic!==pc))ok=false;
-if(ok){var arm='';try{arm=sessionStorage.getItem('cb_lh')||'';}catch(_){}if(arm!=='a'&&arm!=='b'){arm=Math.random()<0.5?'a':'b';try{sessionStorage.setItem('cb_lh',arm);}catch(_){}}window.__cbr.lh={clinic:pc,arm:arm,show:arm==='b'};}}
+if(ok){var pv=q.get('lh'),arm='';if(pv==='a'||pv==='b'){window.__cbr.lh={clinic:pc,arm:pv,show:pv==='b',preview:1};}else{try{arm=sessionStorage.getItem('cb_lh')||'';}catch(_){}if(arm!=='a'&&arm!=='b'){arm=Math.random()<0.5?'a':'b';try{sessionStorage.setItem('cb_lh',arm);}catch(_){}}window.__cbr.lh={clinic:pc,arm:arm,show:arm==='b'};}}}
 if(!slug||!R.auto)return;q.delete('area');q.set('r',dec);q.set('rk',cls);
 location.replace(R.prefix+slug+'/?'+q.toString()+location.hash);
 }catch(e){}})();</script>
