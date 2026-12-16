@@ -204,8 +204,19 @@ today's Google traffic (range Today, source google); Yesterday, 7 days and
 
 Page views also carry `props.ad` with the Google Ads ValueTrack values when the
 account tracking template is set: `loc`, `loci`, `kw`, `mt`, `net`, `dev`,
-`creative`, `cid`, `agid`. Nothing else needs to change on the API side; they
+`creative`, `cid`, `agid`, and since 16 Dec 2026 `ext` ({extensionid}), `tid`
+({targetid}) and `dm` ({devicemodel}) from the campaign tracking templates of
+the two live Delhi campaigns. `gc` is the Google click id itself (an ad
+identifier, not personal data); `gb`/`wb` flag iPhone app clicks that carry
+gbraid/wbraid instead. Nothing else needs to change on the API side; they
 live inside `props`.
+
+**Which part of the ad was clicked** (Decisions tab): the dashboard reads
+Google's click report (`click_view`, kept by Google for 90 days, published the
+next morning) through the Windsor.ai key and joins it on `gc`. Each visit gets
+Google's click type (headline, clinic location, Directions, sitelink, image,
+call), the ad slot (top or below), the results page and the searcher's
+location. Visits from today or yesterday show as "waiting for Google".
 
 **`POST /api/landing/events`** – body is JSON sent as `text/plain` (so no CORS
 preflight), shape:

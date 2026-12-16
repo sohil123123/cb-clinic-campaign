@@ -70,8 +70,13 @@
  document.querySelectorAll('.faq details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)track('faq_opened',{question:((d.querySelector('summary')||{}).textContent||'').trim().slice(0,80)});}));
 
  // Google Ads ValueTrack values from the account tracking template (loc = searcher's physical location id,
- // loci = location of interest, kw/mt = keyword and match type, net = network, dev = Google's device, cid/agid = ids).
- const ad={};[['loc','loc'],['loci','loci'],['utm_term','kw'],['mt','mt'],['net','net'],['dev','dev'],['utm_content','creative'],['cid','cid'],['agid','agid']].forEach(([q,k])=>{const v=params.get(q);if(v&&!/^\{.*\}$/.test(v))ad[k]=v.slice(0,80);});
+ // loci = location of interest, kw/mt = keyword and match type, net = network, dev = Google's device, cid/agid = ids,
+ // ext = clicked asset id, tid = targeting id, dm = device model, plc = placement, each only when the template asks for it).
+ const ad={};[['loc','loc'],['loci','loci'],['utm_term','kw'],['mt','mt'],['net','net'],['dev','dev'],['utm_content','creative'],['cid','cid'],['agid','agid'],['ext','ext'],['tid','tid'],['dm','dm'],['plc','plc']].forEach(([q,k])=>{const v=params.get(q);if(v&&!/^\{.*\}$/.test(v))ad[k]=v.slice(0,80);});
+ // The Google click id itself (an ad identifier, not personal data): the dashboard matches it with Google's click report the next day
+ // to learn which part of the ad was clicked (headline, location, sitelink, image), the ad slot, page number and searcher location.
+ // iPhone app clicks come with gbraid/wbraid instead, which Google does not report per click; only their presence is kept.
+ {const g=params.get('gclid');if(g&&/^[\w-]{20,200}$/.test(g))ad.gc=g;if(params.get('gbraid'))ad.gb=1;if(params.get('wbraid'))ad.wb=1;}
  // Google's ad-review fetches look like ad clicks but carry no click id, no keyword and creative=0: mark them so the dashboard can set them aside.
  const suspect=(ctx.utm_source==='google'&&!ctx.gclid&&!ad.kw)||ad.creative==='0';
  track('page_view',{title:document.title,ad,route:window.cbRoute||null,layout:document.body.dataset.layout||'hero1',suspect});

@@ -287,6 +287,12 @@ tr.pg-sub.note td{color:var(--muted,#6b7280);font-style:italic}
     <div class="card span-12" id="dc-maps-card" hidden><h2>Maps card and calls (off the website)</h2><p class="sub">Most people who see a clinic card on Google tap Call, Directions or the place sheet and never reach our pages. These numbers come from Google Ads through Windsor.ai, by click type, so the website leads above can be read next to them. Calls here are taps on the Call button; "connected calls" are the ones Google's forwarding number counted.</p>
      <div class="tiles" id="dc-maps-tiles"></div>
      <div class="table-wrap" id="dc-maps"></div></div>
+    <div class="card span-12" id="dc-parts-card"><h2>Which part of the ad they clicked</h2><p class="sub">Every ad click carries a Google click id. Visits record it (from 16 Dec 2026) and Google's click report, read through Windsor.ai, says what that click was on: the headline, the clinic location, a sitelink, the image or Directions. Google publishes a day's clicks the next morning, so today's visits show as "waiting for Google". People counted once.</p><p class="sub" id="dc-parts-source">Loading…</p>
+     <div class="tiles" id="dc-parts-tiles"></div>
+     <div class="table-wrap" id="dc-parts"></div>
+     <div class="table-wrap" id="dc-parts-slot" style="margin-top:12px"></div>
+     <div class="table-wrap" id="dc-parts-loc" style="margin-top:12px"></div>
+     <div class="table-wrap" id="dc-parts-more" style="margin-top:12px"></div></div>
     <div class="card span-12"><h2>Actions to consider this week</h2><p class="sub">Rows that crossed a threshold, across locations, keywords, search terms, routing and the landing pages. Suggestions start at the minimum clicks above and use the target cost per lead; treat them as prompts, then record what you change in the log below.</p><ul class="notes" id="dc-actions"></ul></div>
     <div class="card span-12"><h2>Locations</h2><p class="sub">Each Google user location with spend from Google Ads and visits and leads from our pages. "Leads" are booking requests, calls and WhatsApp sends from our pages; where a location has spend but no visits yet, Google's own conversions are used instead.</p>
      <div class="cmp-controls"><select id="dc-loc-filter"><option value="act">With a suggestion</option><option value="">All locations</option><option value="mapped">Mapped to a clinic</option><option value="delhi">Delhi, unmapped</option><option value="outside">Outside Delhi</option></select><span class="status" id="dc-loc-summary"></span></div>
@@ -871,7 +877,47 @@ async function renderDecisions(ev){
  // spend jumps
  [['Locations',decRows.locs.map(x=>({name:x.name,r:x.r,pv:x.pv})),'dc-locs'],['Keywords',decRows.kws.map(x=>({name:'"'+x.r.key+'"',r:x.r,pv:x.pv})),'dc-kws']].forEach(([area,rows,go])=>rows.forEach(x=>{if(x.pv&&x.pv.cost>=prefs.target&&x.r.cost>=x.pv.cost*1.6&&x.r.cost>=2*prefs.target)actions.push({w:1.8,area,text:`${x.name}: spend jumped from ${money(x.pv.cost)} to ${money(x.r.cost)}. Check what changed.`,go});}));
  actions.sort((a,b)=>b.w-a.w);$('#dc-actions').innerHTML=actions.length?actions.slice(0,14).map(a=>`<li><b>${esc(a.area)}</b><span>${esc(a.text)} <a class="go" href="#${a.go}">see table</a></span></li>`).join(''):`<li><b>Nothing yet</b><span>${A.length?'No row has crossed a threshold in this range. Lower the minimum clicks to see more.':'Suggestions appear once spend data is loaded.'}</span></li>`;
- renderMaps(A,P,m,pm);renderDecTables();loadNotes();}
+ renderMaps(A,P,m,pm);renderAdParts(ev).catch(err=>{$('#dc-parts-source').textContent='Could not read Google\'s click report ('+err.message+').';});renderDecTables();loadNotes();}
+// Which part of the ad was clicked: join page views (props.ad.gc = Google click id) with Google's click_view report via Windsor.ai.
+const PART_LABEL={URL_CLICKS:'Headline',LOCATION_EXPANSION:'Clinic location in the ad',GET_DIRECTIONS:'Directions',SITELINKS:'Sitelink',CALLS:'Call button',AD_IMAGE:'Image',CLICK_TO_MESSAGE_THIRD_PARTY_CLICK:'Message button',PROMOTION_EXTENSION:'Promotion',PRICE_EXTENSION:'Price',STORE_LOCATOR:'Store locator',UNKNOWN:'Not stated by Google'};
+const SLOT_LABEL={SEARCH_TOP:'Top of the results',SEARCH_OTHER:'Below the top (local pack, lower ads)'};
+const partName=t=>PART_LABEL[t]||String(t||'').toLowerCase().replace(/_/g,' ');
+const CLICKS_CACHE=new Map();
+async function fetchClicks(from,to){const k=from+'|'+to;if(CLICKS_CACHE.has(k))return CLICKS_CACHE.get(k);
+ const f=['date','account_id','campaign','click_view_gclid','click_type','slot','device','click_view_page_number','click_view_location_of_presence_most_specific','click_view_area_of_interest_most_specific'];
+ const p=(async()=>{const u=`${WINDSOR}?api_key=${encodeURIComponent(wcfg.key)}&date_from=${from}&date_to=${to}&fields=${f.join(',')}&select_accounts=${encodeURIComponent(wcfg.acc)}`;const r=await fetch(u,{credentials:'omit'});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('HTTP '+r.status));
+  const cbId=CB_ADS_ACCOUNT.replace(/-/g,'');const m=new Map();(j.data||[]).forEach(x=>{if(x.account_id!=null&&String(x.account_id).replace(/-/g,'')!==cbId)return;if(/jaya|bengaluru|bangalore|jaipur|skingenious|mumbai/i.test(x.campaign||''))return;if(!x.click_view_gclid)return;const g=String(x.click_view_gclid);const old=m.get(g);if(old&&old.type!=='URL_CLICKS'&&x.click_type==='URL_CLICKS')return;m.set(g,{type:x.click_type||'UNKNOWN',slot:x.slot||'',device:x.device||'',page:x.click_view_page_number||'',lop:String(x.click_view_location_of_presence_most_specific||'').split('/').pop(),aoi:String(x.click_view_area_of_interest_most_specific||'').split('/').pop(),campaign:x.campaign||'',date:x.date||''});});return m;})();
+ CLICKS_CACHE.set(k,p);p.catch(()=>CLICKS_CACHE.delete(k));return p;}
+async function renderAdParts(ev){const src=$('#dc-parts-source');const clear=()=>['#dc-parts-tiles','#dc-parts','#dc-parts-slot','#dc-parts-loc','#dc-parts-more'].forEach(x=>$(x).innerHTML='');
+ if(state.demo){src.textContent='Not available in demo mode.';clear();return;}
+ const g=ev.filter(e=>(e.utm_source||'')==='google');const views=g.filter(e=>e.event==='page_view');
+ const sess=new Map();views.forEach(v=>{const a=(v.props&&v.props.ad)||{};const cur=sess.get(v.session)||{};if(a.gc&&!cur.gc)cur.gc=a.gc;if(a.gb)cur.gb=1;if(a.wb)cur.wb=1;['ext','tid','dm'].forEach(k=>{if(a[k]&&!cur[k])cur[k]=a[k];});if(!cur.ts||v.ts<cur.ts)cur.ts=v.ts;sess.set(v.session,cur);});
+ const withId=[...sess.values()].filter(x=>x.gc).length;
+ if(!wcfg.key){src.textContent='Paste the Windsor.ai API key in "Spend and outcomes" above to read Google\'s click report. '+fmt(withId)+' visits in this range carry a click id.';clear();return;}
+ const minDay=dayKey(new Date(Date.now()-89*864e5));const from=state.from<minDay?minDay:state.from;
+ if(state.to<minDay){src.textContent='Google keeps click-level detail for 90 days only; pick a more recent range.';clear();return;}
+ if(!withId){src.textContent='No visits with a Google click id in this range yet. Click ids are recorded from 16 Dec 2026.';clear();return;}
+ src.textContent='Reading Google\'s click report…';const C=await fetchClicks(from,state.to);
+ const today=dayKey(new Date());const groups=new Map();const add=(k,s)=>{if(!groups.has(k))groups.set(k,new Set());groups.get(k).add(s);};
+ const slotG=new Map(),locG=new Map(),moreG=new Map();const addTo=(m,k,s)=>{if(!m.has(k))m.set(k,new Set());m.get(k).add(s);};
+ let matched=0,waiting=0,missing=0,braid=0;const googleClicks=new Map();C.forEach(c=>{if(c.date>=state.from&&c.date<=state.to)googleClicks.set(c.type,(googleClicks.get(c.type)||0)+1);});
+ sess.forEach((x,s)=>{if(!x.gc){if(x.gb||x.wb){braid++;add('iPhone app click (Google gives no per-click detail)',s);}return;}const c=C.get(x.gc);
+  if(!c){if(dayKey(x.ts)>=dayKey(new Date(Date.now()-864e5))){waiting++;add('Waiting for Google (clicked today or yesterday)',s);}else{missing++;add('Not in Google\'s report',s);}return;}
+  matched++;add(partName(c.type),s);addTo(slotG,(SLOT_LABEL[c.slot]||c.slot||'?')+' · '+partName(c.type),s);
+  if(c.type==='LOCATION_EXPANSION'||c.type==='GET_DIRECTIONS'){const id=c.lop||'';addTo(locG,(ID_NAME[id]||(id?'location '+id:'unknown'))+(GEO[id]?' → nearest clinic '+({saket:'Saket',gk:'Greater Kailash',safdarjung:'Safdarjung Enclave',vasant:'Vasant Kunj',dwarka:'Dwarka'}[GEO[id]]||GEO[id]):''),s);}
+  if(c.page&&c.page!==1)addTo(moreG,'Results page '+c.page,s);if(x.ext)addTo(moreG,'Clicked asset id '+x.ext,s);if(x.dm)addTo(moreG,'Device model: '+x.dm,s);});
+ const rowsOf=(m,sortByVisits)=>[...m.entries()].map(([k,ss])=>{const s=metrics(ev.filter(e=>ss.has(e.session)));return [k,s.n,s.leadSessions,s.calls,s.wa,s.bookings,s.dirOnly,pct(s.leadSessions,s.n)];}).sort((a,b)=>b[1]-a[1]);
+ const head=['Visits','People who got in touch','Calls','WhatsApp','Bookings','Directions only','Lead rate'];
+ googleClicks.forEach((n,t)=>{const k=partName(t);if(!groups.has(k))groups.set(k,new Set());});
+ const partRows=rowsOf(groups).map(r=>{const t=Object.keys(PART_LABEL).find(k=>PART_LABEL[k]===r[0]);const gc=t?googleClicks.get(t)||0:0;return [r[0],gc||'–',...r.slice(1),gc?pct(r[1],gc):'–'];});
+ table('#dc-parts',['Part of the ad','Google clicks (all)',...head,'Clicks that reached our page'],partRows,{bar:0});
+ table('#dc-parts-slot',['Where the ad was · part clicked',...head],rowsOf(slotG));
+ const locRows=rowsOf(locG).slice(0,15);if(locRows.length)table('#dc-parts-loc',['Location clicks: where the searcher was',...head],locRows);else $('#dc-parts-loc').innerHTML='';
+ const moreRows=rowsOf(moreG).slice(0,15);if(moreRows.length)table('#dc-parts-more',['More Google detail',...head],moreRows);else $('#dc-parts-more').innerHTML='';
+ const tile=(l,v,d)=>`<div class="tile"><div class="label">${l}</div><div class="value">${v}</div><div class="delta">${d||''}</div></div>`;
+ const locVisits=(groups.get(PART_LABEL.LOCATION_EXPANSION)||new Set()).size;
+ $('#dc-parts-tiles').innerHTML=[tile('Visits with a click id',fmt(withId),pct(withId,sess.size)+' of Google visits'),tile('Matched with Google',fmt(matched),waiting?fmt(waiting)+' waiting for Google':''),tile('Came from the location in the ad',fmt(locVisits),matched?pct(locVisits,matched)+' of matched visits':''),tile('No detail available',fmt(missing+braid),braid?fmt(braid)+' iPhone app clicks':'')].join('');
+ src.textContent=`Google click report ${from} to ${state.to}: ${fmt(C.size)} Delhi ad clicks. "Google clicks (all)" includes the many clicks that open Maps or call and never reach our pages.`;}
 const CT={call:/^calls?$|clicks?-to-call|click to call/,dir:/direction/,sheet:/location detail|location expansion|get location/,site:/^headline|^website|url click|^sitelink/,msg:/message/};
 function renderMaps(A,P,m,pm){const card=$('#dc-maps-card');const ct=A.filter(r=>r.kind==='click_type'),loc=A.filter(r=>r.kind==='local');if(!ct.length&&!loc.length){card.hidden=true;return;}card.hidden=false;
  const sum=(rows,f)=>rows.reduce((s,r)=>s+(f(r)||0),0);const by=(rows,re)=>sum(rows.filter(r=>re.test(r.key)),r=>r.clicks);
