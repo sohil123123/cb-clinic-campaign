@@ -113,10 +113,10 @@ def T(key, *a):
         'clinic_desc': lambda: meta_description(c['short'] + ', Delhi'),
         'clinic_headline': lambda: 'Physiotherapy Clinic in ' + c['short'] + ', Delhi: Pain Relief and Movement Recovery',
         'cover': lambda: 'Advanced Physio Care for<br>Pain &amp; Movement Recovery',
-        'central_title': lambda: CENTRAL_TITLE,
-        'central_h1': lambda: '<h1 class="serif-line wrap2">5 Physiotherapy Clinics in Delhi, <em>One Standard of Care.</em></h1>',
+        'central_title': lambda: 'Delhi\'s Best Physiotherapy Clinics Near You in ' + c + ' | CB Physiotherapy',
+        'central_h1': lambda: '<h1 class="serif-line wrap2">Delhi&#8217;s Best Physiotherapy Clinics <em>Near You in&#8230;</em></h1>',
         'central_desc': lambda: meta_description('Delhi'),
-        'central_headline': lambda: None,
+        'central_headline': lambda: 'Delhi\'s Best Physiotherapy Clinics Near You in ' + c,
     }[key]()
 
 
@@ -379,7 +379,8 @@ location.replace(R.prefix+slug+'/?'+q.toString()+location.hash);
     return js % json.dumps(rules, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
 
-CENTRAL_TITLE = 'Best Physiotherapy Clinics in Delhi Near You | First Consultation Free | CB Physiotherapy'
+def places(cs):
+    return ', '.join(c['short'] for c in cs[:-1]) + ' & ' + cs[-1]['short']
 
 
 def build_central(d):
@@ -436,14 +437,14 @@ def build_central(d):
            'availableService': [{'@type': 'MedicalTherapy', 'name': n} for n in SERVICES],
            'aggregateRating': {'@type': 'AggregateRating', 'ratingValue': rating, 'reviewCount': total, 'bestRating': 5},
            'department': [{'@id': page_url(c) + '#clinic'} for c in cs], 'parentOrganization': {'@id': ORG_ID}, 'sameAs': ['https://cbphysiotherapy.in/']}
-    headline = T('central_headline') or '5 Physiotherapy Clinics in Delhi, One Standard of Care: ' + ', '.join(c['short'] for c in cs[:-1]) + ' and ' + cs[-1]['short']
-    wp = webpage_ld(page, T('central_title'), T('central_desc'), page + '#org', SITE + hero['src']); wp['headline'] = headline; wp.pop('breadcrumb', None)
+    headline = T('central_headline', places(cs)) or '5 Physiotherapy Clinics in Delhi, One Standard of Care: ' + ', '.join(c['short'] for c in cs[:-1]) + ' and ' + cs[-1]['short']
+    wp = webpage_ld(page, T('central_title', places(cs)), T('central_desc'), page + '#org', SITE + hero['src']); wp['headline'] = headline; wp.pop('breadcrumb', None)
     ld = {'@context': 'https://schema.org', '@graph': [ORG_LD, wp, org] + [clinic_ld(d, c, with_staff=False) for c in cs] + [nearest_faq(faq_ld(d, 'Delhi', CENTRAL_DISPLAY), d, cs)]}
     data['cond'] = {'rules': ROUTING['conditions'], 'priority': ROUTING.get('condition_priority', ['rehab', 'spine', 'joint', 'other'])}
     repl = common(d, hero, data, round(lat, 5), round(lng, 5))
     repl.update({
         'HEAD_SCRIPT': routing_script(d), 'TOP_STRIP': '', 'ROBOTS': 'noindex, follow', 'PLACENAME': 'New Delhi', 'AREA_META': 'delhi',
-        'TITLE': e(T('central_title')), 'NEAREST_Q': 'Which clinic is nearest to me?', 'COVER_TITLE': T('cover'), 'NEAREST_TEXT': e(nearest_text(d, cs)), 'DESCRIPTION': e(T('central_desc')), 'CARE_HEADING': 'Get Best Physiotherapy in Delhi for&#8230;',
+        'TITLE': e(T('central_title', places(cs))), 'NEAREST_Q': 'Which clinic is nearest to me?', 'COVER_TITLE': T('cover'), 'NEAREST_TEXT': e(nearest_text(d, cs)), 'DESCRIPTION': e(T('central_desc')), 'CARE_HEADING': 'Get Best Physiotherapy in Delhi for&#8230;',
         'CANONICAL': page, 'OG_IMAGE': SITE + hero['src'], 'FULL': 'CB Physiotherapy Clinics, Delhi', 'CALL_CONFIG': call_config(d.get('central_ads_call_label'), CENTRAL_DISPLAY), 'COVER_BLOCK': '<p class="title eyebrow"><span>Delhi&#8217;s Trusted Physio Network</span><b><i aria-hidden="true"></i>5+ Clinics</b></p>', 'COVER_TAG': '', 'H1': T('central_h1'), 'SHORT': 'Delhi', 'ID': 'delhi', 'TEL': CENTRAL_TEL, 'PHONE_DISPLAY': CENTRAL_DISPLAY,
         'PLACE_LINE': pills,
         'RATING': str(rating), 'COUNT_FMT': fmt_count(total), 'RATING_SUFFIX': ', 5 clinics', 'COVER_BADGE': '<span class="cl5">' + PIN + '5 Delhi Clinics</span>', 'GOOGLE_URL': '#clinics',
