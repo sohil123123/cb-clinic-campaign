@@ -15,18 +15,25 @@
  const ctx={page:location.pathname.replace(/index\.html$/,''),area:document.body.dataset.area||'delhi',area_source:document.body.dataset.areaSource||'',device:innerWidth<=700?'mobile':'desktop',referrer,
   utm_source:params.get('utm_source')||'',utm_medium:params.get('utm_medium')||'',utm_campaign:params.get('utm_campaign')||'',utm_term:params.get('utm_term')||'',utm_content:params.get('utm_content')||'',gclid:params.has('gclid')?1:0};
 
+ // ---- clock check: some phones run hours fast or slow ----
+ // Event times come from the visitor's clock. Read the server's Date header once and
+ // correct times by the difference when it is over two minutes.
+ let skew=0;
+ try{fetch(location.pathname,{method:'HEAD',cache:'no-store'}).then(r=>{const d=Date.parse(r.headers.get('date')||'');if(d){const s=d-Date.now();if(Math.abs(s)>12e4)skew=s;}}).catch(()=>{});}catch(_){}
+ const stamp=t=>new Date(t+skew).toISOString();
+
  // ---- transport: batch, then beacon ----
  const queue=[];let timer=null;
  function flush(final){
   if(!queue.length)return;
-  const batch=queue.splice(0,25),body=JSON.stringify({v:1,visitor,session,sent_at:new Date().toISOString(),events:batch});
+  const batch=queue.splice(0,25).map(({_t,...e})=>({...e,ts:stamp(_t)})),body=JSON.stringify({v:1,visitor,session,sent_at:stamp(Date.now()),events:batch});
   if(debug)console.log('[cb-analytics]',batch);
   if(!endpoint)return;
   if(final&&navigator.sendBeacon&&navigator.sendBeacon(endpoint,body))return; // text/plain: no preflight
   fetch(endpoint,{method:'POST',body,keepalive:true,mode:'cors',credentials:'omit',headers:{'Content-Type':'text/plain;charset=UTF-8'}}).catch(()=>{});
   if(queue.length)flush(final);
  }
- function track(event,props){queue.push({event,ts:new Date().toISOString(),...ctx,props:props||{}});clearTimeout(timer);timer=setTimeout(()=>flush(false),2500);}
+ function track(event,props){queue.push({event,_t:Date.now(),...ctx,props:props||{}});clearTimeout(timer);timer=setTimeout(()=>flush(false),2500);}
  window.cbTrack=track;
 
  // ---- engagement: active time and scroll depth ----
