@@ -22,22 +22,27 @@ jobs:
           for i in 1 2 3 4; do ssh-keyscan -T 15 -p "$PORT" -H "$HOST" > ~/.ssh/known_hosts 2>/dev/null; [ -s ~/.ssh/known_hosts ] && break; sleep 8; done
           ssh -i ~/.ssh/deploy_key -p "$PORT" -o StrictHostKeyChecking=yes -o ConnectTimeout=20 "$USER_NAME@$HOST" 'bash -s' 2>/dev/null <<'SH'
           cd ~/physio-assist/run || exit 1
-          echo "log bytes: $(stat -c %s app.log), last written $(( ($(date +%s) - $(stat -c %Y app.log)) / 60 )) minutes ago"
+          echo "log last written $(( ($(date +%s) - $(stat -c %Y app.log)) / 60 )) minutes ago"
           awk '
           function kind(s) { s=tolower(s)
-            if (s ~ /insufficient_quota|no credits|402/) return "no credit"
-            if (s ~ /invalid_api_key|authentication|response: 40[13]|incorrect api key/) return "key refused"
-            if (s ~ /429|rate.?limit/) return "too many requests"
+            if (s ~ /quota|no credits|billing/) return "no credit"
+            if (s ~ /incorrect api key|invalid_api_key|authentication|response: 40[13]/) return "key refused"
+            if (s ~ /missing scopes|insufficient permissions/) return "key lacks permission"
+            if (s ~ /does not exist|do not have access|model_not_found/) return "model not available to this account"
+            if (s ~ /must be verified/) return "organization not verified"
+            if (s ~ /deactivated|suspended|not active/) return "account not active"
+            if (s ~ /country|region/) return "region not supported"
+            if (s ~ /rate limit|429/) return "too many requests"
+            if (s ~ /unsupported|not supported|invalid_request|invalid schema|unknown parameter/) return "request rejected"
             if (s ~ /timeout|timed out|aborted/) return "timeout"
-            if (s ~ /response: 5|50[0-4]|server_error|overloaded/) return "service error"
-            if (s ~ /response: 4|40[04]|invalid_request/) return "request rejected"
-            if (s ~ /closed [0-9]+/) { match(s, /closed [0-9]+/); return substr(s, RSTART, RLENGTH) }
-            if (s ~ /fetch failed|econn|enotfound|socket|network/) return "connection failed"
-            if (s ~ /reply |json|expected|too_small|no answer/) return "unusable answer"
+            if (s ~ /server_error|overloaded|had an error/) return "service error"
+            if (s ~ /fetch failed|econn|enotfound|socket/) return "connection failed"
+            if (s ~ /^: *\[|invalid_type|too_small|reply |not json|no answer/) return "unusable answer"
             return "other" }
-          /is running on port/ { run++; next }
-          { p=""; n=split("live realtime stopped|live clips stopped|note-taking delayed|last check of notes failed|finishing the notes failed|second listen unavailable|reading for warning signs|second reading for warning signs|reasoning delayed|session step failed|safety check failed|request failed", a, "|")
-            for (i=1;i<=n;i++) if (index($0, a[i])==1) p=a[i]
-            if (p) c[run "\t" p ": " kind(substr($0, length(p)+1))]++ }
-          END { print "starts: " run; for (k in c) { split(k, x, "\t"); print (x[1]==run ? "since the last start" : "before (start " x[1] ")") " | " x[2] " x " c[k] } }' app.log | sort
+          function done() { if (p) { k=run "\t" p ": " kind(b); c[k]++; last=kind(b) } p=""; b="" }
+          /is running on port/ { done(); run++; next }
+          { q=""; n=split("live realtime stopped|live clips stopped|note-taking delayed|last check of notes failed|finishing the notes failed|second listen unavailable|reading for warning signs delayed|reading for warning signs failed|second reading for warning signs failed|reasoning delayed|session step failed|safety check failed|request failed", a, "|")
+            for (i=1;i<=n;i++) if (index($0, a[i])==1) q=a[i]
+            if (q) { done(); p=q; b=substr($0, length(q)+1) } else if (p) b=b " " $0 }
+          END { done(); print "starts: " run; print "newest error: " last; for (k in c) { split(k, x, "\t"); print (x[1]==run ? "since the last start" : "before (start " x[1] ")") " | " x[2] " x " c[k] } }' app.log | sort
           SH
