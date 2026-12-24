@@ -28,7 +28,7 @@ jobs:
             if (s ~ /quota|no credits|billing/) return "no credit"
             if (s ~ /incorrect api key|invalid_api_key|authentication|response: 40[13]/) return "key refused"
             if (s ~ /missing scopes|insufficient permissions/) return "key lacks permission"
-            if (s ~ /does not exist|do not have access|model_not_found/) return "model not available to this account"
+            if (s ~ /does not exist|do(es)? not have access|model_not_found/) return "model not available to this account"
             if (s ~ /must be verified/) return "organization not verified"
             if (s ~ /deactivated|suspended|not active/) return "account not active"
             if (s ~ /country|region/) return "region not supported"
@@ -39,10 +39,12 @@ jobs:
             if (s ~ /fetch failed|econn|enotfound|socket/) return "connection failed"
             if (s ~ /^: *\[|invalid_type|too_small|reply |not json|no answer/) return "unusable answer"
             return "other" }
-          function done() { if (p) { k=run "\t" p ": " kind(b); c[k]++; last=kind(b) } p=""; b="" }
+          function shape(s,  i,n,w,o) { s=tolower(s); gsub(/[^a-z_]+/, " ", s); n=split(s, w, " "); for (i=1;i<=n&&i<=40;i++) o=o (w[i] in ok ? w[i] : "_") " "; return o }
+          BEGIN { m=split("a an the is are was not no to of in on at for with by and or does do have has access model project organization your you must be this that it can cannot could unable reply answer failed error message code type param null invalid request unsupported value parameter supported argument convert bytestring character index because greater than string header key api openai status incomplete max output tokens content filter blocked policy allowed permission permissions denied ip address limit reached exceeded current plan please check verified unexpected token json end input undefined read properties reading function column relation exist exists syntax null duplicate constraint violates database connection terminated closed regular expression flags group nothing repeat unterminated temporarily unavailable retry again contact support help account inactive archived disabled expired revoked found server internal html doctype cloudflare forbidden unauthorized bad gateway schema response format reasoning effort none", ww, " "); for (i=1;i<=m;i++) ok[ww[i]]=1 }
+          function done() { if (p) { e++; if (kind(b)=="other") { sh[shape(b)]++ } k=run "\t" p ": " kind(b); c[k]++; last=kind(b) } p=""; b="" }
           /is running on port/ { done(); run++; next }
           { q=""; n=split("live realtime stopped|live clips stopped|note-taking delayed|last check of notes failed|finishing the notes failed|second listen unavailable|reading for warning signs delayed|reading for warning signs failed|second reading for warning signs failed|reasoning delayed|session step failed|safety check failed|request failed", a, "|")
             for (i=1;i<=n;i++) if (index($0, a[i])==1) q=a[i]
             if (q) { done(); p=q; b=substr($0, length(q)+1) } else if (p) b=b " " $0 }
-          END { done(); print "starts: " run; print "newest error: " last; for (k in c) { split(k, x, "\t"); print (x[1]==run ? "since the last start" : "before (start " x[1] ")") " | " x[2] " x " c[k] } }' app.log | sort
+          END { done(); print "starts: " run; print "newest error: " last; for (k in sh) print "since shape x " sh[k] ": " k; for (k in c) { split(k, x, "\t"); print (x[1]==run ? "since the last start" : "before (start " x[1] ")") " | " x[2] " x " c[k] } }' app.log | sort
           SH
