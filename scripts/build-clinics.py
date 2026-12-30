@@ -129,6 +129,12 @@ def T(key, *a):
     }[key]()
 
 
+def other_clinics(c, cs):
+    """Clinic pages: links to the other four clinic pages, under the rating."""
+    links = ''.join(f'<li><a href="{path(o["slug"])}" data-switch="{o["id"]}">{PIN}{e(o["short"])}</a></li>' for o in cs if o['id'] != c['id'])
+    return f'<div class="other-cl"><span>Other clinics</span><ul class="clinic-pills" aria-label="Our other clinics">{links}</ul></div>'
+
+
 def path(slug):
     return f'/{V["prefix"]}{slug}/'
 
@@ -339,7 +345,7 @@ def build_clinic(d, c):
         'TITLE': e(T('clinic_title', c)), 'DESCRIPTION': e(T('clinic_desc', c)), 'CARE_HEADING': 'Get Best Physiotherapy in ' + e(c['short']) + ' for&#8230;', 'CANONICAL': page, 'OG_IMAGE': SITE + c['hero']['src'],
         'FULL': e(c['full']), 'CALL_CONFIG': call_config(c.get('ads_call_label'), c['phone_display']), 'COVER_BLOCK': '<p class="title eyebrow"><span>Delhi&#8217;s Trusted Physio Network</span><b><i aria-hidden="true"></i>' + e(c['short']) + '</b></p>', 'COVER_TAG': '', 'H1': T('clinic_h1', c), 'COVER_TITLE': T('cover'), 'NEAREST_Q': f"Where is the clinic in {e(c['short'])}?", 'NEAREST_TEXT': e(clinic_where_text(d, c)), 'SHORT': e(c['short']), 'ID': c['id'], 'TEL': c['tel'], 'PHONE_DISPLAY': c['phone_display'],
         'PLACE_LINE': f'<p class="where"><a href="{maps_url(c)}" target="_blank" rel="noopener" data-map="{c["id"]}">{PIN}<b>{e(c.get("hero_where", c["where"]))}</b><span>Directions</span></a></p>',
-        'RATING': str(c['rating']), 'COUNT_FMT': fmt_count(c['count']), 'RATING_SUFFIX': '', 'COVER_BADGE': '', 'GOOGLE_URL': google_url(c),
+        'OTHER_CLINICS': other_clinics(c, d['clinics']), 'RATING': str(c['rating']), 'COUNT_FMT': fmt_count(c['count']), 'RATING_SUFFIX': '', 'COVER_BADGE': '', 'GOOGLE_URL': google_url(c),
         'TEAM_SECTION': team_section, 'REVIEWS_SUB': f'From the clinic\'s patient reviews. <a href="{google_url(c)}" target="_blank" rel="noopener" data-reviews>Read all {fmt_count(c["count"])} on Google</a>.',
         'HERE_SECTION': here_section, 'OTHERS_BLOCK': f'<p class="sub-line">Other CB Physiotherapy clinics in Delhi</p><div class="others">{others}</div>',
         'FOOTER_LINE': f'<b>{e(c["full"])}</b>, {e(c["address"])}. Open {hours_label(d)}. Phone <a href="tel:{c["tel"]}">{c["phone_display"]}</a>. Central line <a href="tel:{CENTRAL_TEL}">{CENTRAL_DISPLAY}</a>. One of five CB Physiotherapy clinics in Delhi. <a href="{e(c["page"])}" rel="noopener">Clinic profile on cbphysiotherapy.in</a>.',
@@ -464,7 +470,7 @@ def build_central(d):
         'TITLE': e(T('central_title', places(cs))), 'NEAREST_Q': 'Which clinic is nearest to me?', 'COVER_TITLE': T('cover'), 'NEAREST_TEXT': e(nearest_text(d, cs)), 'DESCRIPTION': e(T('central_desc')), 'CARE_HEADING': 'Get Best Physiotherapy in Delhi for&#8230;',
         'CANONICAL': page, 'OG_IMAGE': SITE + hero['src'], 'FULL': 'CB Physiotherapy Clinics, Delhi', 'CALL_CONFIG': call_config(d.get('central_ads_call_label'), CENTRAL_DISPLAY), 'COVER_BLOCK': '<p class="title eyebrow"><span>Delhi&#8217;s Trusted Physio Network</span><b><i aria-hidden="true"></i>5+ Clinics</b></p>', 'COVER_TAG': '', 'H1': T('central_h1'), 'SHORT': 'Delhi', 'ID': 'delhi', 'TEL': CENTRAL_TEL, 'PHONE_DISPLAY': CENTRAL_DISPLAY,
         'PLACE_LINE': pills,
-        'RATING': str(rating), 'COUNT_FMT': fmt_count(total), 'RATING_SUFFIX': ', 5 clinics', 'COVER_BADGE': '<span class="cl5">' + PIN + '5 Delhi Clinics</span>', 'GOOGLE_URL': '#clinics',
+        'OTHER_CLINICS': '', 'RATING': str(rating), 'COUNT_FMT': fmt_count(total), 'RATING_SUFFIX': ', 5 clinics', 'COVER_BADGE': '<span class="cl5">' + PIN + '5 Delhi Clinics</span>', 'GOOGLE_URL': '#clinics',
         'TEAM_SECTION': team_section, 'REVIEWS_SUB': 'From patient reviews published for each clinic. Ratings and all reviews are on each clinic\'s Google profile below.',
         'HERE_SECTION': here_section, 'OTHERS_BLOCK': '', 'CLINIC_FIELD': clinic_field, 'SOURCE': 'google-ads-delhi-landing',
         'FOOTER_LINE': f'<b>CB Physiotherapy, Delhi</b>. Five clinics: ' + ', '.join(f'<a href="{path(c["slug"])}" data-book data-clinic="{c["id"]}" data-place="footer">{e(c["short"])}</a>' for c in cs) + f'. Open {hours_label(d)}. Central line <a href="tel:{CENTRAL_TEL}">{CENTRAL_DISPLAY}</a>. <a href="https://cbphysiotherapy.in/" rel="noopener">cbphysiotherapy.in</a>.',
