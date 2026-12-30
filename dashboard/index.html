@@ -605,8 +605,8 @@ function renderLayout(ev){
  $('#ly-sections').innerHTML=SECTIONS.map(([id,label],i)=>`<li><span class="name">${label}</span><span class="track"><span class="fill" style="width:${rate(seen(id),a.n)*100}%;background:${i<4?'var(--seq-550)':'var(--seq-350)'}"></span></span><span class="num">${pct(seen(id),a.n)}</span></li>`).join('');
  hbars('#ly-exit',a.exits,k=>(SECTIONS.find(s=>s[0]===k)||[k,k])[1]);
  hbars('#ly-bookplace',a.bookPlace,placeName);hbars('#ly-callplace',a.callPlace,placeName);hbars('#ly-waplace',a.waPlace,placeName);
- const cIds=['spine','joint','rehab','other'];const cRows=cIds.map(c=>[CONCERNS[c],a.concernByPlace.get(c+'|hero')||0,a.concernByPlace.get(c+'|care_card')||0,(a.concernByPlace.get(c+'|hero')||0)+(a.concernByPlace.get(c+'|care_card')||0)]);
- table('#ly-concerns',['Concern','Hero button','Care card button','Total'],cRows);
+ const cIds=['spine','joint','rehab','other'];const cp=(c,k)=>a.concernByPlace.get(c+'|'+k)||0;const cRows=cIds.map(c=>[CONCERNS[c],cp(c,'hero_icons'),cp(c,'care_tabs'),cp(c,'hero')+cp(c,'care_card'),cp(c,'hero_icons')+cp(c,'care_tabs')+cp(c,'hero')+cp(c,'care_card')]);
+ table('#ly-concerns',['Concern','Photo icons','Care tabs','Older buttons','Total'],cRows);
  const buckets=[['Under 10 s',0,10],['10 to 30 s',10,30],['30 to 60 s',30,60],['1 to 3 min',60,180],['Over 3 min',180,1e9]];const bm=new Map();buckets.forEach(([l,lo,hi])=>bm.set(l,a.ttfa.filter(t=>t>=lo&&t<hi).length));
  $('#ly-ttfa').innerHTML=buckets.map(([l])=>{const v=bm.get(l);return `<li><span class="name">${l}</span><span class="track"><span class="fill" style="width:${rate(v,Math.max(1,...bm.values()))*100}%"></span></span><span class="num">${fmt(v)}<span class="pct">${pct(v,a.ttfa.length)}</span></span></li>`;}).join('');
  $('#ly-ttfa-med').textContent=a.ttfa.length?`Median ${Math.round(a.ttfaMedian)} s · ${pct(a.ttfa.length,a.n)} of visits took any action`:'No actions in this range';

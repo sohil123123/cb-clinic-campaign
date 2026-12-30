@@ -103,6 +103,10 @@ h1.title{margin:0}
 .cover .title.eyebrow span{white-space:nowrap}.cover .title{display:block;font-size:25px;font-weight:600;letter-spacing:-.02em;line-height:1.1}.cover .title.one{white-space:nowrap;font-size:clamp(17px,5.4vw,25px)}
 .cover .tagline{display:block;margin-top:2px;font-family:"Fraunces","Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-variation-settings:"opsz" 60;font-size:22px;line-height:1.15;letter-spacing:-.01em;color:#fff}
 .cover .tagline em{font-style:italic;color:var(--lime)}
+.cover-icons{display:flex;justify-content:space-between;gap:6px;border-top:1px solid rgba(255,255,255,.3);padding-top:9px}
+.cover-icons a{display:inline-flex;align-items:center;gap:6px;padding:4px 0;color:#fff;text-decoration:none;font-family:"Instrument Sans",system-ui,sans-serif;font-size:14.5px;font-weight:600;line-height:1;white-space:nowrap}
+.cover-icons svg{width:26px;height:26px;flex:none;color:var(--lime)}
+@media(max-width:359px){.cover-icons a{font-size:13px;gap:4px}.cover-icons svg{width:22px;height:22px}}
 .intro h1.serif-line{max-width:none;font-size:20px;white-space:nowrap;letter-spacing:-.015em}
 .intro h1.serif-line.wrap2{white-space:normal;font-size:22px;line-height:1.25}
 .intro h1.serif-line.wrap2 em{white-space:nowrap}
@@ -394,7 +398,7 @@ dialog#book-dialog .form,dialog#book-dialog .done{margin:0;padding:20px var(--gu
   <img src="{{HERO_SRC}}"{{HERO_SRCSET_ATTR}} width="{{HERO_W}}" height="{{HERO_H}}" alt="Inside {{FULL}}" fetchpriority="high" decoding="async">
   <div class="fees-line old"><a href="#pricing" data-price-chip class="fc"><span class="fc-top">AI Assessment <b class="free">Free</b></span><span class="fc-sub">Sessions ₹999 to ₹1,499</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div>
   <figcaption>
-   <span class="title{{COVER_CLASS}}">{{COVER_TITLE}}</span>
+   {{COVER_CAPTION}}
 {{COVER_TAG}}  </figcaption>
  </figure>
 
@@ -643,6 +647,7 @@ dialog#book-dialog .form,dialog#book-dialog .done{margin:0;padding:20px var(--gu
   document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===c)));current=c;
   if(fromClick){requestAnimationFrame(()=>{const y=$('#care-heading').getBoundingClientRect().bottom+scrollY-58+2;scrollTo({top:Math.max(0,y),behavior:'smooth'});});}}
  document.addEventListener('click',e=>{const a=e.target.closest('[data-price-chip]');if(!a)return;e.preventDefault();const t=$('#pricing h2')||$('#pricing');if(t){const go=b=>scrollTo({top:t.getBoundingClientRect().top+scrollY-76,behavior:b});go('smooth');setTimeout(()=>{const off=t.getBoundingClientRect().top-76;if(Math.abs(off)>6)go('smooth');},900);}push({event:'price_chip_click'});});
+ document.querySelectorAll('[data-hero-c]').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();const c=a.dataset.heroC;const b=document.querySelector('.seg button[data-c="'+c+'"]');const con=b?b.dataset.concern:c;chosen=true;render(c,true);push({event:'concern_selected',concern:con,placement:'hero_icons',icon:a.dataset.icon});ga('concern_selected',{concern:con});}));
  document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{chosen=true;render(b.dataset.c,true);setTimeout(()=>window.cbOpenBook&&window.cbOpenBook({place:'care_tabs'}),450);push({event:'concern_selected',concern:b.dataset.concern,placement:'care_tabs'});ga('concern_selected',{concern:b.dataset.concern});}));
 
  // Gentle call-back nudge: once per visit, after 40s or once pricing is seen; never if the visitor already engaged or dismissed it.
