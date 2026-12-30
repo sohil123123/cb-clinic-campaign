@@ -1,8 +1,8 @@
 {
  "whatsapp": "919821966696",
  "central_phone": "01140846393",
- "hours": "9am to 8pm",
- "hours_short": "9am to 8pm",
+ "hours": "every day, 9am to 8pm on weekdays and 10am to 7pm on Saturday and Sunday",
+ "hours_short": "Mon to Fri 9am to 8pm, Sat and Sun 10am to 7pm",
  "open_hour": 9,
  "close_hour": 20,
  "central_team": [
@@ -858,5 +858,7 @@
    "ads_call_label": "7e8aCI2iqsEdEM-e1KEB"
   }
  ],
- "central_ads_call_label": "XyuTCIijqsEdEM-e1KEB"
+ "central_ads_call_label": "XyuTCIijqsEdEM-e1KEB",
+ "weekend_open_hour": 10,
+ "weekend_close_hour": 19
 }

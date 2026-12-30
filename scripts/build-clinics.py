@@ -36,7 +36,7 @@ with open(os.path.join(ROOT, 'geo-clinics.json'), encoding='utf-8') as f:
 
 e = html.escape
 fmt_count = lambda n: f'{n:,}'
-hours_label = lambda d: d.get('hours', '9am to 8pm')
+hours_label = lambda d: d.get('hours', 'every day, 9am to 8pm on weekdays and 10am to 7pm on Saturday and Sunday')
 
 
 def open_label(d):
@@ -47,6 +47,15 @@ def open_label(d):
 def close_label(d):
     h = d.get('close_hour', 20)
     return f'{h}am' if h < 12 else (f'{h - 12}pm' if h > 12 else '12pm')
+
+
+def hour_label(h):
+    return f'{h}am' if h < 12 else (f'{h - 12}pm' if h > 12 else '12pm')
+
+
+def week_hours(d):
+    wo, wc = d.get('weekend_open_hour', 10), d.get('weekend_close_hour', 19)
+    return {'wk_open_hour': wo, 'wk_close_hour': wc, 'wk_open_label': hour_label(wo), 'wk_close_label': hour_label(wc)}
 
 
 def maps_url(c):
@@ -155,11 +164,11 @@ def review_ld(rows):
 
 def nearest_text(d, cs):
     where = '; '.join(f"{c['short']} ({c['nearby']})" for c in cs)
-    return f'CB Physiotherapy has five physiotherapy clinics in Delhi: {where}. All are open {hours_label(d)} every day, with the same fees and the same assessment. Choose the one closest to you, or request a call back and we will suggest the nearest clinic.'
+    return f'CB Physiotherapy has five physiotherapy clinics in Delhi: {where}. All are open {hours_label(d)}, with the same fees and the same assessment. Choose the one closest to you, or request a call back and we will suggest the nearest clinic.'
 
 
 def clinic_where_text(d, c):
-    return f"{c['full']} is at {c['address']}. Open {hours_label(d)}, every day. Tap Directions for Google Maps, or call {c['phone_display']} and we will guide you."
+    return f"{c['full']} is at {c['address']}. Open {hours_label(d)}. Tap Directions for Google Maps, or call {c['phone_display']} and we will guide you."
 
 
 def clinic_where_faq(faq, d, c):
@@ -179,7 +188,7 @@ def faq_ld(d, place, phone_display, decomp=True):
         {'@type': 'Question', 'name': f'Do I need a doctor\'s referral for physiotherapy at CB Physiotherapy {place}?',
          'acceptedAnswer': {'@type': 'Answer', 'text': 'No. You can book directly. If you already have a prescription, scans or surgery notes, bring them and your physiotherapist will work from them.'}},
         {'@type': 'Question', 'name': f'Can I get a same-day physiotherapy appointment in {place}?',
-         'acceptedAnswer': {'@type': 'Answer', 'text': f'Usually yes. The clinics are open {hours_label(d)} every day. Call {phone_display} or request a call back and we will give you the next free slot.'}},
+         'acceptedAnswer': {'@type': 'Answer', 'text': f'Usually yes. The clinics are open {hours_label(d)}. Call {phone_display} or request a call back and we will give you the next free slot.'}},
         {'@type': 'Question', 'name': 'How many physiotherapy sessions will I need?',
          'acceptedAnswer': {'@type': 'Answer', 'text': 'You get an estimate at the end of the first visit, in your Recovery Plan Report. Most back, neck and joint problems settle in six to ten sessions; post-surgery rehab follows the surgeon\'s timeline.'}},
         {'@type': 'Question', 'name': 'What does the first physiotherapy visit cost?',
@@ -221,8 +230,10 @@ def clinic_ld(d, c, with_staff=True):
                     'addressRegion': 'Delhi', 'postalCode': c['postcode'], 'addressCountry': 'IN'},
         'geo': {'@type': 'GeoCoordinates', 'latitude': lat, 'longitude': lng},
         'hasMap': google_url(c), 'sameAs': [c['page'], google_url(c)],
-        'openingHoursSpecification': [{'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-                                       'opens': f'{d.get("open_hour", 9):02d}:00', 'closes': f'{d.get("close_hour", 20):02d}:00'}],
+        'openingHoursSpecification': [{'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+                                       'opens': f'{d.get("open_hour", 9):02d}:00', 'closes': f'{d.get("close_hour", 20):02d}:00'},
+                                      {'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Saturday', 'Sunday'],
+                                       'opens': f'{d.get("weekend_open_hour", 10):02d}:00', 'closes': f'{d.get("weekend_close_hour", 19):02d}:00'}],
         'areaServed': [{'@type': 'Place', 'name': n + ', Delhi'} for n in [c['short']] + c['near']],
         'aggregateRating': {'@type': 'AggregateRating', 'ratingValue': c['rating'], 'reviewCount': c['count'], 'bestRating': 5},
         'parentOrganization': {'@id': ORG_ID}, 'brand': {'@id': ORG_ID}, 'isAcceptingNewPatients': True,
@@ -310,14 +321,14 @@ def build_clinic(d, c):
     metro = f'<p class="small muted">Nearest metro: {e(c["metro"])}.</p>' if c.get('metro') else ''
     here_section = (
         f'<h2>Getting here</h2><p>{here_text}</p><div class="here">'
-        f'<p class="addr"><b>{e(c["full"])}</b><br>{e(c["address"])}<br>Open {hours_label(d)}, every day. Phone <a href="tel:{c["tel"]}" data-call="{c["id"]}">{c["phone_display"]}</a>.</p>'
+        f'<p class="addr"><b>{e(c["full"])}</b><br>{e(c["address"])}<br>Open {hours_label(d)}. Phone <a href="tel:{c["tel"]}" data-call="{c["id"]}">{c["phone_display"]}</a>.</p>'
         f'<div class="map"><iframe title="Map of {e(c["full"])}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.openstreetmap.org/export/embed.html?bbox={bbox}&layer=mapnik&marker={lat}%2C{lng}"></iframe><a class="map-go" href="{maps_url(c)}" target="_blank" rel="noopener" data-map="{c["id"]}" aria-label="Open {e(c["full"])} in Google Maps"><span>Open in Google Maps</span></a></div>'
         f'<p class="small muted">Also serving</p><ul class="near">{"".join(f"<li>{e(n)}</li>" for n in near)}</ul>{metro}'
         f'<a class="btn quiet" href="{maps_url(c)}" target="_blank" rel="noopener" data-map="{c["id"]}">{PIN}Open in Google Maps</a></div>')
     others = ''.join(f'<a href="{path(o["slug"])}">{e(o["short"])}</a>' for o in d['clinics'] if o['id'] != c['id']) + f'<a href="{path("delhi")}?r=all">All five clinics</a>'
     data = {'mode': 'clinic', 'id': c['id'], 'short': c['short'], 'full': c['full'], 'wa_name': c['full'], 'at': 'at ' + c['short'], 'rv_at': c['short'],
             'tel': c['tel'], 'phone_display': c['phone_display'], 'whatsapp': d['whatsapp'], 'rating': c['rating'], 'count_fmt': fmt_count(c['count']),
-            'open_hour': d.get('open_hour', 9), 'close_hour': d.get('close_hour', 20), 'open_label': open_label(d), 'close_label': close_label(d), 'reviews': c['reviews'], 'clinic_names': {}, 'decomp': bool(c.get('decompression')), 'focus': V['focus'], 'central': path('delhi')}
+            'open_hour': d.get('open_hour', 9), 'close_hour': d.get('close_hour', 20), 'open_label': open_label(d), 'close_label': close_label(d), **week_hours(d), 'reviews': c['reviews'], 'clinic_names': {}, 'decomp': bool(c.get('decompression')), 'focus': V['focus'], 'central': path('delhi')}
     ld = {'@context': 'https://schema.org', '@graph': [ORG_LD, dict(webpage_ld(page_url(c), T('clinic_title', c), T('clinic_desc', c), page_url(c) + '#clinic', SITE + c['hero']['src']), headline=T('clinic_headline', c)), clinic_ld(d, c), clinic_where_faq(faq_ld(d, c['short'], c['phone_display'], bool(c.get('decompression'))), d, c),
           {'@type': 'BreadcrumbList', '@id': page_url(c) + '#breadcrumb', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'CB Physiotherapy Delhi', 'item': SITE + path('delhi')},
                                                            {'@type': 'ListItem', 'position': 2, 'name': c['full'], 'item': page}]}]}
@@ -331,7 +342,7 @@ def build_clinic(d, c):
         'RATING': str(c['rating']), 'COUNT_FMT': fmt_count(c['count']), 'RATING_SUFFIX': '', 'COVER_BADGE': '', 'GOOGLE_URL': google_url(c),
         'TEAM_SECTION': team_section, 'REVIEWS_SUB': f'From the clinic\'s patient reviews. <a href="{google_url(c)}" target="_blank" rel="noopener" data-reviews>Read all {fmt_count(c["count"])} on Google</a>.',
         'HERE_SECTION': here_section, 'OTHERS_BLOCK': f'<p class="sub-line">Other CB Physiotherapy clinics in Delhi</p><div class="others">{others}</div>',
-        'FOOTER_LINE': f'<b>{e(c["full"])}</b>, {e(c["address"])}. Open {hours_label(d)}, every day. Phone <a href="tel:{c["tel"]}">{c["phone_display"]}</a>. Central line <a href="tel:{CENTRAL_TEL}">{CENTRAL_DISPLAY}</a>. One of five CB Physiotherapy clinics in Delhi. <a href="{e(c["page"])}" rel="noopener">Clinic profile on cbphysiotherapy.in</a>.',
+        'FOOTER_LINE': f'<b>{e(c["full"])}</b>, {e(c["address"])}. Open {hours_label(d)}. Phone <a href="tel:{c["tel"]}">{c["phone_display"]}</a>. Central line <a href="tel:{CENTRAL_TEL}">{CENTRAL_DISPLAY}</a>. One of five CB Physiotherapy clinics in Delhi. <a href="{e(c["page"])}" rel="noopener">Clinic profile on cbphysiotherapy.in</a>.',
         'CLINIC_FIELD': '', 'SOURCE': f'google-ads-{c["id"]}-landing', 'JSONLD': json.dumps(ld, ensure_ascii=False, separators=(',', ':')),
     })
     fill(repl, os.path.join(ROOT, V['prefix'] + c['slug'], 'index.html'), f'clinic={c["id"]}')
@@ -420,10 +431,10 @@ def build_central(d):
     ccards = ''.join(
         f'<article class="cc" data-id="{c["id"]}" id="clinic-{c["id"]}"><img src="{e(c["hero"]["src"] if c["hero"].get("srcset") else "/physiotherapy-near-me-delhi/assets/clinics/" + c["id"] + ".webp")}" alt="Inside {e(c["full"])}" width="600" height="375" loading="lazy" decoding="async">'
         f'<div class="body"><h3>{i+1}. {e(c["short"])}<small>★ {c["rating"]} · {fmt_count(c["count"])}</small></h3>'
-        f'<a class="w addr-link" href="{maps_url(c)}" target="_blank" rel="noopener" data-map="{c["id"]}">{PIN}<span>{e(c["where"])}. {e(c["nearby"])}.</span></a><p class="w">Open {hours_label(d)}, every day. <a href="{path(c["slug"])}" data-book data-clinic="{c["id"]}" data-place="clinic_card">Book at this clinic</a></p>'
+        f'<a class="w addr-link" href="{maps_url(c)}" target="_blank" rel="noopener" data-map="{c["id"]}">{PIN}<span>{e(c["where"])}. {e(c["nearby"])}.</span></a><p class="w">Open {hours_label(d)}. <a href="{path(c["slug"])}" data-book data-clinic="{c["id"]}" data-place="clinic_card">Book at this clinic</a></p>'
         f'<div class="acts one"><a class="call" href="tel:{c["tel"]}" data-call="{c["id"]}">{PHONE}Call to Book Now</a></div></div></article>'
         for i, c in enumerate(cs))
-    here_section = (f'<h2>Five clinics across Delhi</h2><p>All open {hours_label(d)}, every day, with the same fees, the same assessment and the same central monitoring. Not sure which is closest? Call <a href="tel:{CENTRAL_TEL}">{CENTRAL_DISPLAY}</a> and we will tell you.</p>'
+    here_section = (f'<h2>Five clinics across Delhi</h2><p>All open {hours_label(d)}, with the same fees, the same assessment and the same central monitoring. Not sure which is closest? Call <a href="tel:{CENTRAL_TEL}">{CENTRAL_DISPLAY}</a> and we will tell you.</p>'
                     f'<div class="cmap" id="clinic-map"><div class="ph">Map loads as you scroll</div></div><div class="legend" aria-label="Clinics on the map">{legend}</div>'
                     f'<div class="ccar" aria-label="Our clinics">{ccards}</div>')
     # Clinic buttons live inside the H1 as visible links, so the heading reads "...Near You in Saket, Greater Kailash, ..." to search engines
@@ -433,7 +444,7 @@ def build_central(d):
                     '<button type="button" data-clinic="help" aria-pressed="false">Nearest to me</button></div></div>\n  ')
     data = {'mode': 'central', 'id': 'delhi', 'short': 'Delhi', 'full': 'CB Physiotherapy, Delhi', 'wa_name': 'CB Physiotherapy in Delhi', 'at': 'across our five Delhi clinics', 'rv_at': 'our Delhi clinics',
             'tel': CENTRAL_TEL, 'phone_display': CENTRAL_DISPLAY, 'whatsapp': d['whatsapp'], 'rating': rating, 'count_fmt': fmt_count(total),
-            'open_hour': d.get('open_hour', 9), 'close_hour': d.get('close_hour', 20), 'open_label': open_label(d), 'close_label': close_label(d), 'reviews': reviews,
+            'open_hour': d.get('open_hour', 9), 'close_hour': d.get('close_hour', 20), 'open_label': open_label(d), 'close_label': close_label(d), **week_hours(d), 'reviews': reviews,
             'clinic_names': {c['id']: c['short'] for c in cs},
             'slug_ids': {c['slug']: c['id'] for c in cs},
             'clinics': [{'id': c['id'], 'short': c['short'], 'full': c['full'], 'where': c['where'], 'hero_where': c.get('hero_where', c['where']), 'latlng': c['latlng'], 'maps': maps_url(c), 'google': google_url(c), 'rating': c['rating'], 'count_fmt': fmt_count(c['count'])} for c in cs],
@@ -456,7 +467,7 @@ def build_central(d):
         'RATING': str(rating), 'COUNT_FMT': fmt_count(total), 'RATING_SUFFIX': ', 5 clinics', 'COVER_BADGE': '<span class="cl5">' + PIN + '5 Delhi Clinics</span>', 'GOOGLE_URL': '#clinics',
         'TEAM_SECTION': team_section, 'REVIEWS_SUB': 'From patient reviews published for each clinic. Ratings and all reviews are on each clinic\'s Google profile below.',
         'HERE_SECTION': here_section, 'OTHERS_BLOCK': '', 'CLINIC_FIELD': clinic_field, 'SOURCE': 'google-ads-delhi-landing',
-        'FOOTER_LINE': f'<b>CB Physiotherapy, Delhi</b>. Five clinics: ' + ', '.join(f'<a href="{path(c["slug"])}" data-book data-clinic="{c["id"]}" data-place="footer">{e(c["short"])}</a>' for c in cs) + f'. Open {hours_label(d)}, every day. Central line <a href="tel:{CENTRAL_TEL}">{CENTRAL_DISPLAY}</a>. <a href="https://cbphysiotherapy.in/" rel="noopener">cbphysiotherapy.in</a>.',
+        'FOOTER_LINE': f'<b>CB Physiotherapy, Delhi</b>. Five clinics: ' + ', '.join(f'<a href="{path(c["slug"])}" data-book data-clinic="{c["id"]}" data-place="footer">{e(c["short"])}</a>' for c in cs) + f'. Open {hours_label(d)}. Central line <a href="tel:{CENTRAL_TEL}">{CENTRAL_DISPLAY}</a>. <a href="https://cbphysiotherapy.in/" rel="noopener">cbphysiotherapy.in</a>.',
         'JSONLD': json.dumps(ld, ensure_ascii=False, separators=(',', ':')),
     })
     out = os.path.join(ROOT, V['prefix'] + 'delhi', 'index.html')
